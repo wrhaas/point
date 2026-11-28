@@ -1,8 +1,7 @@
 {
-  "name": "Point V1e PWA",
+  "name": "Point V1f PWA",
   "short_name": "Point",
-  "description": "Open archaeology site survey app for recording archaeological survey points, photos, and tracking data.",
-  "id": "./index.html",
+  "description": "Open archaeology site survey PWA for recording artifact points, photos, GNSS accuracy, tracking, and relocation bearings.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -14,34 +13,24 @@
     "utilities",
     "education"
   ],
-  "lang": "en-US",
   "icons": [
     {
       "src": "icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ],
-  "shortcuts": [
+      "purpose": "any"
+    },
     {
-      "name": "Open Survey",
-      "short_name": "Survey",
-      "description": "Open Point to begin or continue archaeological survey recording.",
-      "url": "./index.html",
-      "icons": [
-        {
-          "src": "icons/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
