@@ -1,7 +1,7 @@
 {
-  "name": "Point Archaeological Survey Recorder",
+  "name": "Point — open archaeology siteless survey app",
   "short_name": "Point",
-  "description": "A one-tap archaeological survey recording app with GNSS, tracking, photos, CSV export, and relocation tools.",
+  "description": "Point is an open archaeology siteless survey app for recording artifact observations, GNSS coordinates, photos, and tracking data in the field.",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
@@ -10,9 +10,9 @@
   "background_color": "#11100d",
   "theme_color": "#11100d",
   "categories": [
+    "education",
     "productivity",
-    "utilities",
-    "education"
+    "utilities"
   ],
   "icons": [
     {
@@ -33,5 +33,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "prefer_related_applications": false
 }
