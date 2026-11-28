@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1f PWA</title>
+<title>Point V1g PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -15,18 +15,19 @@
 :root{--bg:#11100d;--panel:#1d1913;--text:#f7ecd3;--muted:#b9aa8c;--line:rgba(247,236,211,.16);--ochre:#e5a84a;--green:#39d98a;--yellow:#ffd166;--red:#ff5b57;--radius:22px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0%,rgba(229,168,74,.18),transparent 32%),linear-gradient(160deg,#090806,var(--bg));color:var(--text);font-family:var(--sans)}
-.shell{width:min(480px,100%);margin:0 auto;min-height:100vh;padding:16px;padding-bottom:100px}
+.shell{width:min(480px,100%);margin:0 auto;min-height:100vh;padding:16px;padding-bottom:100px;position:relative}
 .page{display:none;animation:rise .16s ease-out}
 .page.active{display:block}
 #surveyPage{padding-bottom:24px}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;position:relative}
 .brand-block{display:flex;align-items:center;gap:12px;min-width:0}
 .page-logo{width:38px;height:58px;object-fit:contain;flex:0 0 auto;user-select:none;pointer-events:none}
 .page-title-block{min-width:0}
 h1{margin:0;font-size:44px;line-height:.9;letter-spacing:-.08em;font-weight:950}
 h2,h3{margin-top:0}
 .subtitle{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .card,.record-card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015)),var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
 .record-card{cursor:pointer}
 .record-card:hover,.record-card:focus-visible{border-color:rgba(229,168,74,.6);outline:none}
@@ -40,6 +41,8 @@ button{cursor:pointer;text-transform:lowercase}
 .nav-action-btn{background:#352a1b;color:var(--text);border:1px solid var(--line);border-radius:16px;padding:13px 15px;font-weight:900;box-shadow:none;text-transform:lowercase}
 .nav-action-btn:active{transform:scale(.98)}
 .nav-action-btn.full{width:100%}
+.nav-menu-btn{background:#2a2014;color:var(--ochre);border:1px solid rgba(229,168,74,.4);border-radius:14px;padding:8px 12px;font-weight:900;font-size:13px;display:flex;align-items:center;gap:5px;box-shadow:none}
+.nav-menu-btn:active{background:#352a1b}
 .button-row{display:flex;gap:10px;align-items:center}
 .button-row>*{flex:1}
 .survey-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -56,7 +59,7 @@ button{cursor:pointer;text-transform:lowercase}
 .field-row span:last-child{text-align:right;font-family:var(--mono)}
 .helper{color:var(--muted);font-size:13px;line-height:1.45}
 .empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ochre);color:#15100a;font-weight:950;border-radius:999px;padding:12px 18px;opacity:0;pointer-events:none;transition:.2s;z-index:99;max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ochre);color:#15100a;font-weight:950;border-radius:999px;padding:12px 18px;opacity:0;pointer-events:none;transition:.2s;z-index:120;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;padding:18px;place-items:center}
 .modal.active{display:grid}
@@ -64,13 +67,16 @@ button{cursor:pointer;text-transform:lowercase}
 .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
 .photo-thumb{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:#0d0b08;display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:11px;text-align:center}
 .photo-thumb img{width:100%;height:100%;object-fit:cover}
+
+/* Compass & Relocate */
 .compass-wrap{display:flex;justify-content:center;margin:24px 0 18px}
 .compass-ring{width:220px;height:220px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,rgba(229,168,74,.18),rgba(0,0,0,.72) 62%),repeating-conic-gradient(rgba(255,255,255,.16) 0deg,rgba(255,255,255,.16) 2deg,transparent 2deg,transparent 15deg);border:2px solid rgba(229,168,74,.55);overflow:visible}
-.compass-dial{position:absolute;inset:0;border-radius:50%;transform-origin:50% 50%;transition:transform .18s ease-out;pointer-events:none}
-.north-label{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:900;font-size:13px;color:var(--ochre);letter-spacing:1px}
+.north-indicator{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:900;font-size:13px;color:var(--ochre);letter-spacing:1px;pointer-events:none}
 .compass-arrow.point-pointer{width:92px;height:auto;display:block;transform-origin:50% 50%;transition:transform .18s ease-out,filter .18s ease-out;filter:drop-shadow(0 0 14px rgba(229,168,74,.28));user-select:none;pointer-events:none;z-index:2}
 .relocate-distance{text-align:center;font-size:44px;font-weight:950;letter-spacing:-.06em}
 .relocate-bearing{text-align:center;color:var(--muted);font-family:var(--mono);font-size:13px}
+
+/* Sticky Footers */
 .tracking-btn{width:100%;border:0;border-radius:18px;padding:16px;font-weight:950;font-size:18px;letter-spacing:.02em;text-transform:lowercase}
 .tracking-on{background:var(--green);color:#06140c}
 .tracking-off{background:var(--red);color:#fff;animation:trackingBlink .9s infinite}
@@ -81,11 +87,31 @@ button{cursor:pointer;text-transform:lowercase}
 .lab-logo{width:54px;height:auto;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4));user-select:none;pointer-events:none}
 .lab-name{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--text);text-transform:uppercase}
 .lab-link{font-size:12px;color:var(--ochre);text-decoration:none;font-family:var(--mono)}
+
+/* Dropdown Nav Menu */
+.nav-dropdown{position:fixed;top:60px;right:16px;background:#1d1913;border:1px solid rgba(229,168,74,.4);border-radius:18px;padding:8px;display:none;flex-direction:column;gap:4px;z-index:110;min-width:160px;box-shadow:0 12px 32px rgba(0,0,0,.85)}
+.nav-dropdown.open{display:flex}
+.nav-dropdown-item{background:transparent;border:0;color:var(--text);padding:10px 14px;border-radius:12px;text-align:left;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:space-between}
+.nav-dropdown-item:hover,.nav-dropdown-item:active{background:#352a1b;color:var(--ochre)}
+.nav-dropdown-backdrop{position:fixed;inset:0;background:transparent;z-index:105;display:none}
+.nav-dropdown-backdrop.open{display:block}
+
 @media(max-width:380px){h1{font-size:40px}.type-btn{min-height:74px;font-size:18px}.page-logo{width:32px;height:50px}}
 </style>
 </head>
 <body>
 <div class="shell">
+
+<!-- Dropdown Menu Backdrop & Panel -->
+<div id="navMenuBackdrop" class="nav-dropdown-backdrop"></div>
+<div id="navDropdown" class="nav-dropdown">
+  <button class="nav-dropdown-item" data-nav="home"><span>home</span> <span>⌂</span></button>
+  <button class="nav-dropdown-item" data-nav="survey"><span>survey</span> <span>⊕</span></button>
+  <button class="nav-dropdown-item" data-nav="review"><span>records</span> <span>☷</span></button>
+  <button class="nav-dropdown-item" data-nav="relocate"><span>relocate</span> <span>↗</span></button>
+  <button class="nav-dropdown-item" data-nav="settings"><span>settings</span> <span>⚙</span></button>
+</div>
+
 <section id="homePage" class="page active">
   <div class="topbar">
     <div class="brand-block">
@@ -95,7 +121,10 @@ button{cursor:pointer;text-transform:lowercase}
         <div class="subtitle">open archaeology site survey</div>
       </div>
     </div>
-    <span id="versionBadge" class="pill neutral">V1f PWA</span>
+    <div class="topbar-actions">
+      <span id="versionBadge" class="pill neutral">V1g PWA</span>
+      <button class="nav-menu-btn global-nav-toggle" aria-label="navigation menu">nav ▾</button>
+    </div>
   </div>
   <div class="card">
     <label for="projectSelect">Project</label>
@@ -124,7 +153,10 @@ button{cursor:pointer;text-transform:lowercase}
         <div class="subtitle" id="surveyContext">Survey — User</div>
       </div>
     </div>
-    <span id="qualityPill" class="pill neutral">GNSS</span>
+    <div class="topbar-actions">
+      <span id="qualityPill" class="pill neutral">GNSS</span>
+      <button class="nav-menu-btn global-nav-toggle" aria-label="navigation menu">nav ▾</button>
+    </div>
   </div>
   <div class="survey-grid">
     <button class="type-btn" data-type="lithic">lithic</button>
@@ -156,7 +188,10 @@ button{cursor:pointer;text-transform:lowercase}
         <div class="subtitle" id="reviewProjectLabel">Project</div>
       </div>
     </div>
-    <button id="backHomeFromReviewBtn" class="button nav-action-btn">back</button>
+    <div class="topbar-actions">
+      <button id="backHomeFromReviewBtn" class="button nav-action-btn">back</button>
+      <button class="nav-menu-btn global-nav-toggle" aria-label="navigation menu">nav ▾</button>
+    </div>
   </div>
   <div class="card">
     <label for="recordSearchInput">Search</label>
@@ -192,7 +227,10 @@ button{cursor:pointer;text-transform:lowercase}
         <div class="subtitle">Detail / photos</div>
       </div>
     </div>
-    <button id="backToRecordsBtn" class="button nav-action-btn">back</button>
+    <div class="topbar-actions">
+      <button id="backToRecordsBtn" class="button nav-action-btn">back</button>
+      <button class="nav-menu-btn global-nav-toggle" aria-label="navigation menu">nav ▾</button>
+    </div>
   </div>
   <div id="detailContent"></div>
 </section>
@@ -206,7 +244,10 @@ button{cursor:pointer;text-transform:lowercase}
         <div class="subtitle">Live return bearing</div>
       </div>
     </div>
-    <button id="backToDetailFromRelocateBtn" class="button nav-action-btn">back</button>
+    <div class="topbar-actions">
+      <button id="backToDetailFromRelocateBtn" class="button nav-action-btn">back</button>
+      <button class="nav-menu-btn global-nav-toggle" aria-label="navigation menu">nav ▾</button>
+    </div>
   </div>
   <div class="card">
     <div class="field-row"><span>Record ID</span><span id="relocateRecordId">—</span></div>
@@ -215,9 +256,7 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="field-row"><span>Current GNSS error</span><span id="relocateCurrentError">—</span></div>
     <div class="compass-wrap">
       <div class="compass-ring">
-        <div id="compassDial" class="compass-dial">
-          <div class="north-label">MN</div>
-        </div>
+        <div class="north-indicator">N (AHEAD)</div>
         <img id="compassArrow" class="compass-arrow point-pointer" src="WMPcompass.png" alt="projectile point relocation pointer">
       </div>
     </div>
@@ -236,7 +275,9 @@ button{cursor:pointer;text-transform:lowercase}
         <div class="subtitle">Session and display</div>
       </div>
     </div>
-    <button id="backHomeFromSettingsBtn" class="button nav-action-btn">back</button>
+    <div class="topbar-actions">
+      <button class="nav-menu-btn global-nav-toggle" aria-label="navigation menu">nav ▾</button>
+    </div>
   </div>
   <div class="card">
     <div class="field-row"><span>Project</span><span id="settingsProjectDisplay">—</span></div>
@@ -285,7 +326,7 @@ button{cursor:pointer;text-transform:lowercase}
 <input id="photoInput" type="file" accept="image/*" capture="environment" style="display:none">
 <script src="jszip.min.js"></script>
 <script>
-/* Point V1f PWA application logic. */
+/* Point V1g PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -300,7 +341,8 @@ const MAX_FIX_AGE_MS = 10000, TRACK_INTERVAL_MS = 5000, LOW_ACCURACY_M = 5;
 let currentProject = "", currentUsername = "", latestPosition = null, gnssMessage = "", simTimer = null;
 let pendingType = null, pendingPosition = null, selectedRecord = null, relocateTargetRecord = null;
 let trackingActive = false, magneticHeading = null, headingStarted = false, gotAbsolute = false, headingDemo = false;
-let pointerAngle = 0, dialAngle = 0, thumbURLs = [], toastTimer = null;
+let pointerAngle = 0, thumbURLs = [], toastTimer = null;
+let wakeLock = null;
 
 const pages = {
   home: document.getElementById("homePage"),
@@ -329,6 +371,24 @@ function saveRecords(v){return setJSON(STORAGE.records,v)}
 function getTrackPoints(){return getJSON(STORAGE.track,[])}
 function getSettings(){return getJSON(STORAGE.settings,{project:"",username:"",positionFormat:"utm",units:"meters"})}
 function saveSettings(s){return setJSON(STORAGE.settings,s)}
+
+/* Persistent Wake Lock & Background Tracking Keep-Alive */
+async function acquireWakeLock(){
+  try{
+    if("wakeLock" in navigator && !wakeLock){
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release",()=>{ wakeLock=null; });
+    }
+  }catch(e){}
+}
+function releaseWakeLock(){
+  if(wakeLock){ wakeLock.release().catch(()=>{}); wakeLock=null; }
+}
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible" && trackingActive){
+    acquireWakeLock();
+  }
+});
 
 const DB_NAME="PointDB_v1",DB_VERSION=1,PHOTO_STORE="photos";let dbInstance=null;
 function initDB(){return new Promise(resolve=>{try{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=e=>{const db=e.target.result;if(!db.objectStoreNames.contains(PHOTO_STORE)){const s=db.createObjectStore(PHOTO_STORE,{keyPath:"photo.id"});s.createIndex("record.id","record.id",{unique:false})}};req.onsuccess=e=>{dbInstance=e.target.result;resolve(true)};req.onerror=()=>resolve(false);req.onblocked=()=>resolve(false)}catch(err){resolve(false)}})}
@@ -384,14 +444,16 @@ function stopSimulatedGNSS(){if(simTimer){clearInterval(simTimer);simTimer=null}
 
 function renderGNSS(){
   const ro=el("gnssReadout");
-  if(!latestPosition){ro.className="status neutral";ro.textContent=gnssMessage||"acquiring position...";return}
+  if(!latestPosition){if(ro){ro.className="status neutral";ro.textContent=gnssMessage||"acquiring position..."}return}
   const p=latestPosition,fresh=fixIsFresh(p),demo=p.positionSource!==SRC_REAL,settings=getSettings(),units=unitLabel(),cls=fresh?qualityClass(p.GNSS_error_m):"poor";
   el("qualityPill").className=`pill ${cls}`;
   el("qualityPill").textContent=`${qualityLabel(p.GNSS_error_m)}${demo?" / Demo":""}${fresh?"":" / Stale"}`;
   const errPart=p.GNSS_error_m===null?"":` +/- ${fmtDist(p.GNSS_error_m)}`;
   let coordinateLine=settings.positionFormat==="polar"?"Polar grid origin not configured.":`UTM ${p.UTM_zone}: ${metersToDisplay(p.UTM_east).toFixed(1)} ${units} E, ${metersToDisplay(p.UTM_north).toFixed(1)} ${units} N${errPart}`;
-  ro.className=`status ${cls}`;
-  ro.innerHTML=`Source: ${escapeHTML(p.positionSource)}${demo?" (DEMO — points blocked)":""}<br>${coordinateLine}<br>ellipsoidHt: ${fmtDist(p.ellipsoidHt)}${gnssMessage?"<br>"+escapeHTML(gnssMessage):""}`;
+  if(ro){
+    ro.className=`status ${cls}`;
+    ro.innerHTML=`Source: ${escapeHTML(p.positionSource)}${demo?" (DEMO — points blocked)":""}<br>${coordinateLine}<br>ellipsoidHt: ${fmtDist(p.ellipsoidHt)}${gnssMessage?"<br>"+escapeHTML(gnssMessage):""}`;
+  }
   updateRelocateDisplay();
 }
 
@@ -399,13 +461,13 @@ function logTrackPoint(){
   if(!trackingActive||!latestPosition||!fixIsFresh())return;
   const p=latestPosition,pts=getTrackPoints();
   pts.push({project:currentProject,username:currentUsername,"time.utc":new Date().toISOString(),latitude:p.latitude,longitude:p.longitude,ellipsoidHt:p.ellipsoidHt??"NA","error.m":p.GNSS_error_m??"NA",positionSource:p.positionSource});
-  if(!setJSON(STORAGE.track,pts)){trackingActive=false;renderTrackingButton();storageFull()}
+  if(!setJSON(STORAGE.track,pts)){trackingActive=false;releaseWakeLock();renderTrackingButton();storageFull()}
 }
 
 function renderTrackingButton(){
   const b=el("trackingToggleBtn");if(!b)return;
-  if(trackingActive){b.textContent="tracking";b.classList.remove("tracking-off");b.classList.add("tracking-on")}
-  else{b.textContent="tracking off";b.classList.remove("tracking-on");b.classList.add("tracking-off")}
+  if(trackingActive){b.textContent="tracking";b.classList.remove("tracking-off");b.classList.add("tracking-on");acquireWakeLock()}
+  else{b.textContent="tracking off";b.classList.remove("tracking-on");b.classList.add("tracking-off");releaseWakeLock()}
 }
 
 function tiltHeading(alpha,beta,gamma){
@@ -433,12 +495,6 @@ function startDemoHeading(){
   setInterval(()=>{if(!headingDemo)return;magneticHeading=normalizeDegrees(magneticHeading+1.5);updateRelocateDisplay()},500);
 }
 
-function setDialAngle(target){
-  dialAngle += ((((target - dialAngle + 540) % 360) + 360) % 360) - 180;
-  const d = el("compassDial");
-  if(d) d.style.transform = `rotate(${dialAngle}deg)`;
-}
-
 function setPointerAngle(target){
   pointerAngle += ((((target - pointerAngle + 540) % 360) + 360) % 360) - 180;
   const a = el("compassArrow");
@@ -446,12 +502,16 @@ function setPointerAngle(target){
 }
 
 function ensureDefaults(){
-  if(!localStorage.getItem(STORAGE.projects))setJSON(STORAGE.projects,[]);
+  if(!localStorage.getItem(STORAGE.projects))setJSON(STORAGE.projects,["miscellaneous"]);
+  else{
+    const p=getJSON(STORAGE.projects,[]);
+    if(!p.length)setJSON(STORAGE.projects,["miscellaneous"]);
+  }
   if(!localStorage.getItem(STORAGE.usernames))setJSON(STORAGE.usernames,[]);
   const s=getSettings();
   s.positionFormat=s.positionFormat||"utm";
   s.units=s.units||"meters";
-  s.project=s.project||"";
+  s.project=s.project||"miscellaneous";
   s.username=s.username||"";
   saveSettings(s);
   currentProject=s.project;
@@ -466,7 +526,7 @@ function fillSelect(sel,vals,current,newLabel){
 }
 
 function renderOpening(){
-  fillSelect(el("projectSelect"),getJSON(STORAGE.projects,[]),currentProject,"New project...");
+  fillSelect(el("projectSelect"),getJSON(STORAGE.projects,["miscellaneous"]),currentProject,"New project...");
   fillSelect(el("usernameSelect"),getJSON(STORAGE.usernames,[]),currentUsername,"New username...");
   el("newProjectInput").style.display=el("projectSelect").value==="__new__"?"block":"none";
   el("newUsernameInput").style.display=el("usernameSelect").value==="__new__"?"block":"none";
@@ -657,28 +717,23 @@ function updateRelocateDisplay(){
   const b=bearingDegrees(p.latitude,p.longitude,tLat,tLon);
 
   el("relocateDistance").textContent=`${metersToDisplay(d).toFixed(1)} ${unitLabel()}`;
-  el("relocateBearing").textContent=`Bearing to target: ${b.toFixed(0)}° MN`;
+  el("relocateBearing").textContent=`Bearing to target: ${b.toFixed(0)}° (Magnetic ${b.toFixed(0)}°)`;
   el("relocateCurrentError").textContent=formatRelocateErrorUnits(p.GNSS_error_m);
 
-  let msg;
-  // Always keep projectile point graphic pointing toward top of the screen (0deg)
-  setPointerAngle(0);
-
+  let rot=b,msg;
   if(magneticHeading!==null){
-    // Top of graphic is target direction.
-    // Rotate dial so MN label aligns with (magneticHeading - b).
-    const dialRotation = normalizeDegrees(magneticHeading - b);
-    setDialAngle(dialRotation);
+    rot=normalizeDegrees(b-magneticHeading);
     msg = headingDemo
       ? `DEMO heading — not navigation guidance. Simulated heading: ${magneticHeading.toFixed(0)}°.`
-      : `Top of screen points to target. Compass heading: ${magneticHeading.toFixed(0)}° MN.`;
+      : `Top of phone is heading ${magneticHeading.toFixed(0)}°. Pointer points directly to target.`;
   }else{
-    setDialAngle(0);
-    msg = "Target straight ahead. Compass heading unavailable — allow motion/orientation access.";
+    msg = "North-up pointer. Compass heading unavailable — turn phone until bearing matches cardinal direction.";
   }
 
   if(p.positionSource!==SRC_REAL)msg+=" Position is simulated.";
   else if(!fixIsFresh(p))msg+=" GNSS fix is stale.";
+
+  setPointerAngle(rot);
 
   const cur=p.GNSS_error_m,tgt=targetError(t),tol=(cur!==null&&tgt!==null)?Math.hypot(cur,tgt):null;
   const level=tol!==null?(d<=tol?0:d<=2*tol?1:2):(d<=2?0:d<=10?1:2);
@@ -689,6 +744,7 @@ function updateRelocateDisplay(){
 }
 
 function showPage(n){
+  closeNavMenu();
   Object.values(pages).forEach(p=>p.classList.remove("active"));
   pages[n].classList.add("active");
   el("surveyStickyFooter").style.display = n==="survey" ? "flex" : "none";
@@ -705,9 +761,43 @@ function renderSurvey(){
   renderGNSS();
 }
 
+function toggleNavMenu(){
+  const d=el("navDropdown"),b=el("navMenuBackdrop");
+  const isOpen=d.classList.contains("open");
+  if(isOpen){closeNavMenu()}else{d.classList.add("open");b.classList.add("open")}
+}
+function closeNavMenu(){
+  el("navDropdown").classList.remove("open");
+  el("navMenuBackdrop").classList.remove("open");
+}
+
 function bindEvents(){
   bindNewOption("projectSelect","newProjectInput");
   bindNewOption("usernameSelect","newUsernameInput");
+
+  // Global Navigation Menu Bindings
+  document.querySelectorAll(".global-nav-toggle").forEach(btn=>{
+    btn.addEventListener("click",e=>{e.stopPropagation();toggleNavMenu()});
+  });
+  el("navMenuBackdrop").addEventListener("click",closeNavMenu);
+  document.querySelectorAll(".nav-dropdown-item").forEach(item=>{
+    item.addEventListener("click",()=>{
+      const target=item.dataset.nav;
+      if(target==="home")showPage("home");
+      else if(target==="survey"){
+        if(!readIdentityFromHomeIfVisible())return;
+        enableHeading().catch(()=>{});
+        showPage("survey");
+      }else if(target==="review"){
+        if(!readIdentityFromHomeIfVisible())return;
+        showPage("review");
+      }else if(target==="relocate"){
+        if(!relocateTargetRecord){showToast("Open a record first to relocate.",2500);closeNavMenu();return}
+        enableHeading().catch(()=>{});
+        showPage("relocate");
+      }else if(target==="settings")showPage("settings");
+    });
+  });
 
   el("startSurveyBtn").addEventListener("click",()=>{
     if(!readIdentityFromHome())return;
@@ -742,7 +832,6 @@ function bindEvents(){
   el("surveyExportDataBtn").addEventListener("click",exportProjectDataZip);
 
   el("backHomeFromReviewBtn").addEventListener("click",()=>showPage("survey"));
-  el("backHomeFromSettingsBtn").addEventListener("click",()=>showPage("survey"));
   el("backToRecordsBtn").addEventListener("click",()=>showPage("review"));
   el("backToDetailFromRelocateBtn").addEventListener("click",()=>showPage("detail"));
 
@@ -787,7 +876,7 @@ async function init(){
   bindEvents();
   renderTrackingButton();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1f PWA demo";
+    el("versionBadge").textContent="V1g PWA demo";
     startDemoHeading();
   }
   startGNSS();

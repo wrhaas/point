@@ -1,18 +1,26 @@
 {
-  "name": "Point V1f PWA",
+  "name": "Point V1g PWA",
   "short_name": "Point",
-  "description": "Open archaeology site survey PWA for recording artifact points, photos, GNSS accuracy, tracking, and relocation bearings.",
+  "description": "Open archaeology site survey PWA for field recording, tracking, photos, export, and relocation.",
+  "id": "./?point-v1g",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
   "orientation": "portrait",
   "background_color": "#11100d",
   "theme_color": "#11100d",
   "categories": [
-    "productivity",
     "utilities",
+    "productivity",
     "education"
   ],
+  "lang": "en-US",
+  "dir": "ltr",
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -31,6 +39,34 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Survey",
+      "short_name": "Survey",
+      "description": "Open the Point survey app.",
+      "url": "./index.html",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Demo Mode",
+      "short_name": "Demo",
+      "description": "Open Point in demo mode with simulated GNSS.",
+      "url": "./index.html?demo",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

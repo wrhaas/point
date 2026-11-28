@@ -1,15 +1,18 @@
-/*
-  Point V1f PWA Service Worker
-  Provides offline app-shell caching for the Point V1f field survey app.
-*/
+/* Point V1g PWA Service Worker
+ * Provides app-shell caching, offline startup, same-origin runtime caching,
+ * and cache cleanup for the V1g release.
+ *
+ * Note: A service worker can improve offline loading and asset caching, but it
+ * cannot guarantee background GNSS tracking when the browser, operating system,
+ * or device power policy suspends the PWA.
+ */
 
-const CACHE_NAME = "point-v1f-pwa-cache-v1";
+const CACHE_NAME = "point-v1g-pwa-cache-v1";
 
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./sw.js",
   "./jszip.min.js",
   "./WMPcompass.png",
   "./fal_logo.png",
@@ -22,19 +25,21 @@ self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
+      .catch(error => {
+        console.warn("Point V1g app-shell caching failed:", error);
+      })
   );
+
+  self.skipWaiting();
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
-        keys
-          .filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
+    caches.keys().then(keys => Promise.all(
+      keys
+        .filter(key => key !== CACHE_NAME && key.startsWith("point-"))
+        .map(key => caches.delete(key))
+    )).then(() => self.clients.claim())
   );
 });
 
@@ -45,8 +50,12 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
 
+  // Restrict handling to same-origin requests so third-party services,
+  // browser-extension URLs, and external CDN calls are not intercepted.
   if (url.origin !== self.location.origin) return;
 
+  // Navigation requests: use network-first so updated index.html files load
+  // when online; fall back to cached index.html when offline.
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
@@ -60,26 +69,21 @@ self.addEventListener("fetch", event => {
     return;
   }
 
+  // App shell/static assets: use cache-first for fast offline behavior,
+  // then populate cache from successful same-origin network responses.
   event.respondWith(
-    caches.match(request)
-      .then(cached => {
-        if (cached) return cached;
+    caches.match(request).then(cached => {
+      if (cached) return cached;
 
-        return fetch(request)
-          .then(response => {
-            if (!response || response.status !== 200 || response.type !== "basic") {
-              return response;
-            }
-
-            const responseCopy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(request, responseCopy));
-            return response;
-          });
-      })
-      .catch(() => {
-        if (request.destination === "document") {
-          return caches.match("./index.html");
+      return fetch(request).then(response => {
+        if (!response || response.status !== 200 || response.type !== "basic") {
+          return response;
         }
-      })
+
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        return response;
+      });
+    })
   );
 });

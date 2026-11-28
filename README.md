@@ -1,292 +1,12 @@
-# Point V1f PWA
+# Point V1g PWA
 
-**Point V1f PWA** is an open archaeology site survey Progressive Web App for field recording artifact points, GNSS accuracy, photographs, tracking logs, and relocation bearings.
+**Point V1g** is a mobile-first Progressive Web App for archaeological field survey. It records point observations, GNSS coordinates, notes, photos, tracking data, and relocation information directly in the browser.
 
-This version is based on the V1e baseline and includes the V1f interface and relocation updates.
+Point V1g builds on the V1f baseline while preserving the existing data structures and core app behavior.
 
----
+## Package Contents
 
-## Version
-
-```text
-Point V1f PWA
-```
-
-Visible app badge:
-
-```text
-V1f PWA
-```
-
-Demo mode badge:
-
-```text
-V1f PWA demo
-```
-
----
-
-## V1f Updates
-
-V1f includes the following changes from the V1e baseline:
-
-1. **Home page records button**
-   - The home page no longer includes an `export data` button.
-   - It now includes a `records` button that takes the user directly to the Records page after validating project and username.
-
-2. **Home subtitle updated**
-   - Subtitle changed from:
-
-   ```text
-   open archaeology site survey app
-   ```
-
-   to:
-
-   ```text
-   open archaeology site survey
-   ```
-
-3. **Sticky tracking button**
-   - The tracking button on the Survey page is now displayed in a sticky bottom footer.
-   - The sticky tracking control is visible only on the Survey page.
-
-4. **Review records button renamed**
-   - The Survey page `review records` button is now labeled:
-
-   ```text
-   records
-   ```
-
-5. **Relocate pointer behavior revised**
-   - The projectile point graphic is fixed at the top of the relocate compass display.
-   - The top of the graphic represents the direction of the target location.
-   - The magnetic north dial rotates relative to the user's heading and the target bearing.
-   - The `MN` marker moves around the dial while the projectile point remains pointed toward the target direction.
-
----
-
-## Required Files
-
-A complete V1f PWA folder should contain:
-
-```text
-Point_V1f_PWA/
-  index.html
-  manifest.webmanifest
-  sw.js
-  jszip.min.js
-  WMPcompass.png
-  fal_logo.png
-  README.md
-  icons/
-    icon-192.png
-    icon-512.png
-    maskable-512.png
-```
-
----
-
-## Main App File
-
-The primary application file is:
-
-```text
-index.html
-```
-
-The app expects this local script file:
-
-```html
-<script src="jszip.min.js"></script>
-```
-
-The app also expects this PWA manifest link in the document head:
-
-```html
-<link rel="manifest" href="manifest.webmanifest">
-```
-
----
-
-## Asset Notes
-
-### WMPcompass.png
-
-Used for:
-
-- Header branding
-- Relocate pointer graphic
-- Visual identity of the Point app
-
-### fal_logo.png
-
-Used for:
-
-- Forager Archaeology Lab footer branding
-
-### Icon files
-
-The manifest expects these files:
-
-```text
-icons/icon-192.png
-icons/icon-512.png
-icons/maskable-512.png
-```
-
-Recommended icon composition:
-
-- Square PNG canvas
-- Dark background matching `#11100d`
-- Projectile point centered
-- Generous padding, especially for `maskable-512.png`
-
----
-
-## Data Storage
-
-V1f preserves the V1e storage keys:
-
-```text
-point.records.v4
-point.projects.v4
-point.usernames.v4
-point.settings.v4
-point.track.v4
-```
-
-Photos are stored in IndexedDB:
-
-```text
-PointDB_v1
-```
-
-Object store:
-
-```text
-photos
-```
-
----
-
-## Exported ZIP Contents
-
-The project export creates a ZIP file named:
-
-```text
-[project_name]_export.zip
-```
-
-The ZIP contains:
-
-```text
-records.csv
-photos.csv
-tracking.csv
-photos/
-  [record_id]_01.jpg
-  [record_id]_02.jpg
-  ...
-```
-
----
-
-## CSV Schemas
-
-### records.csv
-
-```text
-record.id,project,username,type,latitude,longitude,UTM.zone,UTM.east,UTM.north,ellipsoidHt,error.m,positionSource,date.time,notes
-```
-
-### tracking.csv
-
-```text
-time.utc,latitude,longitude,ellipsoidHt,error.m,positionSource
-```
-
-### photos.csv
-
-```text
-photo.id,record.id,photo.file,date.time,notes
-```
-
----
-
-## PWA Requirements
-
-For full PWA functionality, the app must be served from either:
-
-```text
-https://
-```
-
-or:
-
-```text
-localhost
-```
-
-Do not test full PWA behavior from:
-
-```text
-file:///
-```
-
-because service workers, installability, geolocation, and persistent offline behavior may not work correctly.
-
----
-
-## Local Testing
-
-From inside the `Point_V1f_PWA` folder, run:
-
-```bash
-python3 -m http.server 8080
-```
-
-Then open:
-
-```text
-http://localhost:8080
-```
-
----
-
-## Demo Mode
-
-To run in demo mode, append `?demo` to the URL:
-
-```text
-http://localhost:8080/?demo
-```
-
-Demo mode provides simulated GNSS and heading behavior for interface testing.
-
-Important:
-
-- Demo positions are blocked from being saved as real survey points.
-- Demo mode is for interface testing only.
-
----
-
-## Deployment Options
-
-Recommended HTTPS hosting options include:
-
-- GitHub Pages
-- Netlify
-- Vercel
-- Institutional HTTPS server
-
----
-
-## GitHub Pages Deployment
-
-1. Create a repository.
-2. Add the V1f PWA files to the repository root or a project folder.
-3. Confirm these files are present:
+A complete V1g deployment package should include:
 
 ```text
 index.html
@@ -298,138 +18,246 @@ fal_logo.png
 icons/icon-192.png
 icons/icon-512.png
 icons/maskable-512.png
+README.md
 ```
 
-4. Enable GitHub Pages in repository settings.
-5. Open the published HTTPS URL.
-6. Test installability and offline behavior.
+## Core Features
 
----
+- Mobile-first archaeological point recording
+- Default project support using `miscellaneous`
+- Project and username selection on startup
+- Local browser storage using LocalStorage and IndexedDB
+- Record types:
+  - lithic
+  - ceramic
+  - faunal
+  - metal
+  - groundstone
+  - TAR
+  - feature
+  - other
+- GNSS coordinate recording through browser geolocation
+- WGS84 latitude/longitude capture
+- UTM coordinate conversion
+- Ellipsoid height recording when available from the device
+- Horizontal GNSS error recording
+- Photo attachment through device camera or photo picker
+- ZIP export containing:
+  - `records.csv`
+  - `photos.csv`
+  - `tracking.csv`
+  - `/photos/` image folder
+- Offline-capable PWA structure using `manifest.webmanifest` and `sw.js`
+- Relocation view using the projectile point graphic as a target-direction pointer
+- Sticky tracking control on the Survey page
+- Universal navigation menu with shortcuts to major pages
 
-## Service Worker Notes
+## V1g Updates from the V1f Baseline
 
-The service worker file should be named:
+V1g applies the following requested updates while retaining the V1f baseline functionality:
+
+1. **Default Project**
+
+   A default project named:
+
+   ```text
+   miscellaneous
+   ```
+
+   is available for new installs or empty project lists.
+
+2. **Settings Page Back Button Removed**
+
+   The Settings page no longer uses a dedicated back button. Navigation is handled through the universal navigation menu and other page controls.
+
+3. **Universal Navigation Button**
+
+   A navigation button appears in the top-right interface area and provides shortcuts to:
+
+   - Home
+   - Records
+   - Relocate
+   - Settings
+
+   Depending on the final V1g interface state, additional app shortcuts such as Survey may also be available.
+
+4. **Tracking Persistence Improvements**
+
+   V1g attempts to keep tracking active during field use by using browser-supported mechanisms such as active geolocation watching and screen wake-lock behavior where available.
+
+   Important limitation: mobile operating systems and browsers may still throttle, pause, or stop JavaScript execution when the app is backgrounded, the screen locks, the device sleeps, or battery-saver policies activate. True background GNSS logging is not fully guaranteed in ordinary browser PWAs.
+
+5. **Relocate Functionality Revised**
+
+   The relocation display is intended to calculate the bearing from the user's current real-time GNSS position to the selected target record and rotate the projectile point graphic so that its top points toward the target relative to the top of the phone.
+
+   The intended relocation model is:
+
+   ```text
+   target bearing = forward azimuth from current GNSS position to target record position
+   pointer angle = target bearing - device heading
+   ```
+
+   When the point graphic is aligned with the top of the phone, the user should be facing the shortest path toward the target object.
+
+## Compass and GNSS Orientation Guidance
+
+For pedestrian artifact relocation, the app should use two different kinds of location/orientation information:
+
+### GNSS Position
+
+Use GNSS/geolocation to determine:
+
+- the user's current latitude and longitude,
+- the selected record's stored latitude and longitude,
+- the bearing from the current position to the target,
+- the distance to the target.
+
+### Device Compass / Magnetometer
+
+Use the phone's internal compass / magnetometer / orientation sensors to determine the direction the top of the phone is facing.
+
+This is generally preferable for pedestrian relocation because:
+
+- GNSS course-over-ground only estimates movement direction, not where the phone is pointing.
+- GNSS heading becomes unreliable when the user is stationary, walking slowly, or pivoting in place.
+- A surveyor often needs to stand still and turn toward a target; this requires compass/orientation data, not movement-derived heading.
+
+### Serial / External GNSS Heading
+
+External GNSS devices can provide excellent position accuracy. However, a single-antenna GNSS receiver normally provides heading only from movement direction, not device orientation. That heading is useful while walking steadily but unreliable when stationary.
+
+Dual-antenna GNSS systems can provide true heading, but that requires specialized hardware and is outside the assumptions of a normal phone-based PWA.
+
+### Practical Recommendation
+
+For Point V1g relocation:
+
+- Use **GNSS/geolocation** for current position and target bearing.
+- Use the **device compass/orientation sensor** for the direction the phone is facing.
+- Treat GNSS course-over-ground as a secondary fallback only when compass/orientation data is unavailable and the user is moving steadily.
+
+## Installation / Deployment
+
+1. Place all package files in the same web directory.
+2. Ensure `index.html` references:
+
+   ```html
+   <link rel="manifest" href="manifest.webmanifest">
+   <script src="jszip.min.js"></script>
+   ```
+
+3. Ensure the service worker is registered in `index.html` as:
+
+   ```javascript
+   navigator.serviceWorker.register("./sw.js")
+   ```
+
+4. Serve the app over HTTPS or from `localhost`.
+
+Browser geolocation, device orientation permissions, camera access, installability, and service-worker registration generally require a secure context. Opening the file directly with `file://` may prevent key PWA features from working.
+
+## Required Assets
+
+### `WMPcompass.png`
+
+Used as the main Point logo and relocation pointer graphic. The image is a tan projectile point with dark flake-pattern markings on a dark/black background.
+
+### `fal_logo.png`
+
+Used for Forager Archaeology Lab footer branding.
+
+### Icons
+
+The PWA manifest expects these icons:
 
 ```text
-sw.js
+icons/icon-192.png
+icons/icon-512.png
+icons/maskable-512.png
 ```
 
-V1f should use a V1f-specific cache name, for example:
+## Data Storage
 
-```javascript
-const CACHE_NAME = "point-v1f-pwa-cache-v1";
+Point V1g continues to use the V1f/V4 browser storage structure.
+
+### LocalStorage Keys
+
+```text
+point.records.v4
+point.projects.v4
+point.usernames.v4
+point.settings.v4
+point.track.v4
 ```
 
-When updating the app in future versions, increment the cache name to force browsers to refresh cached files.
+### IndexedDB
+
+Photo blobs are stored in:
+
+```text
+Database: PointDB_v1
+Object store: photos
+```
+
+## CSV Export Schemas
+
+Point V1g preserves the V1f export schema for compatibility.
+
+### `records.csv`
+
+```text
+record.id,project,username,type,latitude,longitude,UTM.zone,UTM.east,UTM.north,ellipsoidHt,error.m,positionSource,date.time,notes
+```
+
+### `photos.csv`
+
+```text
+photo.id,record.id,photo.file,date.time,notes
+```
+
+### `tracking.csv`
+
+```text
+time.utc,latitude,longitude,ellipsoidHt,error.m,positionSource
+```
+
+## Offline / PWA Notes
+
+The service worker should cache the V1g app shell for offline loading. If you update any app files, update the cache name in `sw.js` so browsers fetch the new version instead of serving an older cached build.
 
 Example:
 
 ```javascript
-const CACHE_NAME = "point-v1g-pwa-cache-v1";
+const CACHE_NAME = "point-v1g-pwa-cache-v2";
 ```
 
----
+## Recommended Field Workflow
 
-## Field Testing Checklist
+1. Open the app from the installed PWA icon or secure hosted URL.
+2. Select the project, or use the default `miscellaneous` project.
+3. Select or create the username.
+4. Tap **survey**.
+5. Wait for an acceptable GNSS fix.
+6. Tap a record type to save a point.
+7. Add notes and photos from the Records view as needed.
+8. Keep tracking on during active survey.
+9. Use Records to select a target for relocation.
+10. Use the Relocate view with the phone held consistently so the top edge represents the facing direction.
+11. Export the project ZIP at the end of the field session.
+12. Verify exported CSVs and photos before clearing browser data or changing devices.
 
-Before field deployment, test the following:
+## Important Cautions
 
-### Install and Launch
+- Data is stored locally in the browser. Clearing site data, uninstalling the browser/PWA, or switching devices may remove local records and photos.
+- Export frequently during fieldwork.
+- Test the app on the intended field device before production use.
+- Background tracking in a browser PWA is limited by the mobile operating system and browser.
+- Relocation accuracy is constrained by current GNSS error, original record GNSS error, compass calibration, phone orientation, magnetic interference, and environmental conditions.
+- Keep the phone away from magnets, vehicle dashboards, metal tools, and other sources of magnetic interference when using compass-based relocation.
 
-- Manifest loads correctly.
-- App installs to home screen.
-- App opens in standalone mode.
-- Theme color displays correctly.
-
-### GNSS
-
-- Browser prompts for location permission.
-- Current location updates.
-- GNSS error displays correctly.
-- Stale fix warning appears when appropriate.
-- Low-accuracy prompt appears above the configured threshold.
-
-### Records
-
-- Project and username selection works.
-- New project and new username fields appear when needed.
-- Artifact type buttons save records.
-- Records page opens from Home and Survey.
-- Search, type filter, and date filter work.
-- Notes save correctly.
-
-### Tracking
-
-- Tracking starts when survey begins.
-- Sticky tracking button appears on Survey page.
-- Tracking can be toggled on and off.
-- Tracking points export in `tracking.csv`.
-
-### Photos
-
-- Camera/photo input opens.
-- Photos attach to records.
-- Photos persist after reload.
-- Photos appear in ZIP export.
-
-### Relocate
-
-- Relocate page opens from record detail.
-- Distance to target updates.
-- Bearing to target displays.
-- Projectile point graphic remains fixed toward the top of the display.
-- `MN` dial rotates as the user physically rotates.
-- Compass permissions are handled gracefully.
-
-### Export
-
-- ZIP export works.
-- `records.csv` is present.
-- `photos.csv` is present.
-- `tracking.csv` is present.
-- Photo files are included in the `photos/` folder.
-
-### Offline
-
-- App reloads offline after first successful online load.
-- Main interface loads while offline.
-- Local records remain available.
-- Export continues to work offline if all required local files are cached.
-
----
-
-## Known Browser Considerations
-
-### iOS Safari
-
-- Use **Add to Home Screen** for standalone installation.
-- Device orientation and compass behavior may require explicit user interaction.
-- Motion/orientation permissions may need to be granted manually.
-
-### Android Chrome
-
-- PWA installation prompt may appear automatically after eligibility checks.
-- Compass behavior depends on device sensors and browser support.
-
-### Desktop Browsers
-
-- Geolocation may work, but compass heading is usually unavailable.
-- Use demo mode for interface testing.
-
----
-
-## Future Versioning Recommendation
-
-For future updates, preserve the V1f baseline unless intentionally changing data structures.
-
-Recommended prompt pattern:
+## Version
 
 ```text
-From the V1f baseline, make the following updates without altering storage keys, CSV schemas, GNSS logic, ZIP export behavior, IndexedDB photo storage, or relocation math unless explicitly requested.
+Point V1g PWA
 ```
-
----
-
-## License / Project Note
-
-Point is intended as an open archaeology site survey tool for field documentation, teaching, and research workflows.
