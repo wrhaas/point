@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1g PWA</title>
+<title>Point V1h PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -71,8 +71,10 @@ button{cursor:pointer;text-transform:lowercase}
 /* Compass & Relocate */
 .compass-wrap{display:flex;justify-content:center;margin:24px 0 18px}
 .compass-ring{width:220px;height:220px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,rgba(229,168,74,.18),rgba(0,0,0,.72) 62%),repeating-conic-gradient(rgba(255,255,255,.16) 0deg,rgba(255,255,255,.16) 2deg,transparent 2deg,transparent 15deg);border:2px solid rgba(229,168,74,.55);overflow:visible}
-.north-indicator{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:900;font-size:13px;color:var(--ochre);letter-spacing:1px;pointer-events:none}
-.compass-arrow.point-pointer{width:92px;height:auto;display:block;transform-origin:50% 50%;transition:transform .18s ease-out,filter .18s ease-out;filter:drop-shadow(0 0 14px rgba(229,168,74,.28));user-select:none;pointer-events:none;z-index:2}
+.ahead-indicator{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:900;font-size:11px;color:var(--ochre);letter-spacing:1px;pointer-events:none;z-index:3}
+.compass-needle-group{width:100%;height:100%;position:absolute;top:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:50% 50%;transition:transform .18s ease-out;pointer-events:none}
+.needle-north-label{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:950;font-size:14px;color:var(--ochre);text-shadow:0 0 6px rgba(0,0,0,.9);pointer-events:none}
+.compass-arrow.point-pointer{width:92px;height:auto;display:block;transition:filter .18s ease-out;filter:drop-shadow(0 0 14px rgba(229,168,74,.28));user-select:none;pointer-events:none;z-index:2}
 .relocate-distance{text-align:center;font-size:44px;font-weight:950;letter-spacing:-.06em}
 .relocate-bearing{text-align:center;color:var(--muted);font-family:var(--mono);font-size:13px}
 
@@ -122,7 +124,7 @@ button{cursor:pointer;text-transform:lowercase}
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1g PWA</span>
+      <span id="versionBadge" class="pill neutral">V1h PWA</span>
       <button class="nav-menu-btn global-nav-toggle" aria-label="navigation menu">nav ▾</button>
     </div>
   </div>
@@ -135,6 +137,7 @@ button{cursor:pointer;text-transform:lowercase}
     <input id="newUsernameInput" placeholder="New username" style="display:none;margin-top:10px">
     <button id="startSurveyBtn" class="button full" style="margin-top:18px">survey</button>
     <button id="homeRecordsBtn" class="button nav-action-btn full" style="margin-top:10px">records</button>
+    <button id="homeSettingsBtn" class="button nav-action-btn full" style="margin-top:10px">settings</button>
     <p class="helper" style="margin-top:14px">Select a project and username. These values are attached to every saved point and tracking record.</p>
     <footer class="lab-footer">
       <img src="fal_logo.png" alt="forager archaeology lab logo" class="lab-logo">
@@ -256,8 +259,11 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="field-row"><span>Current GNSS error</span><span id="relocateCurrentError">—</span></div>
     <div class="compass-wrap">
       <div class="compass-ring">
-        <div class="north-indicator">N (AHEAD)</div>
-        <img id="compassArrow" class="compass-arrow point-pointer" src="WMPcompass.png" alt="projectile point relocation pointer">
+        <div class="ahead-indicator">AHEAD</div>
+        <div id="compassNeedleGroup" class="compass-needle-group">
+          <div class="needle-north-label">N</div>
+          <img id="compassArrow" class="compass-arrow point-pointer" src="WMPcompass.png" alt="projectile point relocation pointer">
+        </div>
       </div>
     </div>
     <div id="relocateDistance" class="relocate-distance">—</div>
@@ -326,13 +332,15 @@ button{cursor:pointer;text-transform:lowercase}
 <input id="photoInput" type="file" accept="image/*" capture="environment" style="display:none">
 <script src="jszip.min.js"></script>
 <script>
-/* Point V1g PWA application logic */
+/* Point V1h PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
   usernames: "point.usernames.v4",
   settings: "point.settings.v4",
-  track: "point.track.v4"
+  track: "point.track.v4",
+  deviceId: "point.device_id.v4",
+  projectMeta: "point.project_metadata.v4"
 };
 const SRC_REAL = "browser geolocation", SRC_SIM = "simulated demo position";
 const DEMO_MODE = new URLSearchParams(location.search).has("demo");
@@ -371,6 +379,56 @@ function saveRecords(v){return setJSON(STORAGE.records,v)}
 function getTrackPoints(){return getJSON(STORAGE.track,[])}
 function getSettings(){return getJSON(STORAGE.settings,{project:"",username:"",positionFormat:"utm",units:"meters"})}
 function saveSettings(s){return setJSON(STORAGE.settings,s)}
+
+/* Device Identification & Metadata Generation */
+function getDeviceId(){
+  let id=localStorage.getItem(STORAGE.deviceId);
+  if(!id){
+    if(typeof crypto!=="undefined"&&crypto.randomUUID){
+      id=crypto.randomUUID();
+    }else{
+      id="dev_"+Math.random().toString(36).substring(2,15)+"_"+Date.now().toString(36);
+    }
+    localStorage.setItem(STORAGE.deviceId,id);
+  }
+  return id;
+}
+
+function getDeviceMakeModel(){
+  const ua=navigator.userAgent||"Unknown Device";
+  let platform=navigator.platform||"";
+  if(navigator.userAgentData){
+    const uad=navigator.userAgentData;
+    platform=uad.platform||platform;
+  }
+  return `${platform} | ${ua}`;
+}
+
+function ensureProjectMetadata(projName){
+  if(!projName)return;
+  const metaStore=getJSON(STORAGE.projectMeta,{});
+  if(!metaStore[projName]){
+    metaStore[projName]={
+      projectName:projName,
+      deviceId:getDeviceId(),
+      deviceMakeModel:getDeviceMakeModel(),
+      createdAtUTC:new Date().toISOString()
+    };
+    setJSON(STORAGE.projectMeta,metaStore);
+  }
+}
+
+function buildProjectMetadataText(projName){
+  ensureProjectMetadata(projName);
+  const metaStore=getJSON(STORAGE.projectMeta,{});
+  const m=metaStore[projName]||{
+    projectName:projName,
+    deviceId:getDeviceId(),
+    deviceMakeModel:getDeviceMakeModel(),
+    createdAtUTC:new Date().toISOString()
+  };
+  return `Project Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
+}
 
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
 async function acquireWakeLock(){
@@ -416,6 +474,7 @@ async function exportProjectDataZip(){
   zip.file("records.csv",buildProjectRecordsCSV());
   zip.file("photos.csv",await buildProjectPhotosCSV());
   zip.file("tracking.csv",buildProjectTrackingCSV());
+  zip.file("projectMetadata.txt",buildProjectMetadataText(currentProject));
   const folder=zip.folder("photos");
   photos.forEach(p=>{const b=photoBlob(p);if(!b)return;const fn=String(p["photo.file"]||"").replace(/^photos\//,"").trim();if(fn)folder.file(fn,b)});
   const blob=await zip.generateAsync({type:"blob"}),url=URL.createObjectURL(blob),link=document.createElement("a");
@@ -497,16 +556,24 @@ function startDemoHeading(){
 
 function setPointerAngle(target){
   pointerAngle += ((((target - pointerAngle + 540) % 360) + 360) % 360) - 180;
-  const a = el("compassArrow");
-  if(a) a.style.transform = `rotate(${pointerAngle}deg)`;
+  const grp = el("compassNeedleGroup");
+  if(grp) grp.style.transform = `rotate(${pointerAngle}deg)`;
 }
 
 function ensureDefaults(){
-  if(!localStorage.getItem(STORAGE.projects))setJSON(STORAGE.projects,["miscellaneous"]);
-  else{
+  if(!localStorage.getItem(STORAGE.projects)){
+    setJSON(STORAGE.projects,["miscellaneous"]);
+    ensureProjectMetadata("miscellaneous");
+  }else{
     const p=getJSON(STORAGE.projects,[]);
-    if(!p.length)setJSON(STORAGE.projects,["miscellaneous"]);
+    if(!p.length){
+      setJSON(STORAGE.projects,["miscellaneous"]);
+      ensureProjectMetadata("miscellaneous");
+    }else{
+      p.forEach(ensureProjectMetadata);
+    }
   }
+  ensureProjectMetadata("miscellaneous");
   if(!localStorage.getItem(STORAGE.usernames))setJSON(STORAGE.usernames,[]);
   const s=getSettings();
   s.positionFormat=s.positionFormat||"utm";
@@ -544,7 +611,9 @@ function maybeAddValue(k,v){
   const c=String(v||"").trim();if(!c)return null;
   const list=getJSON(k,[]),ex=list.find(i=>i.toLowerCase()===c.toLowerCase());
   if(ex)return ex;
-  list.push(c);setJSON(k,list);return c;
+  list.push(c);setJSON(k,list);
+  if(k===STORAGE.projects)ensureProjectMetadata(c);
+  return c;
 }
 
 function readIdentityFromHome(){
@@ -553,6 +622,7 @@ function readIdentityFromHome(){
   if(u==="__new__")u=maybeAddValue(STORAGE.usernames,el("newUsernameInput").value);
   if(!p||!u){showToast("Select project and username.");return false}
   currentProject=p;currentUsername=u;
+  ensureProjectMetadata(p);
   const s=getSettings();s.project=p;s.username=u;saveSettings(s);
   renderOpening();return true;
 }
@@ -812,6 +882,11 @@ function bindEvents(){
     showPage("review");
   });
 
+  el("homeSettingsBtn").addEventListener("click",()=>{
+    if(!readIdentityFromHomeIfVisible())return;
+    showPage("settings");
+  });
+
   document.querySelectorAll(".type-btn").forEach(b=>b.addEventListener("click",()=>beginRecord(b.dataset.type)));
 
   el("cancelLowAccuracyBtn").addEventListener("click",()=>{
@@ -876,7 +951,7 @@ async function init(){
   bindEvents();
   renderTrackingButton();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1g PWA demo";
+    el("versionBadge").textContent="V1h PWA demo";
     startDemoHeading();
   }
   startGNSS();
