@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1h PWA</title>
+<title>Point V1i PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -19,6 +19,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0%,rgba(
 .page{display:none;animation:rise .16s ease-out}
 .page.active{display:block}
 #surveyPage{padding-bottom:24px}
+#detailPage{padding-bottom:24px}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;position:relative}
 .brand-block{display:flex;align-items:center;gap:12px;min-width:0}
@@ -71,10 +72,11 @@ button{cursor:pointer;text-transform:lowercase}
 /* Compass & Relocate */
 .compass-wrap{display:flex;justify-content:center;margin:24px 0 18px}
 .compass-ring{width:220px;height:220px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,rgba(229,168,74,.18),rgba(0,0,0,.72) 62%),repeating-conic-gradient(rgba(255,255,255,.16) 0deg,rgba(255,255,255,.16) 2deg,transparent 2deg,transparent 15deg);border:2px solid rgba(229,168,74,.55);overflow:visible}
-.ahead-indicator{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:900;font-size:11px;color:var(--ochre);letter-spacing:1px;pointer-events:none;z-index:3}
-.compass-needle-group{width:100%;height:100%;position:absolute;top:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:50% 50%;transition:transform .18s ease-out;pointer-events:none}
-.needle-north-label{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:950;font-size:14px;color:var(--ochre);text-shadow:0 0 6px rgba(0,0,0,.9);pointer-events:none}
-.compass-arrow.point-pointer{width:92px;height:auto;display:block;transition:filter .18s ease-out;filter:drop-shadow(0 0 14px rgba(229,168,74,.28));user-select:none;pointer-events:none;z-index:2}
+.ahead-indicator{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:900;font-size:11px;color:var(--ochre);letter-spacing:1px;pointer-events:none;z-index:4}
+.compass-north-dial{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:3;transition:transform .18s ease-out}
+.dial-north-label{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:950;font-size:14px;color:var(--ochre);text-shadow:0 0 6px rgba(0,0,0,.9)}
+.compass-needle-group{width:100%;height:100%;position:absolute;top:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:50% 50%;transition:transform .18s ease-out;pointer-events:none;z-index:2}
+.compass-arrow.point-pointer{width:92px;height:auto;display:block;transition:filter .18s ease-out;filter:drop-shadow(0 0 14px rgba(229,168,74,.28));user-select:none;pointer-events:none}
 .relocate-distance{text-align:center;font-size:44px;font-weight:950;letter-spacing:-.06em}
 .relocate-bearing{text-align:center;color:var(--muted);font-family:var(--mono);font-size:13px}
 
@@ -114,6 +116,7 @@ button{cursor:pointer;text-transform:lowercase}
   <button class="nav-dropdown-item" data-nav="settings"><span>settings</span> <span>⚙</span></button>
 </div>
 
+<!-- Home Page -->
 <section id="homePage" class="page active">
   <div class="topbar">
     <div class="brand-block">
@@ -124,7 +127,7 @@ button{cursor:pointer;text-transform:lowercase}
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1h PWA</span>
+      <span id="versionBadge" class="pill neutral">V1i PWA</span>
       <button class="nav-menu-btn global-nav-toggle" aria-label="navigation menu">nav ▾</button>
     </div>
   </div>
@@ -147,6 +150,7 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
 </section>
 
+<!-- Survey Page -->
 <section id="surveyPage" class="page">
   <div class="topbar">
     <div class="brand-block">
@@ -182,6 +186,7 @@ button{cursor:pointer;text-transform:lowercase}
   <div id="gnssReadout" class="status neutral">acquiring position...</div>
 </section>
 
+<!-- Records Review Page -->
 <section id="reviewPage" class="page">
   <div class="topbar">
     <div class="brand-block">
@@ -221,6 +226,7 @@ button{cursor:pointer;text-transform:lowercase}
   <div id="recordList"></div>
 </section>
 
+<!-- Record Detail Page -->
 <section id="detailPage" class="page">
   <div class="topbar">
     <div class="brand-block">
@@ -238,6 +244,7 @@ button{cursor:pointer;text-transform:lowercase}
   <div id="detailContent"></div>
 </section>
 
+<!-- Relocate Page -->
 <section id="relocatePage" class="page">
   <div class="topbar">
     <div class="brand-block">
@@ -260,8 +267,10 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="compass-wrap">
       <div class="compass-ring">
         <div class="ahead-indicator">AHEAD</div>
+        <div id="compassNorthDial" class="compass-north-dial">
+          <div class="dial-north-label">N</div>
+        </div>
         <div id="compassNeedleGroup" class="compass-needle-group">
-          <div class="needle-north-label">N</div>
           <img id="compassArrow" class="compass-arrow point-pointer" src="WMPcompass.png" alt="projectile point relocation pointer">
         </div>
       </div>
@@ -272,6 +281,7 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
 </section>
 
+<!-- Settings Page -->
 <section id="settingsPage" class="page">
   <div class="topbar">
     <div class="brand-block">
@@ -316,6 +326,14 @@ button{cursor:pointer;text-transform:lowercase}
     <button id="recordsExportDataBtn" class="button nav-action-btn full">export data</button>
   </div>
 </div>
+<div id="detailStickyFooter" class="sticky-bottom-bar" style="display:none">
+  <div class="shell-inner">
+    <div class="button-row">
+      <button id="detailStickyAddPhotoBtn" class="button nav-action-btn">add photo</button>
+      <button id="detailStickyRelocateBtn" class="button nav-action-btn">relocate</button>
+    </div>
+  </div>
+</div>
 
 <div id="toast" class="toast">point saved</div>
 <div id="lowAccuracyModal" class="modal">
@@ -332,7 +350,7 @@ button{cursor:pointer;text-transform:lowercase}
 <input id="photoInput" type="file" accept="image/*" capture="environment" style="display:none">
 <script src="jszip.min.js"></script>
 <script>
-/* Point V1h PWA application logic */
+/* Point V1i PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -349,7 +367,7 @@ const MAX_FIX_AGE_MS = 10000, TRACK_INTERVAL_MS = 5000, LOW_ACCURACY_M = 5;
 let currentProject = "", currentUsername = "", latestPosition = null, gnssMessage = "", simTimer = null;
 let pendingType = null, pendingPosition = null, selectedRecord = null, relocateTargetRecord = null;
 let trackingActive = false, magneticHeading = null, headingStarted = false, gotAbsolute = false, headingDemo = false;
-let pointerAngle = 0, thumbURLs = [], toastTimer = null;
+let pointerAngle = 0, northAngle = 0, thumbURLs = [], toastTimer = null;
 let wakeLock = null;
 
 const pages = {
@@ -463,9 +481,23 @@ function csvDegrees(v){const n=num(v);return n===null?"NA":String(n)}
 function csvCell(f,v){if(METER_FIELDS.has(f))return csvMeters(v);if(DEGREE_FIELDS.has(f))return csvDegrees(v);return csvText(v)}
 function recordField(r,f){if(f==="ellipsoidHt")return r.ellipsoidHt??r.elevation;if(f==="error.m")return r["error.m"]??r["GNSS.error.m"];if(f==="positionSource")return r.positionSource??"unknown";return r[f]}
 function trackField(p,f){if(f==="ellipsoidHt")return p.ellipsoidHt??p.elevation;if(f==="error.m")return p["error.m"]??p["accuracy.m"]??p["GNSS.error.m"];if(f==="positionSource")return p.positionSource??"unknown";return p[f]}
-function buildProjectRecordsCSV(){const h=["record.id","project","username","type","latitude","longitude","UTM.zone","UTM.east","UTM.north","ellipsoidHt","error.m","positionSource","date.time","notes"],rows=getRecords().filter(r=>r.project===currentProject);return[h.join(","),...rows.map(r=>h.map(f=>csvCell(f,recordField(r,f))).join(","))].join("\n")}
-function buildProjectTrackingCSV(){const h=["time.utc","latitude","longitude","ellipsoidHt","error.m","positionSource"],rows=getTrackPoints().filter(p=>p.project===currentProject);return[h.join(","),...rows.map(p=>h.map(f=>csvCell(f,trackField(p,f))).join(","))].join("\n")}
-async function buildProjectPhotosCSV(){const ids=new Set(getRecords().filter(r=>r.project===currentProject).map(r=>String(r["record.id"]))),h=["photo.id","record.id","photo.file","date.time","notes"],rows=(await dbGetPhotos()).filter(p=>ids.has(String(p["record.id"])));return[h.join(","),...rows.map(p=>h.map(f=>csvText(p[f])).join(","))].join("\n")}
+
+function buildProjectRecordsCSV(){
+  const h=["record.id","project","username","type","latitude","longitude","UTM.zone","UTM.east","UTM.north","ellipsoidHt","error.m","positionSource","date.time","notes"];
+  const rows=getRecords().filter(r=>r.project===currentProject);
+  return[h.join(","),...rows.map(r=>h.map(f=>csvCell(f,recordField(r,f))).join(","))].join("\n");
+}
+function buildProjectTrackingCSV(){
+  const h=["time.utc","latitude","longitude","ellipsoidHt","error.m","positionSource"];
+  const rows=getTrackPoints().filter(p=>p.project===currentProject);
+  return[h.join(","),...rows.map(p=>h.map(f=>csvCell(f,trackField(p,f))).join(","))].join("\n");
+}
+async function buildProjectPhotosCSV(){
+  const ids=new Set(getRecords().filter(r=>r.project===currentProject).map(r=>String(r["record.id"])));
+  const h=["photo.id","record.id","photo.file","date.time","notes"];
+  const rows=(await dbGetPhotos()).filter(p=>ids.has(String(p["record.id"])));
+  return[h.join(","),...rows.map(p=>h.map(f=>csvText(p[f])).join(","))].join("\n");
+}
 
 async function exportProjectDataZip(){
   if(!readIdentityFromHomeIfVisible())return;
@@ -558,6 +590,12 @@ function setPointerAngle(target){
   pointerAngle += ((((target - pointerAngle + 540) % 360) + 360) % 360) - 180;
   const grp = el("compassNeedleGroup");
   if(grp) grp.style.transform = `rotate(${pointerAngle}deg)`;
+}
+
+function setNorthAngle(target){
+  northAngle += ((((target - northAngle + 540) % 360) + 360) % 360) - 180;
+  const dial = el("compassNorthDial");
+  if(dial) dial.style.transform = `rotate(${northAngle}deg)`;
 }
 
 function ensureDefaults(){
@@ -738,14 +776,8 @@ async function renderDetail(){
     <button id="saveNotesBtn" class="button nav-action-btn full" style="margin-top:10px">save notes</button>
     <h3 style="margin-top:20px">Photos</h3>
     ${photos.length?`<div class="photo-grid">${photos.map(p=>`<div class="photo-thumb" title="${escapeHTML(p["photo.file"])}"><img src="${photoSrc(p)}" alt="${escapeHTML(p["photo.file"])}"></div>`).join("")}</div>`:`<div class="empty">No photos attached.</div>`}
-    <div class="button-row" style="margin-top:14px">
-      <button id="addPhotoBtn" class="button nav-action-btn">add photo</button>
-      <button id="relocateBtn" class="button nav-action-btn">relocate</button>
-    </div>
   </div>`;
   el("saveNotesBtn").addEventListener("click",saveDetailNotes);
-  el("addPhotoBtn").addEventListener("click",()=>el("photoInput").click());
-  el("relocateBtn").addEventListener("click",()=>{enableHeading().catch(()=>{});openRelocate(r["record.id"])});
 }
 
 function saveDetailNotes(){
@@ -790,9 +822,10 @@ function updateRelocateDisplay(){
   el("relocateBearing").textContent=`Bearing to target: ${b.toFixed(0)}° (Magnetic ${b.toFixed(0)}°)`;
   el("relocateCurrentError").textContent=formatRelocateErrorUnits(p.GNSS_error_m);
 
-  let rot=b,msg;
+  let rot=b,northRot=0,msg;
   if(magneticHeading!==null){
     rot=normalizeDegrees(b-magneticHeading);
+    northRot=normalizeDegrees(360-magneticHeading);
     msg = headingDemo
       ? `DEMO heading — not navigation guidance. Simulated heading: ${magneticHeading.toFixed(0)}°.`
       : `Top of phone is heading ${magneticHeading.toFixed(0)}°. Pointer points directly to target.`;
@@ -804,6 +837,7 @@ function updateRelocateDisplay(){
   else if(!fixIsFresh(p))msg+=" GNSS fix is stale.";
 
   setPointerAngle(rot);
+  setNorthAngle(northRot);
 
   const cur=p.GNSS_error_m,tgt=targetError(t),tol=(cur!==null&&tgt!==null)?Math.hypot(cur,tgt):null;
   const level=tol!==null?(d<=tol?0:d<=2*tol?1:2):(d<=2?0:d<=10?1:2);
@@ -819,6 +853,7 @@ function showPage(n){
   pages[n].classList.add("active");
   el("surveyStickyFooter").style.display = n==="survey" ? "flex" : "none";
   el("recordsStickyFooter").style.display = n==="review" ? "flex" : "none";
+  el("detailStickyFooter").style.display = n==="detail" ? "flex" : "none";
   if(n==="survey")renderSurvey();
   if(n==="review")renderReview();
   if(n==="settings")renderSettings();
@@ -917,6 +952,13 @@ function bindEvents(){
     showToast(trackingActive?"tracking":"tracking off");
   });
 
+  el("detailStickyAddPhotoBtn").addEventListener("click",()=>el("photoInput").click());
+  el("detailStickyRelocateBtn").addEventListener("click",()=>{
+    if(!selectedRecord)return;
+    enableHeading().catch(()=>{});
+    openRelocate(selectedRecord["record.id"]);
+  });
+
   el("recordSearchInput").addEventListener("input",renderReview);
   el("recordTypeFilter").addEventListener("change",renderReview);
   el("recordDateFilter").addEventListener("change",renderReview);
@@ -951,7 +993,7 @@ async function init(){
   bindEvents();
   renderTrackingButton();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1h PWA demo";
+    el("versionBadge").textContent="V1i PWA demo";
     startDemoHeading();
   }
   startGNSS();

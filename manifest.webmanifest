@@ -1,8 +1,8 @@
 {
-  "name": "Point V1h PWA",
+  "name": "Point V1i PWA",
   "short_name": "Point",
-  "description": "Offline-capable archaeological pedestrian survey, point recording, photo documentation, tracking, and relocation tool.",
-  "id": "./?point-v1h",
+  "description": "Offline-capable archaeological site survey and point relocation tool.",
+  "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -1,12 +1,61 @@
-# Point V1h PWA
+# Point V1i PWA
 
-Point V1h is a single-file Progressive Web App (PWA) for archaeological pedestrian survey, point recording, photo attachment, tracking, record review, and relocation guidance.
+**Point V1i PWA** is an offline-capable archaeological pedestrian survey application for recording artifact points, GNSS coordinates, photos, project metadata, movement tracks, and relocation bearings in the field.
 
-This release is based on the Point V1g baseline and adds V1h project metadata export, relocation compass label behavior changes, and a home-page settings shortcut.
+This release is based on the V1h baseline and introduces targeted V1i updates while preserving existing app functionality.
 
-## Package Contents
+---
 
-A typical Point V1h deployment folder should include:
+## Core Purpose
+
+Point is designed for mobile field recording during archaeological survey. It supports:
+
+- Project-based point recording
+- Username-based observer tracking
+- Artifact/material class selection
+- Browser GNSS coordinate capture
+- UTM coordinate conversion
+- IndexedDB photo attachment storage
+- Continuous tracking logs
+- Record review and filtering
+- Relocation/navigation back to recorded points
+- ZIP-based project data export
+- Offline/PWA use when deployed with companion files
+
+---
+
+## V1i Changes from V1h
+
+### 1. Relocation Tool Fix
+
+The relocation tool now separates the target pointer from the north indicator:
+
+- **AHEAD** remains fixed at the top of the relocation tool.
+- The projectile point pointer rotates independently so that the top of the PNG graphic points toward the selected target relative to the user/device orientation.
+- The **N** indicator rotates independently to show north relative to the user's current orientation.
+
+This corrects the V1h behavior where the north indicator was fixed relative to the pointer graphic rather than independently reflecting north.
+
+### 2. Sticky Record Detail Actions
+
+On the Record Detail page, the following buttons are now sticky in a bottom action bar:
+
+- `add photo`
+- `relocate`
+
+This keeps key field actions accessible even when a record contains long notes or many photos.
+
+### 3. Active Username in Records
+
+Each newly saved observation explicitly records the active username.
+
+The `records.csv` export includes a `username` column so observer identity is preserved in exported project data.
+
+---
+
+## Required Project Files
+
+A complete V1i deployment package should include:
 
 ```text
 index.html
@@ -21,156 +70,149 @@ icons/maskable-512.png
 README.md
 ```
 
-## Version
+### Notes
+
+- `index.html` contains the main application interface and logic.
+- `jszip.min.js` must be available locally for offline ZIP export.
+- `sw.js` enables app-shell caching and offline startup.
+- `manifest.webmanifest` enables installable PWA behavior.
+- `WMPcompass.png` is used as the Point logo and relocation pointer graphic.
+- `fal_logo.png` is used for Forager Archaeology Lab branding on the home page.
+
+---
+
+## Browser and Device Requirements
+
+Point V1i is intended for modern mobile browsers.
+
+Recommended:
+
+- Android Chrome or Chromium-based browser
+- iOS Safari or installed iOS PWA mode
+- HTTPS hosting for GNSS access
+- Device with GPS/GNSS sensor
+- Device with orientation/compass support for relocation mode
+- Sufficient local storage for photos and records
+
+Important limitations:
+
+- Browser GNSS generally requires HTTPS, except on `localhost`.
+- Compass/orientation permissions may require a user gesture, especially on iOS.
+- GNSS and compass quality vary by device, case, local magnetic interference, canopy, terrain, and sky visibility.
+- The app should be field-tested on the exact devices used by survey crews.
+
+---
+
+## Installation / Deployment
+
+### Option 1: GitHub Pages
+
+1. Create a GitHub repository.
+2. Upload the required project files.
+3. Ensure `index.html`, `manifest.webmanifest`, `sw.js`, `jszip.min.js`, and image assets are in the expected paths.
+4. Enable GitHub Pages from the repository settings.
+5. Visit the published HTTPS URL on a mobile device.
+6. Use the browser menu to install/add the app to the home screen.
+
+### Option 2: Static Web Server
+
+Host the files on any HTTPS-capable static web server.
+
+Example file structure:
 
 ```text
-Point V1h PWA
+/point-v1i/
+  index.html
+  manifest.webmanifest
+  sw.js
+  jszip.min.js
+  WMPcompass.png
+  fal_logo.png
+  /icons/
+    icon-192.png
+    icon-512.png
+    maskable-512.png
 ```
 
-Visible in the app as:
+---
+
+## Offline Use
+
+Point V1i is designed to work offline after the first successful load if deployed with:
+
+- `index.html`
+- `manifest.webmanifest`
+- `sw.js`
+- local `jszip.min.js`
+- required image/icon assets
+
+To confirm offline behavior:
+
+1. Open the hosted app while online.
+2. Allow the service worker to install.
+3. Reload the app once.
+4. Switch the device to airplane mode.
+5. Reopen the app from the browser or installed PWA icon.
+6. Confirm the interface loads and existing local data remains accessible.
+
+GNSS may still work offline depending on device hardware and operating system behavior, but map/network services are not required by Point V1i.
+
+---
+
+## Data Storage
+
+Point V1i stores data locally in the browser.
+
+### LocalStorage
+
+Used for:
+
+- Records
+- Projects
+- Usernames
+- Settings
+- Tracking logs
+- Device identifier
+- Project metadata
+
+Storage keys include:
 
 ```text
-V1h PWA
+point.records.v4
+point.projects.v4
+point.usernames.v4
+point.settings.v4
+point.track.v4
+point.device_id.v4
+point.project_metadata.v4
 ```
 
-Demo mode may display:
+### IndexedDB
+
+Used for photo attachments.
+
+Database:
 
 ```text
-V1h PWA demo
+PointDB_v1
 ```
 
-## Major Features
-
-- Mobile-first archaeological field recording interface
-- Project and username selection
-- Default project support using `miscellaneous`
-- Eight one-tap recording categories:
-  - lithic
-  - ceramic
-  - faunal
-  - metal
-  - groundstone
-  - TAR
-  - feature
-  - other
-- Browser GNSS/geolocation recording
-- UTM coordinate conversion
-- WGS84 spatial datum display
-- Ellipsoid height storage
-- GNSS error storage
-- Low-accuracy confirmation prompt
-- Record search, filter, review, and detail pages
-- Notes editing per record
-- Photo attachment using IndexedDB Blob storage
-- Project ZIP export with records, photos, tracking, and project metadata
-- Tracking toggle with sticky Survey-page control
-- Screen Wake Lock support while tracking is active
-- Relocate tool with projectile-point bearing needle
-- Universal navigation menu
-- PWA manifest and service-worker support
-
-## V1h Changes from V1g
-
-### 1. Project Metadata File
-
-When a project is created, Point V1h automatically generates a project metadata record containing:
+Object store:
 
 ```text
-Project Name
-Device Identifier
-Device Make and Model
-Creation Date (UTC)
+photos
 ```
 
-The metadata is persisted in browser localStorage and included during project export as:
+Photos are stored as browser `Blob` objects when supported.
+
+---
+
+## Exported ZIP Contents
+
+Using `export data` creates a project ZIP file named:
 
 ```text
-projectMetadata.txt
-```
-
-The default `miscellaneous` project receives a metadata record automatically the first time the app is opened.
-
-### 2. Relocation Tool N Label Behavior
-
-In the relocation tool:
-
-- `AHEAD` remains fixed at the top of the compass tool.
-- The projectile-point graphic rotates to indicate the target direction relative to the top of the phone.
-- The `N` label is fixed relative to the rotating bearing needle graphic rather than fixed to the screen.
-
-This means the `N` label rotates with the projectile-point bearing group while `AHEAD` remains a stable forward-facing reference.
-
-### 3. Home Page Settings Button
-
-A dedicated `settings` button has been added to the Home page, allowing direct navigation from Home to Settings.
-
-## Field Workflow
-
-### 1. Open the App
-
-Open `index.html` from the hosted PWA location. For full PWA behavior, the app should be served over HTTPS or from localhost during testing.
-
-### 2. Select or Create a Project
-
-On the Home page:
-
-1. Select an existing project or choose `New project...`.
-2. Enter the project name if creating a new project.
-3. Select or create a username.
-4. Tap `survey` to begin recording.
-
-If this is the first app launch, the default project is:
-
-```text
-miscellaneous
-```
-
-### 3. Record Points
-
-On the Survey page, tap one of the eight category buttons to save a point.
-
-If GNSS error is greater than the low-accuracy threshold, the app prompts for confirmation before recording.
-
-### 4. Review Records
-
-Use the `records` button or the global navigation menu to open the Records page.
-
-Records can be searched and filtered by:
-
-- Text search
-- Type
-- Date
-
-Tap a record to open its detail page.
-
-### 5. Add Notes and Photos
-
-On the Record detail page:
-
-- Edit and save notes.
-- Add photos using the device camera or image picker.
-- Open the Relocate tool for that record.
-
-Photos are stored in IndexedDB as Blob objects for improved mobile compatibility.
-
-### 6. Relocate a Record
-
-Open a record and tap `relocate`.
-
-The Relocate tool uses:
-
-- Current live GNSS position
-- Target record latitude and longitude
-- Device orientation / compass heading, when available
-
-The projectile-point graphic rotates to indicate the direction to the target relative to the phone. Point the top of the phone toward the bearing indicated by the graphic to walk toward the object.
-
-## Export Contents
-
-Project export creates a ZIP file named approximately:
-
-```text
-<project_name>_export.zip
+[project]_export.zip
 ```
 
 The ZIP contains:
@@ -181,11 +223,16 @@ photos.csv
 tracking.csv
 projectMetadata.txt
 /photos/
+  [record-id]_01.jpg
+  [record-id]_02.jpg
+  ...
 ```
 
 ### records.csv
 
-Contains recorded point data for the active project, including:
+Includes one row per recorded observation.
+
+Fields:
 
 ```text
 record.id
@@ -206,7 +253,9 @@ notes
 
 ### photos.csv
 
-Contains the photo index for photos associated with the active project:
+Includes one row per photo attachment.
+
+Fields:
 
 ```text
 photo.id
@@ -218,7 +267,9 @@ notes
 
 ### tracking.csv
 
-Contains tracking points for the active project:
+Includes continuous tracking points collected while tracking is active.
+
+Fields:
 
 ```text
 time.utc
@@ -231,95 +282,138 @@ positionSource
 
 ### projectMetadata.txt
 
-Contains project-level metadata:
+Automatically generated for each project.
+
+Includes:
 
 ```text
-Project Name: <project name>
-Device Identifier: <persistent browser/device identifier>
-Device Make and Model: <platform and browser user-agent information>
-Creation Date (UTC): <ISO UTC timestamp>
+Project Name
+Device Identifier
+Device Make and Model
+Creation Date (UTC)
 ```
 
-## Data Storage
+The default `miscellaneous` project receives metadata automatically the first time the app is opened.
 
-Point V1h uses browser storage.
+---
 
-### localStorage Keys
+## Using the App
+
+### Start a Survey
+
+1. Open the app.
+2. Select or create a project.
+3. Select or create a username.
+4. Tap `survey`.
+5. Wait for GNSS to acquire a position.
+6. Tap an artifact/material class button to record a point.
+
+Available type buttons include:
+
+- lithic
+- ceramic
+- faunal
+- metal
+- groundstone
+- TAR
+- feature
+- other
+
+### Add Notes and Photos
+
+1. Open `records`.
+2. Select a record.
+3. Add notes in the notes field.
+4. Tap `save notes`.
+5. Use the sticky `add photo` button to attach a photo.
+
+### Relocate a Record
+
+1. Open `records`.
+2. Select a record.
+3. Tap the sticky `relocate` button.
+4. Hold the phone in the direction of travel.
+5. Use the fixed `AHEAD` reference and rotating projectile pointer to move toward the target.
+6. Use the independently rotating `N` indicator to interpret north relative to device orientation.
+
+### Export Data
+
+Tap `export data` from the Survey or Records page.
+
+The project export ZIP is generated locally in the browser.
+
+---
+
+## Field Testing Checklist
+
+Before operational field use, test the following:
+
+- App loads over HTTPS.
+- App installs as a PWA.
+- App opens after airplane mode is enabled.
+- GNSS coordinates update outdoors.
+- Accuracy readout behaves as expected.
+- Low-accuracy warning appears when appropriate.
+- Points are saved with the correct project and username.
+- `records.csv` includes the `username` column.
+- Photos attach successfully and persist after reload.
+- ZIP export includes CSVs, photos, and `projectMetadata.txt`.
+- Relocation pointer aims toward known targets.
+- `N` rotates independently of the pointer.
+- Sticky `add photo` and `relocate` buttons remain visible on Record Detail page.
+- Data remains available after closing and reopening the app.
+
+---
+
+## Data Management Cautions
+
+Point V1i stores survey data locally in the browser until exported.
+
+To reduce data-loss risk:
+
+- Export data frequently.
+- Verify exported ZIP contents before clearing browser storage.
+- Avoid clearing site data during active fieldwork.
+- Do not rely on a single device copy as the only data archive.
+- Back up exported ZIP files at the end of each field session.
+
+---
+
+## Version Notes
+
+### V1i
+
+- Fixed relocation interface so the pointer aims toward the target relative to device orientation.
+- Added independently rotating north indicator.
+- Kept `AHEAD` fixed at top of relocation tool.
+- Made `add photo` and `relocate` sticky on Record Detail page.
+- Confirmed active username is stored with each new observation.
+- Confirmed `records.csv` exports username.
+
+### V1h Baseline Features Retained
+
+- Project metadata auto-generation.
+- `projectMetadata.txt` included in ZIP export.
+- Home page settings button.
+- Offline/PWA support.
+- IndexedDB photo storage.
+- ZIP project export.
+- Tracking log export.
+- Global navigation menu.
+- Wake lock support during tracking.
+
+---
+
+## License / Use
+
+No license is specified in this package. Add a project-specific license file if distributing Point V1i publicly or using it in a course, lab, or field project.
+
+---
+
+## Recommended Citation / Provenance Note
+
+If used in archaeological fieldwork or instruction, document the deployed version and testing status in project records, for example:
 
 ```text
-point.records.v4
-point.projects.v4
-point.usernames.v4
-point.settings.v4
-point.track.v4
-point.device_id.v4
-point.project_metadata.v4
-```
-
-### IndexedDB
-
-Photo blobs are stored in:
-
-```text
-Database: PointDB_v1
-Object store: photos
-```
-
-## Sensor and Accuracy Notes
-
-Point V1h depends on browser-provided geolocation and orientation APIs.
-
-Important cautions:
-
-- GNSS accuracy depends on the device, sky view, terrain, canopy, nearby structures, and multipath conditions.
-- Device orientation depends on magnetometer / IMU behavior and may require calibration.
-- Browser support for compass heading varies across iOS, Android, and desktop browsers.
-- GNSS course-over-ground is not reliable when the user is stationary or moving slowly.
-- For pedestrian relocation, the device compass is generally more useful than GNSS movement heading because the user may pivot in place while searching.
-
-## PWA Deployment Notes
-
-For best results:
-
-1. Host the folder over HTTPS.
-2. Keep `index.html`, `manifest.webmanifest`, `sw.js`, and assets in the expected relative paths.
-3. Use a real local copy of `jszip.min.js` if offline ZIP export is required.
-4. Confirm that the service worker cache list matches the actual deployed filenames.
-5. Test installation and offline loading on the intended field devices.
-
-## Known Limitations
-
-- A web PWA cannot guarantee continuous GNSS tracking if the operating system suspends the browser or aggressively manages background activity.
-- Screen Wake Lock can help while the app is foregrounded, but support varies by browser and platform.
-- Device make/model is inferred from browser platform and user-agent information, which may be incomplete or privacy-limited.
-- Compass behavior may require user permission and physical calibration.
-- Data is stored locally in the browser until exported; clearing browser storage may delete records and photos.
-
-## Recommended Field Testing Checklist
-
-Before field deployment, test the following on the actual survey devices:
-
-- App opens over HTTPS
-- PWA installs successfully
-- Location permission works
-- Compass/orientation permission works
-- Point recording works outdoors
-- Low-accuracy warning appears when expected
-- Records page search and filters work
-- Notes save correctly
-- Photos attach and persist after app restart
-- Relocate pointer behaves correctly while walking and rotating the phone
-- Tracking toggle records track points
-- ZIP export downloads successfully
-- ZIP contains `records.csv`, `photos.csv`, `tracking.csv`, `projectMetadata.txt`, and photo files
-- Exported CSV files open correctly in spreadsheet/GIS workflows
-
-## Credits
-
-Developed for archaeological field survey workflows associated with Forager Archaeology Lab.
-
-Website:
-
-```text
-https://www.foragerarchaeology.org
+Field data were collected using Point V1i PWA, an offline-capable browser-based survey recording tool. The deployed package included index.html, manifest.webmanifest, sw.js, local jszip.min.js, WMPcompass.png, FAL branding assets, and app icons. Device GNSS and compass performance were field-tested before use.
 ```
