@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Point Survey</title>
+<link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#11100d" />
-<meta name="description" content="Point V1f - Open archaeology siteless survey app" />
-<link rel="manifest" href="./manifest.webmanifest" />
-<title>Point — Archaeological Survey App</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
 
 <style>
 :root {
@@ -17,9 +18,6 @@
   --muted: #b9aa8c;
   --line: rgba(247,236,211,.16);
   --ochre: #e5a84a;
-  --artifact-bg: #6f4a1f;
-  --artifact-text: #fff3d8;
-  --nav-btn-bg: #352a1b;
   --green: #39d98a;
   --yellow: #ffd166;
   --red: #ff5b57;
@@ -40,7 +38,7 @@ body {
     linear-gradient(160deg, #090806, var(--bg));
   color: var(--text);
   font-family: var(--sans);
-  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
 }
 
 .shell {
@@ -48,7 +46,7 @@ body {
   margin: 0 auto;
   min-height: 100vh;
   padding: 16px;
-  position: relative;
+  padding-bottom: 90px;
 }
 
 .page {
@@ -146,8 +144,8 @@ label {
   color: #f2c879;
   font-size: 12px;
   font-weight: 850;
-  text-transform: lowercase;
-  letter-spacing: .08em;
+  text-transform: uppercase;
+  letter-spacing: .1em;
 }
 
 input,
@@ -169,13 +167,12 @@ textarea {
 }
 
 textarea {
-  min-height: 110px;
+  min-height: 100px;
   resize: vertical;
 }
 
 button {
   cursor: pointer;
-  text-transform: lowercase;
 }
 
 .button {
@@ -185,45 +182,25 @@ button {
   font-weight: 900;
   color: #17110a;
   background: var(--ochre);
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
   text-align: center;
   text-decoration: none;
+  display: inline-block;
 }
 
-.button:active {
-  transform: scale(.98);
-}
-
-.button.full {
-  width: 100%;
-}
-
-.nav-action-btn {
-  background: var(--nav-btn-bg);
+.button.secondary {
+  background: #352a1b;
   color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 13px 15px;
-  font-weight: 900;
-  box-shadow: none;
-  text-transform: lowercase;
-}
-
-.nav-action-btn:active {
-  transform: scale(.98);
-}
-
-.nav-action-btn.full {
-  width: 100%;
 }
 
 .button.ghost {
   background: transparent;
   color: #f2c879;
   border: 1px solid var(--line);
-  text-transform: lowercase;
+}
+
+.button.full {
+  width: 100%;
 }
 
 .button-row {
@@ -243,18 +220,31 @@ button {
 }
 
 .type-btn {
-  min-height: 84px;
-  border: 1px solid rgba(229,168,74,.42);
-  border-radius: 23px;
-  background: var(--artifact-bg);
-  color: var(--artifact-text);
-  font-size: 20px;
-  font-weight: 950;
+  min-height: 80px;
+  border: 1px solid rgba(229,168,74,.3);
+  border-radius: 20px;
+  background:
+    linear-gradient(145deg, rgba(229,168,74,.22), rgba(229,168,74,.03)),
+    #1c160f;
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 900;
   text-transform: lowercase;
+  display: grid;
+  place-items: center;
 }
 
 .type-btn:active {
-  transform: scale(.97);
+  transform: scale(.98);
+  background: rgba(229,168,74,.35);
+}
+
+.nav-action-btn {
+  background: #251e14;
+  color: var(--text);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  text-transform: lowercase;
 }
 
 .status {
@@ -293,41 +283,10 @@ button {
   font-size: 13px;
 }
 
-.field-row span:first-child {
-  color: var(--muted);
-}
-
+.field-row span:first-child { color: var(--muted); }
 .field-row span:last-child {
   text-align: right;
   font-family: var(--mono);
-}
-
-.readonly-field-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  align-items: center;
-  padding: 13px 14px;
-  margin-bottom: 12px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: rgba(255,255,255,.035);
-}
-
-.readonly-label {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: .08em;
-  text-transform: lowercase;
-}
-
-.readonly-value {
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 900;
-  text-align: right;
-  overflow-wrap: anywhere;
 }
 
 .helper {
@@ -370,17 +329,16 @@ button {
   object-fit: cover;
 }
 
-/* Compass UI */
 .compass-wrap {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 24px 0 18px;
+  margin: 22px 0 16px;
 }
 
 .compass-bezel {
-  width: 230px;
-  height: 230px;
+  width: 220px;
+  height: 220px;
   border-radius: 50%;
   position: relative;
   display: grid;
@@ -417,14 +375,13 @@ button {
 
 .north-label {
   position: absolute;
-  top: 10px;
+  top: 8px;
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--mono);
   font-weight: 950;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--ochre);
-  letter-spacing: .06em;
 }
 
 .cardinal-marker {
@@ -434,15 +391,14 @@ button {
   font-size: 11px;
   color: var(--muted);
 }
-
 .cardinal-e { right: 10px; top: 50%; transform: translateY(-50%); }
-.cardinal-s { bottom: 10px; left: 50%; transform: translateX(-50%); }
+.cardinal-s { bottom: 8px; left: 50%; transform: translateX(-50%); }
 .cardinal-w { left: 10px; top: 50%; transform: translateY(-50%); }
 
 .compass-arrow.point-pointer {
   position: relative;
   z-index: 5;
-  width: 90px;
+  width: 86px;
   height: auto;
   display: block;
   transform-origin: 50% 50%;
@@ -454,9 +410,9 @@ button {
 
 .relocate-distance {
   text-align: center;
-  font-size: 44px;
+  font-size: 40px;
   font-weight: 950;
-  letter-spacing: -.06em;
+  letter-spacing: -.05em;
 }
 
 .relocate-bearing {
@@ -466,26 +422,28 @@ button {
   font-size: 13px;
 }
 
-#reviewPage {
-  padding-bottom: 95px;
+.sticky-footer-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(17,16,13,.95);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line);
+  padding: 12px 16px;
+  display: flex;
+  justify-content: center;
+  z-index: 90;
 }
 
-.records-sticky-footer {
-  position: sticky;
-  bottom: 0;
-  z-index: 30;
-  margin: 14px -16px -16px;
-  padding: 12px 16px 16px;
-  background:
-    linear-gradient(180deg, rgba(17,16,13,0), rgba(17,16,13,.96) 32%),
-    var(--bg);
-  border-top: 1px solid var(--line);
+.sticky-footer-bar .shell-inner {
+  width: min(480px, 100%);
 }
 
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 22px;
+  bottom: 80px;
   transform: translateX(-50%) translateY(20px);
   background: var(--ochre);
   color: #15100a;
@@ -495,9 +453,7 @@ button {
   opacity: 0;
   pointer-events: none;
   transition: .2s;
-  z-index: 999;
-  text-transform: lowercase;
-  box-shadow: 0 8px 24px rgba(0,0,0,.6);
+  z-index: 120;
 }
 
 .toast.show {
@@ -539,12 +495,9 @@ button {
 }
 
 .lab-logo {
-  width: 54px;
+  width: 50px;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 4px 12px rgba(0,0,0,.4));
-  user-select: none;
-  pointer-events: none;
 }
 
 .lab-name {
@@ -561,51 +514,43 @@ button {
   text-decoration: none;
   font-family: var(--mono);
 }
-
-.lab-link:hover,
-.lab-link:focus-visible {
-  text-decoration: underline;
-}
-
-@media(max-width: 380px) {
-  h1 { font-size: 34px; }
-  .type-btn { min-height: 74px; font-size: 18px; }
-  .page-logo { width: 32px; height: 50px; }
-}
 </style>
+<script src="jszip.min.js"></script>
 </head>
 
 <body>
 <div class="shell">
 
-<!-- Home Page (Entry & Project/User Selection) -->
+<!-- Home Page (Setup Screen) -->
 <section id="homePage" class="page active">
   <div class="topbar">
     <div class="brand-block">
-      <img src="pointLogo.png" alt="Point logo" class="page-logo" />
+      <img src="WMPcompass.png" alt="Point logo" class="page-logo" />
       <div class="page-title-block">
         <h1>Point</h1>
-        <div class="subtitle">Archaeological survey app</div>
+        <div class="subtitle">Field survey recorder</div>
       </div>
     </div>
     <span class="pill neutral">V1f</span>
   </div>
 
   <div class="card">
-    <label for="projectSelect">project</label>
+    <label for="projectSelect">Project</label>
     <select id="projectSelect"></select>
     <input id="newProjectInput" placeholder="New project name" style="display:none;margin-top:10px" />
 
-    <label for="usernameSelect">username</label>
+    <label for="usernameSelect">Username</label>
     <select id="usernameSelect"></select>
     <input id="newUsernameInput" placeholder="New username" style="display:none;margin-top:10px" />
 
     <button id="startSurveyBtn" class="button full" style="margin-top:18px">survey</button>
 
-    <button id="homeExportDataBtn" class="button nav-action-btn full" style="margin-top:10px">export data</button>
+    <div class="button-row" style="margin-top:12px">
+      <button id="homeExportDataBtn" class="button nav-action-btn">export data</button>
+    </div>
 
     <p class="helper" style="margin-top:14px">
-      Select a project and username. These values are attached to every saved point.
+      Select or create your project and username to begin survey recording.
     </p>
 
     <footer class="lab-footer">
@@ -618,11 +563,11 @@ button {
   </div>
 </section>
 
-<!-- Survey Page (Field Observation Recording) -->
+<!-- Survey Page (Active Field Recording) -->
 <section id="surveyPage" class="page">
   <div class="topbar">
     <div class="brand-block">
-      <img src="pointLogo.png" alt="Point logo" class="page-logo" />
+      <img src="WMPcompass.png" alt="Point logo" class="page-logo" />
       <div class="page-title-block">
         <h1>Survey</h1>
         <div class="subtitle" id="surveyContext">Project — User</div>
@@ -643,87 +588,71 @@ button {
   </div>
 
   <div class="button-row" style="margin-top:14px">
+    <button id="surveyHomeBtn" class="button nav-action-btn">home</button>
+    <button id="toggleTrackingBtn" class="button nav-action-btn">tracking: off</button>
+  </div>
+
+  <div class="button-row" style="margin-top:10px">
     <button id="reviewBtn" class="button nav-action-btn">review records</button>
     <button id="settingsBtn" class="button nav-action-btn">settings</button>
   </div>
 
-  <div class="button-row" style="margin-top:10px">
-    <button id="surveyHomeBtn" class="button nav-action-btn">home</button>
-    <button id="surveyExportDataBtn" class="button nav-action-btn">export data</button>
-  </div>
-
-  <button id="trackingBtn" class="button nav-action-btn full" style="margin-top:10px">
-    tracking: off
-  </button>
-
   <div id="gnssReadout" class="status neutral">Acquiring position...</div>
 </section>
 
-<!-- Records Review Page -->
+<!-- Review / Records Page -->
 <section id="reviewPage" class="page">
   <div class="topbar">
     <div class="brand-block">
-      <img src="pointLogo.png" alt="Point logo" class="page-logo" />
+      <img src="WMPcompass.png" alt="Point logo" class="page-logo" />
       <div class="page-title-block">
-        <h1 style="font-size:38px">Records</h1>
+        <h1 style="font-size:36px">Records</h1>
         <div class="subtitle" id="reviewProjectLabel">Project</div>
       </div>
     </div>
-    <div class="button-row" style="flex:0 0 auto">
-      <button id="backSurveyFromReviewBtn" class="button nav-action-btn">survey</button>
-      <button id="backHomeFromReviewBtn" class="button nav-action-btn">home</button>
-    </div>
+    <button id="backHomeFromReviewBtn" class="button ghost">Back</button>
   </div>
 
   <div class="card">
-    <label for="recordSearchInput">search</label>
+    <label for="recordSearchInput">Search</label>
     <input id="recordSearchInput" type="search" placeholder="Search records..." />
 
-    <label for="recordTypeFilter">type</label>
+    <label for="recordTypeFilter">Type</label>
     <select id="recordTypeFilter">
-      <option value="all">all types</option>
+      <option value="all">All types</option>
       <option value="lithic">lithic</option>
       <option value="ceramic">ceramic</option>
       <option value="faunal">faunal</option>
       <option value="metal">metal</option>
       <option value="groundstone">groundstone</option>
-      <option value="TAR">tar</option>
+      <option value="TAR">TAR</option>
       <option value="feature">feature</option>
       <option value="other">other</option>
     </select>
 
-    <label for="recordDateFilter">date</label>
+    <label for="recordDateFilter">Date</label>
     <input id="recordDateFilter" type="date" />
 
     <div class="button-row" style="margin-top:12px">
-      <button id="clearRecordFiltersBtn" class="button nav-action-btn">clear filters</button>
-      <div id="recordResultCount" class="helper" style="text-align:right">Showing 0 of 0 records</div>
+      <button id="clearRecordFiltersBtn" class="button ghost">Clear</button>
+      <div id="recordResultCount" class="helper" style="text-align:right">Showing 0 of 0</div>
     </div>
   </div>
 
   <div id="recordList"></div>
-
-  <div class="records-sticky-footer">
-    <button id="recordsExportDataBtn" class="button nav-action-btn full">
-      export data
-    </button>
-  </div>
 </section>
 
-<!-- Detail / Record Page -->
+<!-- Record Detail Page -->
 <section id="detailPage" class="page">
   <div class="topbar">
     <div class="brand-block">
-      <img src="pointLogo.png" alt="Point logo" class="page-logo" />
+      <img src="WMPcompass.png" alt="Point logo" class="page-logo" />
       <div class="page-title-block">
-        <h1 style="font-size:34px">Record</h1>
-        <div class="subtitle">Detail / photos</div>
+        <h1 style="font-size:32px">Record</h1>
+        <div class="subtitle">Detail & photos</div>
       </div>
     </div>
-    <div class="button-row" style="flex:0 0 auto">
-      <button id="backToRecordsBtn" class="button nav-action-btn">records</button>
-      <button id="detailHomeBtn" class="button nav-action-btn">home</button>
-    </div>
+    <button id="backToRecordsBtn" class="button ghost">Back</button>
   </div>
   <div id="detailContent"></div>
 </section>
@@ -732,16 +661,13 @@ button {
 <section id="relocatePage" class="page">
   <div class="topbar">
     <div class="brand-block">
-      <img src="pointLogo.png" alt="Point logo" class="page-logo" />
+      <img src="WMPcompass.png" alt="Point logo" class="page-logo" />
       <div class="page-title-block">
-        <h1 style="font-size:36px">Relocate</h1>
+        <h1 style="font-size:34px">Relocate</h1>
         <div class="subtitle">Magnetic bearing return</div>
       </div>
     </div>
-    <div class="button-row" style="flex:0 0 auto">
-      <button id="backToDetailFromRelocateBtn" class="button nav-action-btn">record</button>
-      <button id="relocateHomeBtn" class="button nav-action-btn">home</button>
-    </div>
+    <button id="backToDetailFromRelocateBtn" class="button ghost">Back</button>
   </div>
 
   <div class="card">
@@ -750,7 +676,7 @@ button {
     <div class="field-row"><span>Target GNSS error</span><span id="relocateTargetError">—</span></div>
     <div class="field-row"><span>Current GNSS error</span><span id="relocateCurrentError">—</span></div>
 
-    <div class="compass-wrap" aria-label="Locate compass">
+    <div class="compass-wrap">
       <div class="compass-bezel">
         <div id="compassDial" class="compass-dial">
           <div class="north-label">MN</div>
@@ -768,9 +694,9 @@ button {
     </div>
 
     <div id="relocateDistance" class="relocate-distance">—</div>
-    <div id="relocateBearing" class="relocate-bearing">Bearing to target: — MN</div>
+    <div id="relocateBearing" class="relocate-bearing">Bearing: —</div>
     <p id="relocateHeadingNote" class="helper" style="text-align:center;margin-top:10px">
-      Acquiring heading...
+      Magnetic heading acquiring...
     </p>
   </div>
 </section>
@@ -779,49 +705,45 @@ button {
 <section id="settingsPage" class="page">
   <div class="topbar">
     <div class="brand-block">
-      <img src="pointLogo.png" alt="Point logo" class="page-logo" />
+      <img src="WMPcompass.png" alt="Point logo" class="page-logo" />
       <div class="page-title-block">
-        <h1 style="font-size:38px">Settings</h1>
-        <div class="subtitle">Session and display</div>
+        <h1 style="font-size:36px">Settings</h1>
+        <div class="subtitle">Session & display</div>
       </div>
     </div>
-    <div class="button-row" style="flex:0 0 auto">
-      <button id="backSurveyFromSettingsBtn" class="button nav-action-btn">survey</button>
-      <button id="backHomeFromSettingsBtn" class="button nav-action-btn">home</button>
-    </div>
+    <button id="backHomeFromSettingsBtn" class="button ghost">Back</button>
   </div>
 
   <div class="card">
-    <div class="readonly-field-row">
-      <span class="readonly-label">project</span>
-      <span id="settingsProjectDisplay" class="readonly-value">—</span>
-    </div>
+    <div class="field-row"><span>Active project</span><span id="settingsProjectDisplay">—</span></div>
+    <div class="field-row"><span>Active username</span><span id="settingsUsernameDisplay">—</span></div>
 
-    <div class="readonly-field-row">
-      <span class="readonly-label">username</span>
-      <span id="settingsUsernameDisplay" class="readonly-value">—</span>
-    </div>
-
-    <label for="positionFormatSelect">position format</label>
+    <label for="positionFormatSelect">Position format</label>
     <select id="positionFormatSelect">
       <option value="utm">UTM coordinates</option>
       <option value="polar">Polar grid</option>
     </select>
 
-    <label for="unitsSelect">position units</label>
+    <label for="unitsSelect">Position units</label>
     <select id="unitsSelect">
       <option value="meters">meters</option>
       <option value="feet">feet</option>
     </select>
 
-    <div class="field-row"><span>Spatial datum</span><span>WGS84</span></div>
-    <div class="field-row"><span>Elevation reference</span><span>Device altitude</span></div>
-    <div class="field-row"><span>Heading reference</span><span>Magnetic North (MN)</span></div>
+    <div class="field-row" style="margin-top:14px"><span>Spatial datum</span><span>WGS84</span></div>
+    <div class="field-row"><span>Elevation ref</span><span>Device altitude</span></div>
 
-    <button id="saveSettingsBtn" class="button nav-action-btn full" style="margin-top:16px">save settings</button>
+    <button id="saveSettingsBtn" class="button full" style="margin-top:16px">save settings</button>
   </div>
 </section>
 
+</div>
+
+<!-- Sticky Export Data Footer for Records Page -->
+<div id="recordsStickyFooter" class="sticky-footer-bar" style="display:none;">
+  <div class="shell-inner">
+    <button id="stickyExportDataBtn" class="button full">export data</button>
+  </div>
 </div>
 
 <div id="toast" class="toast">point saved</div>
@@ -839,27 +761,18 @@ button {
 
 <input id="photoInput" type="file" accept="image/*" capture="environment" style="display:none" />
 
-<script src="./jszip.min.js"></script>
 <script>
-/* ==========================================================================
-   Point V1f Core Logic
-   ========================================================================== */
-
 const STORAGE = {
   records: "point.records.v4",
   photos: "point.photos.v4",
-  tracking: "point.tracking.v4",
   projects: "point.projects.v4",
   usernames: "point.usernames.v4",
-  settings: "point.settings.v4"
+  settings: "point.settings.v4",
+  tracking: "point.tracking.v4"
 };
 
-const PHOTO_DB_NAME = "point-photo-store-v2";
-const PHOTO_STORE = "photoBlobs";
-let photoDB = null;
-
-let currentProject = "Site_A_2026";
-let currentUsername = "WRH";
+let currentProject = "";
+let currentUsername = "";
 let latestPosition = null;
 let usingSimulatedGNSS = false;
 let pendingType = null;
@@ -868,8 +781,12 @@ let relocateTargetRecord = null;
 let deviceHeading = null;
 let headingIsSimulated = false;
 let simulatedHeading = 0;
-let trackingActive = false;
-let trackingIntervalId = null;
+let isTrackingActive = false;
+let trackingWatchId = null;
+
+const PHOTO_DB_NAME = "point-photo-store-v2";
+const PHOTO_STORE = "photoBlobs";
+let photoDB = null;
 
 const pages = {
   home: document.getElementById("homePage"),
@@ -882,7 +799,7 @@ const pages = {
 
 const el = id => document.getElementById(id);
 
-/* --- IndexedDB Photo Storage --- */
+/* IndexedDB Photo Storage */
 function openPhotoDB() {
   return new Promise((resolve, reject) => {
     if (!("indexedDB" in window)) {
@@ -898,7 +815,6 @@ function openPhotoDB() {
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
-    req.onblocked = () => reject(new Error("IndexedDB blocked by another tab"));
   });
 }
 
@@ -914,27 +830,19 @@ async function putPhotoBlob(photoId, blob) {
     tx.objectStore(PHOTO_STORE).put(blob, String(photoId));
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
-    tx.onabort = () => reject(tx.error || new Error("transaction aborted"));
   });
 }
 
 async function getPhotoBlob(photoId) {
-  try {
-    const db = await getPhotoDB();
-    return new Promise((resolve, reject) => {
-      const req = db.transaction(PHOTO_STORE, "readonly")
-        .objectStore(PHOTO_STORE)
-        .get(String(photoId));
-      req.onsuccess = () => resolve(req.result || null);
-      req.onerror = () => reject(req.error);
-    });
-  } catch (err) {
-    console.warn("Could not retrieve photo blob:", err);
-    return null;
-  }
+  const db = await getPhotoDB();
+  return new Promise((resolve, reject) => {
+    const req = db.transaction(PHOTO_STORE, "readonly").objectStore(PHOTO_STORE).get(String(photoId));
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
 }
 
-/* --- Storage Helpers --- */
+/* LocalStorage JSON helpers */
 function getJSON(key, fallback) {
   try {
     return JSON.parse(localStorage.getItem(key)) ?? fallback;
@@ -951,13 +859,13 @@ function getRecords() { return getJSON(STORAGE.records, []); }
 function saveRecords(records) { setJSON(STORAGE.records, records); }
 function getPhotos() { return getJSON(STORAGE.photos, []); }
 function savePhotos(photos) { setJSON(STORAGE.photos, photos); }
-function getTracking() { return getJSON(STORAGE.tracking, []); }
-function saveTracking(points) { setJSON(STORAGE.tracking, points); }
+function getTrackingData() { return getJSON(STORAGE.tracking, []); }
+function saveTrackingData(data) { setJSON(STORAGE.tracking, data); }
 
 function getSettings() {
   return getJSON(STORAGE.settings, {
-    project: "Site_A_2026",
-    username: "WRH",
+    project: "",
+    username: "",
     positionFormat: "utm",
     units: "meters"
   });
@@ -967,21 +875,20 @@ function saveSettings(settings) {
   setJSON(STORAGE.settings, settings);
 }
 
-/* --- UI State & Navigation --- */
 function showPage(name) {
   Object.values(pages).forEach(page => page.classList.remove("active"));
-  if (pages[name]) {
-    pages[name].classList.add("active");
-  }
+  if (pages[name]) pages[name].classList.add("active");
 
-  if (name === "home") renderHome();
+  const stickyBar = el("recordsStickyFooter");
+  if (stickyBar) stickyBar.style.display = (name === "review") ? "flex" : "none";
+
   if (name === "survey") renderSurvey();
   if (name === "review") renderReview();
   if (name === "settings") renderSettings();
   if (name === "relocate") updateRelocateDisplay();
 }
 
-function showToast(message = "point saved", duration = 1800) {
+function showToast(message = "point saved", duration = 1500) {
   const toast = el("toast");
   toast.textContent = message;
   toast.classList.add("show");
@@ -990,11 +897,7 @@ function showToast(message = "point saved", duration = 1800) {
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[c]));
 }
 
@@ -1004,7 +907,7 @@ function csvEscape(value) {
 }
 
 function makeDateTimeId(date = new Date()) {
-  const pad = (n, s = 2) => String(n).padStart(s, "0");
+  const pad = (num, sz = 2) => String(num).padStart(sz, "0");
   return [
     date.getUTCFullYear(),
     pad(date.getUTCMonth() + 1),
@@ -1026,14 +929,13 @@ function uniqueDateTimeId(existingIds) {
   return { id, date };
 }
 
-/* --- Geodesy & Math Calculations --- */
 function degToRad(degrees) { return degrees * Math.PI / 180; }
 function normalizeDegrees(value) { return (value % 360 + 360) % 360; }
 
 function latLonToUTM(lat, lon) {
   const a = 6378137.0;
   const f = 1 / 298.257223563;
-  const k0 = 0.9996;
+  const k0 = .9996;
   const e = Math.sqrt(f * (2 - f));
   const zoneNumber = Math.floor((lon + 180) / 6) + 1;
   const lonOrigin = (zoneNumber - 1) * 6 - 180 + 3;
@@ -1042,30 +944,30 @@ function latLonToUTM(lat, lon) {
   const lonRad = degToRad(lon);
   const lonOriginRad = degToRad(lonOrigin);
 
-  const ePrimeSq = (e * e) / (1 - e * e);
+  const ePrimeSq = e * e / (1 - e * e);
   const N = a / Math.sqrt(1 - e * e * Math.sin(latRad) ** 2);
   const T = Math.tan(latRad) ** 2;
   const C = ePrimeSq * Math.cos(latRad) ** 2;
   const A = Math.cos(latRad) * (lonRad - lonOriginRad);
 
   const M = a * (
-    (1 - (e * e) / 4 - (3 * e ** 4) / 64 - (5 * e ** 6) / 256) * latRad
-    - ((3 * e * e) / 8 + (3 * e ** 4) / 32 + (45 * e ** 6) / 1024) * Math.sin(2 * latRad)
-    + ((15 * e ** 4) / 256 + (45 * e ** 6) / 1024) * Math.sin(4 * latRad)
-    - ((35 * e ** 6) / 3072) * Math.sin(6 * latRad)
+    (1 - e * e / 4 - 3 * e ** 4 / 64 - 5 * e ** 6 / 256) * latRad
+    - (3 * e * e / 8 + 3 * e ** 4 / 32 + 45 * e ** 6 / 1024) * Math.sin(2 * latRad)
+    + (15 * e ** 4 / 256 + 45 * e ** 6 / 1024) * Math.sin(4 * latRad)
+    - (35 * e ** 6 / 3072) * Math.sin(6 * latRad)
   );
 
   const easting = k0 * N * (
     A
-    + (1 - T + C) * (A ** 3) / 6
-    + (5 - 18 * T + T ** 2 + 72 * C - 58 * ePrimeSq) * (A ** 5) / 120
+    + (1 - T + C) * A ** 3 / 6
+    + (5 - 18 * T + T ** 2 + 72 * C - 58 * ePrimeSq) * A ** 5 / 120
   ) + 500000;
 
   let northing = k0 * (
     M + N * Math.tan(latRad) * (
-      (A ** 2) / 2
-      + (5 - T + 9 * C + 4 * C ** 2) * (A ** 4) / 24
-      + (61 - 58 * T + T ** 2 + 600 * C - 330 * ePrimeSq) * (A ** 6) / 720
+      A ** 2 / 2
+      + (5 - T + 9 * C + 4 * C ** 2) * A ** 4 / 24
+      + (61 - 58 * T + T ** 2 + 600 * C - 330 * ePrimeSq) * A ** 6 / 720
     )
   );
 
@@ -1086,9 +988,10 @@ function haversineDistanceMeters(lat1, lon1, lat2, lon2) {
   const dp = degToRad(lat2 - lat1);
   const dl = degToRad(lon2 - lon1);
 
-  const a = Math.sin(dp / 2) ** 2 +
-            Math.cos(p1) * Math.cos(p2) *
-            Math.sin(dl / 2) ** 2;
+  const a =
+    Math.sin(dp / 2) ** 2 +
+    Math.cos(p1) * Math.cos(p2) *
+    Math.sin(dl / 2) ** 2;
 
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
@@ -1099,8 +1002,7 @@ function bearingDegrees(lat1, lon1, lat2, lon2) {
   const dl = degToRad(lon2 - lon1);
 
   const y = Math.sin(dl) * Math.cos(p2);
-  const x = Math.cos(p1) * Math.sin(p2) -
-            Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+  const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
 
   return normalizeDegrees(Math.atan2(y, x) * 180 / Math.PI);
 }
@@ -1127,78 +1029,6 @@ function qualityLabel(error) {
   return "Poor";
 }
 
-/* --- GNSS & Tracking Services --- */
-function startGNSS() {
-  if ("geolocation" in navigator) {
-    navigator.geolocation.watchPosition(
-      position => {
-        usingSimulatedGNSS = false;
-        const lat = position.coords.latitude;
-        const lon = position.coords.longitude;
-        const utm = latLonToUTM(lat, lon);
-
-        latestPosition = {
-          latitude: lat,
-          longitude: lon,
-          elevation: Number.isFinite(position.coords.altitude) ? position.coords.altitude : null,
-          GNSS_error_m: Number.isFinite(position.coords.accuracy) ? position.coords.accuracy : null,
-          UTM_zone: utm.zone,
-          UTM_east: utm.east,
-          UTM_north: utm.north,
-          time: new Date(position.timestamp).toISOString()
-        };
-
-        renderGNSS();
-      },
-      () => startSimulatedGNSS(),
-      {
-        enableHighAccuracy: true,
-        maximumAge: 1000,
-        timeout: 6000
-      }
-    );
-
-    setTimeout(() => {
-      if (!latestPosition) startSimulatedGNSS();
-    }, 6500);
-  } else {
-    startSimulatedGNSS();
-  }
-}
-
-function startSimulatedGNSS() {
-  if (usingSimulatedGNSS) return;
-  usingSimulatedGNSS = true;
-
-  let baseLat = 35.123456;
-  let baseLon = -106.123456;
-  let tickCount = 0;
-
-  function tick() {
-    tickCount++;
-    const lat = baseLat + Math.sin(tickCount / 18) * 0.00009;
-    const lon = baseLon + Math.cos(tickCount / 21) * 0.00009;
-    const error = 3 + Math.abs(Math.sin(tickCount / 7)) * 8;
-    const utm = latLonToUTM(lat, lon);
-
-    latestPosition = {
-      latitude: lat,
-      longitude: lon,
-      elevation: 1584.2 + Math.sin(tickCount / 10),
-      GNSS_error_m: error,
-      UTM_zone: utm.zone,
-      UTM_east: utm.east,
-      UTM_north: utm.north,
-      time: new Date().toISOString()
-    };
-
-    renderGNSS();
-  }
-
-  tick();
-  setInterval(tick, 1000);
-}
-
 function renderGNSS() {
   if (!latestPosition) return;
 
@@ -1220,7 +1050,7 @@ function renderGNSS() {
 
   const coordinateLine = settings.positionFormat === "utm"
     ? `UTM: ${latestPosition.UTM_zone} ${metersToDisplay(latestPosition.UTM_east).toFixed(1)} E ${metersToDisplay(latestPosition.UTM_north).toFixed(1)} N`
-    : "Polar grid origin not configured.";
+    : "Polar grid not configured.";
 
   el("gnssReadout").className = `status ${cls}`;
   el("gnssReadout").innerHTML = `
@@ -1232,52 +1062,74 @@ function renderGNSS() {
     GNSS error: ${error}
   `;
 
-  if (pages.relocate.classList.contains("active")) {
-    updateRelocateDisplay();
-  }
+  updateRelocateDisplay();
 }
 
-function toggleTracking() {
-  trackingActive = !trackingActive;
-  renderTrackingButton();
+function startGNSS() {
+  if ("geolocation" in navigator) {
+    navigator.geolocation.watchPosition(
+      position => {
+        usingSimulatedGNSS = false;
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        const utm = latLonToUTM(lat, lon);
 
-  if (trackingActive) {
-    recordTrackingPoint();
-    trackingIntervalId = setInterval(recordTrackingPoint, 5000);
-    showToast("tracking started");
+        latestPosition = {
+          latitude: lat,
+          longitude: lon,
+          elevation: Number.isFinite(position.coords.altitude) ? position.coords.altitude : null,
+          GNSS_error_m: Number.isFinite(position.coords.accuracy) ? position.coords.accuracy : null,
+          UTM_zone: utm.zone,
+          UTM_east: utm.east,
+          UTM_north: utm.north,
+          time: new Date(position.timestamp).toISOString()
+        };
+        renderGNSS();
+      },
+      () => startSimulatedGNSS(),
+      { enableHighAccuracy: true, maximumAge: 1000, timeout: 6000 }
+    );
+
+    setTimeout(() => {
+      if (!latestPosition) startSimulatedGNSS();
+    }, 6500);
   } else {
-    clearInterval(trackingIntervalId);
-    showToast("tracking paused");
+    startSimulatedGNSS();
   }
 }
 
-function renderTrackingButton() {
-  const btn = el("trackingBtn");
-  if (!btn) return;
-  btn.textContent = trackingActive ? "tracking: recording (5s)" : "tracking: off";
-  btn.style.borderColor = trackingActive ? "rgba(57,217,138,.65)" : "var(--line)";
-  btn.style.color = trackingActive ? "var(--green)" : "var(--text)";
+function startSimulatedGNSS() {
+  if (usingSimulatedGNSS) return;
+  usingSimulatedGNSS = true;
+
+  let baseLat = 35.123456;
+  let baseLon = -106.123456;
+  let tickCount = 0;
+
+  function tick() {
+    tickCount++;
+    const lat = baseLat + Math.sin(tickCount / 18) * .00009;
+    const lon = baseLon + Math.cos(tickCount / 21) * .00009;
+    const error = 3 + Math.abs(Math.sin(tickCount / 7)) * 8;
+    const utm = latLonToUTM(lat, lon);
+
+    latestPosition = {
+      latitude: lat,
+      longitude: lon,
+      elevation: 1584.2 + Math.sin(tickCount / 10),
+      GNSS_error_m: error,
+      UTM_zone: utm.zone,
+      UTM_east: utm.east,
+      UTM_north: utm.north,
+      time: new Date().toISOString()
+    };
+    renderGNSS();
+  }
+  tick();
+  setInterval(tick, 1000);
 }
 
-function recordTrackingPoint() {
-  if (!trackingActive || !latestPosition) return;
-  const trackList = getTracking();
-  trackList.push({
-    project: currentProject,
-    username: currentUsername,
-    latitude: latestPosition.latitude,
-    longitude: latestPosition.longitude,
-    "UTM.zone": latestPosition.UTM_zone,
-    "UTM.east": latestPosition.UTM_east,
-    "UTM.north": latestPosition.UTM_north,
-    elevation: latestPosition.elevation,
-    "GNSS.error.m": latestPosition.GNSS_error_m,
-    "date.time": new Date().toISOString()
-  });
-  saveTracking(trackList);
-}
-
-/* --- Orientation & Relocate Compass --- */
+/* Device Orientation Tracking for Relocate Pointer */
 function startHeadingTracking() {
   if (
     typeof DeviceOrientationEvent !== "undefined" &&
@@ -1301,7 +1153,6 @@ function startHeadingTracking() {
   } else if (typeof DeviceOrientationEvent !== "undefined") {
     window.addEventListener("deviceorientationabsolute", handleDeviceOrientation, true);
     window.addEventListener("deviceorientation", handleDeviceOrientation, true);
-
     setTimeout(() => {
       if (deviceHeading === null) startSimulatedHeading();
     }, 2500);
@@ -1312,7 +1163,6 @@ function startHeadingTracking() {
 
 function handleDeviceOrientation(event) {
   let heading = null;
-
   if (typeof event.webkitCompassHeading === "number") {
     heading = event.webkitCompassHeading;
   } else if (typeof event.alpha === "number") {
@@ -1322,9 +1172,7 @@ function handleDeviceOrientation(event) {
   if (Number.isFinite(heading)) {
     deviceHeading = normalizeDegrees(heading);
     headingIsSimulated = false;
-    if (pages.relocate.classList.contains("active")) {
-      updateRelocateDisplay();
-    }
+    updateRelocateDisplay();
   }
 }
 
@@ -1337,406 +1185,31 @@ function startSimulatedHeading() {
     if (!headingIsSimulated) return;
     simulatedHeading = normalizeDegrees(simulatedHeading + 1.5);
     deviceHeading = simulatedHeading;
-    if (pages.relocate.classList.contains("active")) {
-      updateRelocateDisplay();
-    }
+    updateRelocateDisplay();
   }, 500);
 }
 
-function openRelocate(recordId) {
-  relocateTargetRecord = getRecords().find(record => String(record["record.id"]) === String(recordId));
-
-  if (!relocateTargetRecord) {
-    showToast("record not found");
-    return;
+function ensureDefaults() {
+  if (!localStorage.getItem(STORAGE.projects)) {
+    setJSON(STORAGE.projects, ["Site_A_2026", "Survey_Block_3"]);
+  }
+  if (!localStorage.getItem(STORAGE.usernames)) {
+    setJSON(STORAGE.usernames, ["WRH", "JSmith"]);
   }
 
-  el("relocateRecordId").textContent = relocateTargetRecord["record.id"];
-  el("relocateType").textContent = relocateTargetRecord.type;
-  el("relocateTargetError").textContent = `${Number(relocateTargetRecord["GNSS.error.m"]).toFixed(1)} m`;
+  const settings = getSettings();
+  if (!settings.positionFormat) settings.positionFormat = "utm";
+  if (!settings.units) settings.units = "meters";
+  if (!settings.project) settings.project = getJSON(STORAGE.projects, ["Site_A_2026"])[0];
+  if (!settings.username) settings.username = getJSON(STORAGE.usernames, ["WRH"])[0];
 
-  updateRelocateDisplay();
-  showPage("relocate");
+  saveSettings(settings);
+  currentProject = settings.project;
+  currentUsername = settings.username;
 }
 
-function updateRelocateDisplay() {
-  if (!relocateTargetRecord || !latestPosition) return;
-
-  const targetLat = Number(relocateTargetRecord.latitude);
-  const targetLon = Number(relocateTargetRecord.longitude);
-
-  const distanceM = haversineDistanceMeters(
-    latestPosition.latitude,
-    latestPosition.longitude,
-    targetLat,
-    targetLon
-  );
-
-  const bearing = bearingDegrees(
-    latestPosition.latitude,
-    latestPosition.longitude,
-    targetLat,
-    targetLon
-  );
-
-  el("relocateDistance").textContent = `${metersToDisplay(distanceM).toFixed(1)} ${unitLabel()}`;
-  el("relocateBearing").textContent = `Bearing to target: ${bearing.toFixed(0)}° MN`;
-  
-  const errM = latestPosition.GNSS_error_m;
-  el("relocateCurrentError").textContent = Number.isFinite(errM)
-    ? `${metersToDisplay(errM).toFixed(1)} ${unitLabel()}`
-    : "unavailable";
-
-  let dialRotation = 0;
-  let pointerRotation = bearing;
-  let message = "Magnetic North fixed (device heading unavailable).";
-
-  if (Number.isFinite(deviceHeading)) {
-    dialRotation = normalizeDegrees(-deviceHeading);
-    pointerRotation = normalizeDegrees(bearing - deviceHeading);
-    message = headingIsSimulated
-      ? `Simulated heading: ${deviceHeading.toFixed(0)}° (Demo mode)`
-      : `Phone heading: ${deviceHeading.toFixed(0)}° MN`;
-  }
-
-  const dial = el("compassDial");
-  const arrow = el("compassArrow");
-
-  if (dial) dial.style.transform = `rotate(${dialRotation}deg)`;
-  if (arrow) {
-    arrow.style.transform = `rotate(${pointerRotation}deg)`;
-
-    if (distanceM <= 2) {
-      arrow.style.filter = "drop-shadow(0 0 18px rgba(57,217,138,.85))";
-    } else if (distanceM <= 10) {
-      arrow.style.filter = "drop-shadow(0 0 16px rgba(255,209,102,.65))";
-    } else {
-      arrow.style.filter = "drop-shadow(0 0 14px rgba(229,168,74,.35))";
-    }
-  }
-
-  el("relocateHeadingNote").textContent = message;
-}
-
-/* --- Record Capture & Quality Check --- */
-function beginRecord(type) {
-  if (!latestPosition) {
-    showToast("GNSS is still acquiring");
-    return;
-  }
-
-  const error = latestPosition.GNSS_error_m;
-  if (Number.isFinite(error) && error > 5) {
-    pendingType = type;
-    el("lowAccuracyModal").classList.add("active");
-    return;
-  }
-
-  savePoint(type);
-}
-
-function savePoint(type) {
-  if (!latestPosition) {
-    showToast("GNSS is still acquiring");
-    return;
-  }
-
-  const records = getRecords();
-  const { id, date } = uniqueDateTimeId(new Set(records.map(record => String(record["record.id"]))));
-
-  const record = {
-    "record.id": id,
-    project: currentProject,
-    username: currentUsername,
-    type: type,
-    latitude: latestPosition.latitude,
-    longitude: latestPosition.longitude,
-    "UTM.zone": latestPosition.UTM_zone,
-    "UTM.east": latestPosition.UTM_east,
-    "UTM.north": latestPosition.UTM_north,
-    elevation: latestPosition.elevation,
-    "GNSS.error.m": latestPosition.GNSS_error_m,
-    "date.time": date.toISOString(),
-    notes: ""
-  };
-
-  records.push(record);
-  saveRecords(records);
-
-  selectedRecord = record;
-
-  if (navigator.vibrate) {
-    navigator.vibrate(80);
-  }
-
-  showToast("point saved");
-  renderSurvey();
-}
-
-/* --- Photo Acquisition & Resizing --- */
-function loadImageFromFile(file) {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Image decode failed")); };
-    img.src = url;
-  });
-}
-
-async function compressImage(file, maxSide = 1600, quality = 0.75) {
-  const img = await loadImageFromFile(file);
-  const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
-  const w = Math.round(img.naturalWidth * scale);
-  const h = Math.round(img.naturalHeight * scale);
-
-  const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
-  canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-
-  const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
-  if (!blob) throw new Error("Canvas compression returned null");
-  return blob;
-}
-
-function restoreSelectedRecord() {
-  const id = sessionStorage.getItem("point.selectedRecordId");
-  if (!id) return null;
-  const found = getRecords().find(r => String(r["record.id"]) === id);
-  if (found) selectedRecord = found;
-  return found || null;
-}
-
-async function addPhotoFile(file) {
-  const record = selectedRecord || restoreSelectedRecord();
-
-  if (!record) {
-    showToast("photo save failed: no record selected", 4000);
-    return;
-  }
-  if (!file) {
-    showToast("photo save failed: no file returned by camera", 4000);
-    return;
-  }
-
-  try {
-    const photos = getPhotos();
-    const { id, date } = uniqueDateTimeId(new Set(photos.map(p => String(p["photo.id"]))));
-    const sequence = photos.filter(p => String(p["record.id"]) === String(record["record.id"])).length + 1;
-    const filename = `photos/${record["record.id"]}_${String(sequence).padStart(2, "0")}.jpg`;
-
-    let blob;
-    try {
-      blob = await compressImage(file);
-    } catch (compressError) {
-      console.warn("Compression failed, saving original photo:", compressError);
-      blob = file;
-    }
-
-    await putPhotoBlob(id, blob);
-
-    photos.push({
-      "photo.id": id,
-      "record.id": record["record.id"],
-      "photo.file": filename,
-      "date.time": date.toISOString(),
-      notes: ""
-    });
-    savePhotos(photos);
-
-    showToast("photo attached");
-    renderDetail();
-  } catch (error) {
-    console.error("Photo save failed:", error);
-    showToast(`photo save failed: ${error.name || "error"} — ${error.message || ""}`, 5000);
-  }
-}
-
-/* --- Record Detail Management --- */
-function openDetail(recordId) {
-  selectedRecord = getRecords().find(record => String(record["record.id"]) === String(recordId));
-
-  if (!selectedRecord) {
-    showToast("record not found");
-    return;
-  }
-
-  sessionStorage.setItem("point.selectedRecordId", String(selectedRecord["record.id"]));
-  renderDetail();
-  showPage("detail");
-}
-
-function renderDetail() {
-  const record = selectedRecord || restoreSelectedRecord();
-  if (!record) return;
-
-  const photos = getPhotos().filter(photo => String(photo["record.id"]) === String(record["record.id"]));
-
-  el("detailContent").innerHTML = `
-    <div class="card">
-      <h2>${escapeHTML(record.type)}</h2>
-      <div class="field-row"><span>Record ID</span><span>${escapeHTML(record["record.id"])}</span></div>
-      <div class="field-row"><span>Project</span><span>${escapeHTML(record.project)}</span></div>
-      <div class="field-row"><span>Username</span><span>${escapeHTML(record.username)}</span></div>
-      <div class="field-row"><span>Date/time</span><span>${escapeHTML(record["date.time"])}</span></div>
-      <div class="field-row"><span>Latitude</span><span>${Number(record.latitude).toFixed(6)}</span></div>
-      <div class="field-row"><span>Longitude</span><span>${Number(record.longitude).toFixed(6)}</span></div>
-      <div class="field-row"><span>UTM</span><span>${escapeHTML(record["UTM.zone"])} ${Number(record["UTM.east"]).toFixed(1)} E / ${Number(record["UTM.north"]).toFixed(1)} N</span></div>
-      <div class="field-row"><span>Elevation</span><span>${record.elevation === null ? "null" : Number(record.elevation).toFixed(1) + " m"}</span></div>
-      <div class="field-row"><span>GNSS error</span><span>${Number(record["GNSS.error.m"]).toFixed(1)} m</span></div>
-
-      <label for="detailNotes">notes</label>
-      <textarea id="detailNotes">${escapeHTML(record.notes || "")}</textarea>
-      <button id="saveNotesBtn" class="button nav-action-btn full" style="margin-top:10px">save notes</button>
-
-      <h3 style="margin-top:20px">Photos</h3>
-      ${
-        photos.length
-          ? `<div class="photo-grid">${photos.map(photo => `
-              <div class="photo-thumb" data-photo-id="${escapeHTML(String(photo["photo.id"]))}" title="${escapeHTML(photo["photo.file"])}">
-                Loading...
-              </div>
-            `).join("")}</div>`
-          : `<div class="empty">No photos attached.</div>`
-      }
-
-      <div class="button-row" style="margin-top:14px">
-        <button id="addPhotoBtn" class="button nav-action-btn">add photo</button>
-        <button id="relocateBtn" class="button nav-action-btn">relocate</button>
-      </div>
-    </div>
-  `;
-
-  hydratePhotoThumbs(photos);
-
-  el("saveNotesBtn").addEventListener("click", saveDetailNotes);
-  el("addPhotoBtn").addEventListener("click", () => el("photoInput").click());
-  el("relocateBtn").addEventListener("click", () => openRelocate(record["record.id"]));
-}
-
-async function hydratePhotoThumbs(photos) {
-  for (const photo of photos) {
-    const holder = document.querySelector(`[data-photo-id="${photo["photo.id"]}"]`);
-    if (!holder) continue;
-    const blob = await getPhotoBlob(photo["photo.id"]);
-    if (!blob) {
-      holder.textContent = "photo";
-      continue;
-    }
-    const img = document.createElement("img");
-    img.src = URL.createObjectURL(blob);
-    img.alt = photo["photo.file"];
-    holder.textContent = "";
-    holder.appendChild(img);
-  }
-}
-
-function saveDetailNotes() {
-  const records = getRecords();
-  const index = records.findIndex(record => String(record["record.id"]) === String(selectedRecord["record.id"]));
-
-  if (index < 0) return;
-
-  records[index].notes = el("detailNotes").value;
-  selectedRecord = records[index];
-
-  saveRecords(records);
-  showToast("notes saved");
-  renderDetail();
-}
-
-/* --- Review Page Filtering --- */
-function recordMatchesSearch(record, query) {
-  if (!query.trim()) return true;
-  const needle = query.trim().toLowerCase();
-  const fields = [
-    record["record.id"],
-    record.type,
-    record.username,
-    record["date.time"],
-    record.notes,
-    record.latitude,
-    record.longitude,
-    record["UTM.zone"],
-    record["UTM.east"],
-    record["UTM.north"],
-    record["GNSS.error.m"]
-  ];
-  return fields.some(value => String(value ?? "").toLowerCase().includes(needle));
-}
-
-function recordMatchesType(record, type) {
-  return !type || type === "all" || record.type === type;
-}
-
-function recordMatchesDate(record, date) {
-  if (!date) return true;
-  return String(record["date.time"] || "").slice(0, 10) === date;
-}
-
-function filteredProjectRecords() {
-  const search = el("recordSearchInput").value;
-  const type = el("recordTypeFilter").value;
-  const date = el("recordDateFilter").value;
-
-  const projectRecords = getRecords()
-    .filter(record => record.project === currentProject)
-    .sort((a, b) => String(b["date.time"]).localeCompare(String(a["date.time"])));
-
-  const filtered = projectRecords.filter(record =>
-    recordMatchesSearch(record, search) &&
-    recordMatchesType(record, type) &&
-    recordMatchesDate(record, date)
-  );
-
-  return { projectRecords, filtered };
-}
-
-function photoCount(recordId) {
-  return getPhotos().filter(photo => String(photo["record.id"]) === String(recordId)).length;
-}
-
-function renderReview() {
-  el("reviewProjectLabel").textContent = `Project: ${currentProject}`;
-  const { projectRecords, filtered } = filteredProjectRecords();
-  el("recordResultCount").textContent = `Showing ${filtered.length} of ${projectRecords.length} records`;
-
-  if (!projectRecords.length) {
-    el("recordList").innerHTML = `<div class="empty">No records yet for this project.</div>`;
-    return;
-  }
-
-  if (!filtered.length) {
-    el("recordList").innerHTML = `<div class="empty">No records match the current search or filters.</div>`;
-    return;
-  }
-
-  el("recordList").innerHTML = filtered.map(record => `
-    <article class="record-card" tabindex="0" data-record-id="${escapeHTML(record["record.id"])}">
-      <h3>${escapeHTML(record.type)}</h3>
-      <div class="helper">${escapeHTML(record.username)} | ${escapeHTML(record["date.time"])}</div>
-      <div class="field-row"><span>Record ID</span><span>${escapeHTML(record["record.id"])}</span></div>
-      <div class="field-row"><span>GNSS error</span><span>${Number(record["GNSS.error.m"]).toFixed(1)} m</span></div>
-      <div class="field-row"><span>Notes</span><span>${escapeHTML(record.notes || "—")}</span></div>
-      <div class="field-row"><span>Photos</span><span>${photoCount(record["record.id"])}</span></div>
-      <p class="helper" style="margin:10px 0 0">Tap to review photos and details.</p>
-    </article>
-  `).join("");
-
-  document.querySelectorAll(".record-card").forEach(card => {
-    const open = () => openDetail(card.dataset.recordId);
-    card.addEventListener("click", open);
-    card.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") open();
-    });
-  });
-}
-
-/* --- Project Identity & Settings --- */
 function fillSelect(select, values, currentValue, newLabel) {
   select.innerHTML = "";
-
   values.forEach(value => {
     const option = document.createElement("option");
     option.value = value;
@@ -1749,7 +1222,25 @@ function fillSelect(select, values, currentValue, newLabel) {
   newOption.textContent = newLabel;
   select.appendChild(newOption);
 
-  select.value = values.includes(currentValue) ? currentValue : values[0];
+  select.value = values.includes(currentValue) ? currentValue : (values[0] || "__new__");
+}
+
+function renderHome() {
+  fillSelect(el("projectSelect"), getJSON(STORAGE.projects, []), currentProject, "New project...");
+  fillSelect(el("usernameSelect"), getJSON(STORAGE.usernames, []), currentUsername, "New username...");
+}
+
+function renderSurvey() {
+  el("surveyContext").textContent = `Project: ${currentProject} · User: ${currentUsername}`;
+  renderGNSS();
+}
+
+function renderSettings() {
+  const settings = getSettings();
+  el("settingsProjectDisplay").textContent = currentProject || settings.project || "—";
+  el("settingsUsernameDisplay").textContent = currentUsername || settings.username || "—";
+  el("positionFormatSelect").value = settings.positionFormat || "utm";
+  el("unitsSelect").value = settings.units || "meters";
 }
 
 function maybeAddValue(listKey, value) {
@@ -1775,7 +1266,7 @@ function readIdentityFromHome() {
   }
 
   if (!project || !username) {
-    showToast("select project and username");
+    showToast("Select project and username.");
     return false;
   }
 
@@ -1796,188 +1287,523 @@ function bindNewOption(selectId, inputId) {
   });
 }
 
-function renderHome() {
-  fillSelect(el("projectSelect"), getJSON(STORAGE.projects, []), currentProject, "New project...");
-  fillSelect(el("usernameSelect"), getJSON(STORAGE.usernames, []), currentUsername, "New username...");
-}
-
-function renderSurvey() {
-  el("surveyContext").textContent = `Project: ${currentProject} · User: ${currentUsername}`;
-  renderTrackingButton();
-  renderGNSS();
-}
-
-function renderSettings() {
-  const settings = getSettings();
-  el("settingsProjectDisplay").textContent = currentProject || settings.project || "—";
-  el("settingsUsernameDisplay").textContent = currentUsername || settings.username || "—";
-  el("positionFormatSelect").value = settings.positionFormat || "utm";
-  el("unitsSelect").value = settings.units || "meters";
-}
-
-/* --- Export Data Pipeline --- */
-function buildProjectRecordsCSV() {
-  const header = [
-    "record.id",
-    "project",
-    "username",
-    "type",
-    "latitude",
-    "longitude",
-    "UTM.zone",
-    "UTM.east",
-    "UTM.north",
-    "elevation",
-    "GNSS.error.m",
-    "date.time",
-    "notes"
-  ];
-  const rows = getRecords().filter(record => record.project === currentProject);
-  return [
-    header.join(","),
-    ...rows.map(record => header.map(field => csvEscape(record[field])).join(","))
-  ].join("\n");
-}
-
-function buildProjectPhotosCSV() {
-  const activeIds = new Set(
-    getRecords()
-      .filter(record => record.project === currentProject)
-      .map(record => String(record["record.id"]))
-  );
-
-  const header = [
-    "photo.id",
-    "record.id",
-    "photo.file",
-    "date.time",
-    "notes"
-  ];
-
-  const rows = getPhotos().filter(photo => activeIds.has(String(photo["record.id"])));
-  return [
-    header.join(","),
-    ...rows.map(photo => header.map(field => csvEscape(photo[field])).join(","))
-  ].join("\n");
-}
-
-function buildProjectTrackingCSV() {
-  const header = [
-    "project",
-    "username",
-    "latitude",
-    "longitude",
-    "UTM.zone",
-    "UTM.east",
-    "UTM.north",
-    "elevation",
-    "GNSS.error.m",
-    "date.time"
-  ];
-  const rows = getTracking().filter(track => track.project === currentProject);
-  return [
-    header.join(","),
-    ...rows.map(track => header.map(field => csvEscape(track[field])).join(","))
-  ].join("\n");
-}
-
-async function exportProjectDataZip() {
-  if (typeof JSZip === "undefined") {
-    showToast("export failed: JSZip not loaded");
+function beginRecord(type) {
+  if (!latestPosition) {
+    showToast("GNSS is still acquiring.");
     return;
   }
 
-  showToast("building export zip...", 3000);
+  const error = latestPosition.GNSS_error_m;
+  if (Number.isFinite(error) && error > 5) {
+    pendingType = type;
+    el("lowAccuracyModal").classList.add("active");
+    return;
+  }
+
+  savePoint(type);
+}
+
+function savePoint(type) {
+  if (!latestPosition) {
+    showToast("GNSS is still acquiring.");
+    return;
+  }
+
+  const records = getRecords();
+  const { id, date } = uniqueDateTimeId(new Set(records.map(r => String(r["record.id"]))));
+
+  const record = {
+    "record.id": id,
+    project: currentProject,
+    username: currentUsername,
+    type: type,
+    latitude: latestPosition.latitude,
+    longitude: latestPosition.longitude,
+    "UTM.zone": latestPosition.UTM_zone,
+    "UTM.east": latestPosition.UTM_east,
+    "UTM.north": latestPosition.UTM_north,
+    elevation: latestPosition.elevation,
+    "GNSS.error.m": latestPosition.GNSS_error_m,
+    "date.time": date.toISOString(),
+    notes: ""
+  };
+
+  records.push(record);
+  saveRecords(records);
+  selectedRecord = record;
+
+  if (navigator.vibrate) navigator.vibrate(80);
+
+  showToast("point saved");
+  renderSurvey();
+}
+
+function recordMatchesSearch(record, query) {
+  if (!query.trim()) return true;
+  const needle = query.trim().toLowerCase();
+  const fields = [
+    record["record.id"], record.type, record.username,
+    record["date.time"], record.notes, record.latitude, record.longitude,
+    record["UTM.zone"], record["UTM.east"], record["UTM.north"], record["GNSS.error.m"]
+  ];
+  return fields.some(val => String(val ?? "").toLowerCase().includes(needle));
+}
+
+function recordMatchesType(record, type) {
+  return !type || type === "all" || record.type === type;
+}
+
+function recordMatchesDate(record, date) {
+  if (!date) return true;
+  return String(record["date.time"] || "").slice(0, 10) === date;
+}
+
+function filteredProjectRecords() {
+  const search = el("recordSearchInput").value;
+  const type = el("recordTypeFilter").value;
+  const date = el("recordDateFilter").value;
+
+  const projectRecords = getRecords()
+    .filter(r => r.project === currentProject)
+    .sort((a, b) => String(b["date.time"]).localeCompare(String(a["date.time"])));
+
+  const filtered = projectRecords.filter(r =>
+    recordMatchesSearch(r, search) &&
+    recordMatchesType(r, type) &&
+    recordMatchesDate(r, date)
+  );
+
+  return { projectRecords, filtered };
+}
+
+function photoCount(recordId) {
+  return getPhotos().filter(p => String(p["record.id"]) === String(recordId)).length;
+}
+
+function renderReview() {
+  el("reviewProjectLabel").textContent = `Project: ${currentProject}`;
+  const { projectRecords, filtered } = filteredProjectRecords();
+  el("recordResultCount").textContent = `Showing ${filtered.length} of ${projectRecords.length}`;
+
+  if (!projectRecords.length) {
+    el("recordList").innerHTML = `<div class="empty">No records yet for this project.</div>`;
+    return;
+  }
+
+  if (!filtered.length) {
+    el("recordList").innerHTML = `<div class="empty">No records match the current filter.</div>`;
+    return;
+  }
+
+  el("recordList").innerHTML = filtered.map(record => `
+    <article class="record-card" tabindex="0" data-record-id="${escapeHTML(record["record.id"])}">
+      <h3>${escapeHTML(record.type)}</h3>
+      <div class="helper">${escapeHTML(record.username)} | ${escapeHTML(record["date.time"])}</div>
+      <div class="field-row"><span>Record ID</span><span>${escapeHTML(record["record.id"])}</span></div>
+      <div class="field-row"><span>GNSS error</span><span>${Number(record["GNSS.error.m"]).toFixed(1)} m</span></div>
+      <div class="field-row"><span>Notes</span><span>${escapeHTML(record.notes || "—")}</span></div>
+      <div class="field-row"><span>Photos</span><span>${photoCount(record["record.id"])}</span></div>
+      <p class="helper" style="margin:10px 0 0">Tap to review photos and details.</p>
+    </article>
+  `).join("");
+
+  document.querySelectorAll(".record-card").forEach(card => {
+    const open = () => openDetail(card.dataset.recordId);
+    card.addEventListener("click", open);
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") open();
+    });
+  });
+}
+
+function openDetail(recordId) {
+  selectedRecord = getRecords().find(r => String(r["record.id"]) === String(recordId));
+  if (!selectedRecord) {
+    showToast("Record not found.");
+    return;
+  }
+  sessionStorage.setItem("point.selectedRecordId", String(selectedRecord["record.id"]));
+  renderDetail();
+  showPage("detail");
+}
+
+function restoreSelectedRecord() {
+  const id = sessionStorage.getItem("point.selectedRecordId");
+  if (!id) return null;
+  const found = getRecords().find(r => String(r["record.id"]) === id);
+  if (found) selectedRecord = found;
+  return found || null;
+}
+
+function renderDetail() {
+  const record = selectedRecord || restoreSelectedRecord();
+  if (!record) return;
+
+  const photos = getPhotos().filter(p => String(p["record.id"]) === String(record["record.id"]));
+
+  el("detailContent").innerHTML = `
+    <div class="card">
+      <h2>${escapeHTML(record.type)}</h2>
+      <div class="field-row"><span>Record ID</span><span>${escapeHTML(record["record.id"])}</span></div>
+      <div class="field-row"><span>Project</span><span>${escapeHTML(record.project)}</span></div>
+      <div class="field-row"><span>Username</span><span>${escapeHTML(record.username)}</span></div>
+      <div class="field-row"><span>Date/time</span><span>${escapeHTML(record["date.time"])}</span></div>
+      <div class="field-row"><span>Latitude</span><span>${Number(record.latitude).toFixed(6)}</span></div>
+      <div class="field-row"><span>Longitude</span><span>${Number(record.longitude).toFixed(6)}</span></div>
+      <div class="field-row"><span>UTM</span><span>${escapeHTML(record["UTM.zone"])} ${Number(record["UTM.east"]).toFixed(1)} E / ${Number(record["UTM.north"]).toFixed(1)} N</span></div>
+      <div class="field-row"><span>Elevation</span><span>${record.elevation === null ? "null" : Number(record.elevation).toFixed(1) + " m"}</span></div>
+      <div class="field-row"><span>GNSS error</span><span>${Number(record["GNSS.error.m"]).toFixed(1)} m</span></div>
+
+      <label for="detailNotes">Notes</label>
+      <textarea id="detailNotes">${escapeHTML(record.notes || "")}</textarea>
+      <button id="saveNotesBtn" class="button full" style="margin-top:10px">save notes</button>
+
+      <h3 style="margin-top:20px">Photos</h3>
+      ${
+        photos.length
+          ? `<div class="photo-grid">${photos.map(p => `
+              <div class="photo-thumb" data-photo-id="${escapeHTML(String(p["photo.id"]))}" title="${escapeHTML(p["photo.file"])}">
+                loading...
+              </div>
+            `).join("")}</div>`
+          : `<div class="empty">No photos attached.</div>`
+      }
+
+      <div class="button-row" style="margin-top:14px">
+        <button id="addPhotoBtn" class="button nav-action-btn">add photo</button>
+        <button id="relocateBtn" class="button">relocate</button>
+      </div>
+    </div>
+  `;
+
+  el("saveNotesBtn").addEventListener("click", saveDetailNotes);
+  el("addPhotoBtn").addEventListener("click", () => el("photoInput").click());
+  el("relocateBtn").addEventListener("click", () => openRelocate(record["record.id"]));
+
+  hydratePhotoThumbs(photos);
+}
+
+async function hydratePhotoThumbs(photos) {
+  for (const photo of photos) {
+    const holder = document.querySelector(`[data-photo-id="${photo["photo.id"]}"]`);
+    if (!holder) continue;
+    try {
+      const blob = await getPhotoBlob(photo["photo.id"]);
+      if (!blob) continue;
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(blob);
+      img.alt = photo["photo.file"];
+      holder.textContent = "";
+      holder.appendChild(img);
+    } catch (e) {
+      console.warn("Could not hydrate photo", e);
+    }
+  }
+}
+
+function saveDetailNotes() {
+  const records = getRecords();
+  const index = records.findIndex(r => String(r["record.id"]) === String(selectedRecord["record.id"]));
+  if (index < 0) return;
+
+  records[index].notes = el("detailNotes").value;
+  selectedRecord = records[index];
+  saveRecords(records);
+  showToast("notes saved");
+  renderDetail();
+}
+
+function loadImageFromFile(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("image decode failed")); };
+    img.src = url;
+  });
+}
+
+async function compressImage(file, maxSide = 1600, quality = 0.75) {
+  const img = await loadImageFromFile(file);
+  const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+  const w = Math.round(img.naturalWidth * scale);
+  const h = Math.round(img.naturalHeight * scale);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
+  if (!blob) throw new Error("canvas.toBlob returned null");
+  return blob;
+}
+
+async function addPhotoFile(file) {
+  const record = selectedRecord || restoreSelectedRecord();
+  if (!record) {
+    showToast("photo save failed: no record selected", 4000);
+    return;
+  }
+  if (!file) return;
 
   try {
-    const zip = new JSZip();
-    zip.file(`${currentProject}_records.csv`, buildProjectRecordsCSV());
-    zip.file(`${currentProject}_photos.csv`, buildProjectPhotosCSV());
-    zip.file(`${currentProject}_tracking.csv`, buildProjectTrackingCSV());
+    const photos = getPhotos();
+    const { id, date } = uniqueDateTimeId(new Set(photos.map(p => String(p["photo.id"]))));
+    const sequence = photos.filter(p => String(p["record.id"]) === String(record["record.id"])).length + 1;
+    const filename = `photos/${record["record.id"]}_${String(sequence).padStart(2, "0")}.jpg`;
 
-    const activeIds = new Set(
-      getRecords()
-        .filter(record => record.project === currentProject)
-        .map(record => String(record["record.id"]))
+    let blob;
+    try {
+      blob = await compressImage(file);
+    } catch (err) {
+      console.warn("Compression fallback to raw file", err);
+      blob = file;
+    }
+
+    await putPhotoBlob(id, blob);
+
+    photos.push({
+      "photo.id": id,
+      "record.id": record["record.id"],
+      "photo.file": filename,
+      "date.time": date.toISOString(),
+      notes: ""
+    });
+    savePhotos(photos);
+
+    showToast("photo attached");
+    renderDetail();
+  } catch (error) {
+    console.error("Photo save failed:", error);
+    showToast(`photo save failed: ${error.name || "error"} — ${error.message || ""}`, 5000);
+  }
+}
+
+function openRelocate(recordId) {
+  relocateTargetRecord = getRecords().find(r => String(r["record.id"]) === String(recordId));
+  if (!relocateTargetRecord) {
+    showToast("Record not found.");
+    return;
+  }
+
+  el("relocateRecordId").textContent = relocateTargetRecord["record.id"];
+  el("relocateType").textContent = relocateTargetRecord.type;
+  el("relocateTargetError").textContent = `${Number(relocateTargetRecord["GNSS.error.m"]).toFixed(1)} m`;
+
+  showPage("relocate");
+}
+
+function updateRelocateDisplay() {
+  if (!relocateTargetRecord || !latestPosition) return;
+
+  const targetLat = Number(relocateTargetRecord.latitude);
+  const targetLon = Number(relocateTargetRecord.longitude);
+
+  const distanceM = haversineDistanceMeters(
+    latestPosition.latitude, latestPosition.longitude,
+    targetLat, targetLon
+  );
+
+  const bearing = bearingDegrees(
+    latestPosition.latitude, latestPosition.longitude,
+    targetLat, targetLon
+  );
+
+  el("relocateDistance").textContent = `${metersToDisplay(distanceM).toFixed(1)} ${unitLabel()}`;
+  el("relocateBearing").textContent = `Bearing to target: ${bearing.toFixed(0)}° MN`;
+  el("relocateCurrentError").textContent = Number.isFinite(latestPosition.GNSS_error_m)
+    ? `${latestPosition.GNSS_error_m.toFixed(1)} m`
+    : "unavailable";
+
+  let dialRotation = 0;
+  let pointerRotation = bearing;
+  let message = "Magnetic North fixed (device heading unavailable).";
+
+  if (Number.isFinite(deviceHeading)) {
+    dialRotation = normalizeDegrees(-deviceHeading);
+    pointerRotation = normalizeDegrees(bearing - deviceHeading);
+    message = headingIsSimulated
+      ? `Simulated heading: ${deviceHeading.toFixed(0)}° (Demo mode)`
+      : `Phone heading: ${deviceHeading.toFixed(0)}° MN`;
+  }
+
+  const dial = el("compassDial");
+  const arrow = el("compassArrow");
+
+  if (dial) dial.style.transform = `rotate(${dialRotation}deg)`;
+  if (arrow) {
+    arrow.style.transform = `rotate(${pointerRotation}deg)`;
+    if (distanceM <= 2) {
+      arrow.style.filter = "drop-shadow(0 0 18px rgba(57,217,138,.85))";
+    } else if (distanceM <= 10) {
+      arrow.style.filter = "drop-shadow(0 0 16px rgba(255,209,102,.65))";
+    } else {
+      arrow.style.filter = "drop-shadow(0 0 14px rgba(229,168,74,.35))";
+    }
+  }
+
+  el("relocateHeadingNote").textContent = message;
+}
+
+/* Tracking Engine */
+function toggleTracking() {
+  if (isTrackingActive) {
+    stopTracking();
+  } else {
+    startTracking();
+  }
+}
+
+function startTracking() {
+  isTrackingActive = true;
+  el("toggleTrackingBtn").textContent = "tracking: on";
+  el("toggleTrackingBtn").style.borderColor = "var(--green)";
+  showToast("survey tracking started");
+
+  if ("geolocation" in navigator) {
+    trackingWatchId = navigator.geolocation.watchPosition(
+      pos => {
+        const trackPoint = {
+          "time.utc": new Date(pos.timestamp).toISOString(),
+          latitude: pos.coords.latitude,
+          longitude: pos.coords.longitude,
+          ellipsoidHt: Number.isFinite(pos.coords.altitude) ? pos.coords.altitude : "NA",
+          "error.m": Number.isFinite(pos.coords.accuracy) ? pos.coords.accuracy : "NA",
+          project: currentProject
+        };
+        const list = getTrackingData();
+        list.push(trackPoint);
+        saveTrackingData(list);
+      },
+      err => console.warn("Tracking error:", err),
+      { enableHighAccuracy: true, maximumAge: 2000, timeout: 6000 }
     );
+  }
+}
 
-    const projectPhotos = getPhotos().filter(photo => activeIds.has(String(photo["record.id"])));
-    const photoFolder = zip.folder("photos");
+function stopTracking() {
+  isTrackingActive = false;
+  if (trackingWatchId !== null) {
+    navigator.geolocation.clearWatch(trackingWatchId);
+    trackingWatchId = null;
+  }
+  el("toggleTrackingBtn").textContent = "tracking: off";
+  el("toggleTrackingBtn").style.borderColor = "var(--line)";
+  showToast("survey tracking stopped");
+}
 
-    for (const photo of projectPhotos) {
+/* Unified ZIP Export */
+async function exportProjectDataZip() {
+  if (typeof JSZip === "undefined") {
+    showToast("JSZip library not loaded", 3000);
+    return;
+  }
+
+  showToast("generating export ZIP...", 2000);
+  const zip = new JSZip();
+
+  // 1. Records CSV
+  const recordHeader = [
+    "record.id", "project", "username", "type", "latitude", "longitude",
+    "UTM.zone", "UTM.east", "UTM.north", "ellipsoidHt", "error.m", "date.time", "notes"
+  ];
+  const projectRecords = getRecords().filter(r => r.project === currentProject);
+  const recordsCsv = [
+    recordHeader.join(","),
+    ...projectRecords.map(r => [
+      csvEscape(r["record.id"]),
+      csvEscape(r.project),
+      csvEscape(r.username),
+      csvEscape(r.type),
+      r.latitude,
+      r.longitude,
+      csvEscape(r["UTM.zone"]),
+      Number(r["UTM.east"]).toFixed(1),
+      Number(r["UTM.north"]).toFixed(1),
+      r.elevation !== null && r.elevation !== undefined ? Number(r.elevation).toFixed(1) : "NA",
+      Number(r["GNSS.error.m"]).toFixed(1),
+      csvEscape(r["date.time"]),
+      csvEscape(r.notes || "")
+    ].join(","))
+  ].join("\n");
+  zip.file(`${currentProject}_records.csv`, recordsCsv);
+
+  // 2. Photos CSV and Image folder
+  const photoHeader = ["photo.id", "record.id", "photo.file", "date.time", "notes"];
+  const activeIds = new Set(projectRecords.map(r => String(r["record.id"])));
+  const projectPhotos = getPhotos().filter(p => activeIds.has(String(p["record.id"])));
+
+  const photosCsv = [
+    photoHeader.join(","),
+    ...projectPhotos.map(p => photoHeader.map(f => csvEscape(p[f])).join(","))
+  ].join("\n");
+  zip.file(`${currentProject}_photos.csv`, photosCsv);
+
+  const photosFolder = zip.folder("photos");
+  for (const photo of projectPhotos) {
+    try {
       const blob = await getPhotoBlob(photo["photo.id"]);
       if (blob) {
         const cleanName = photo["photo.file"].replace(/^photos\//, "");
-        photoFolder.file(cleanName, blob);
+        photosFolder.file(cleanName, blob);
       }
+    } catch (err) {
+      console.warn("Could not pack photo:", photo["photo.file"], err);
     }
+  }
 
+  // 3. Tracking CSV
+  const trackingHeader = ["time.utc", "latitude", "longitude", "ellipsoidHt", "error.m"];
+  const projectTracking = getTrackingData().filter(t => !t.project || t.project === currentProject);
+  const trackingCsv = [
+    trackingHeader.join(","),
+    ...projectTracking.map(t => [
+      csvEscape(t["time.utc"]),
+      t.latitude,
+      t.longitude,
+      t.ellipsoidHt,
+      t["error.m"]
+    ].join(","))
+  ].join("\n");
+  zip.file(`${currentProject}_tracking.csv`, trackingCsv);
+
+  // Generate and download ZIP
+  try {
     const zipBlob = await zip.generateAsync({ type: "blob" });
     const url = URL.createObjectURL(zipBlob);
     const link = document.createElement("a");
     link.href = url;
     link.download = `${currentProject}_survey_data.zip`;
-    document.body.appendChild(link);
     link.click();
-    document.body.removeChild(link);
     URL.revokeObjectURL(url);
-
     showToast("export complete");
   } catch (err) {
-    console.error("ZIP Export failed:", err);
-    showToast(`export failed: ${err.message || "error"}`);
+    console.error("ZIP build error:", err);
+    showToast("export failed: " + err.message, 4000);
   }
-}
-
-/* --- Event Wiring & Initialization --- */
-function ensureDefaults() {
-  if (!localStorage.getItem(STORAGE.projects)) {
-    setJSON(STORAGE.projects, ["Site_A_2026", "Survey_Block_3"]);
-  }
-  if (!localStorage.getItem(STORAGE.usernames)) {
-    setJSON(STORAGE.usernames, ["WRH", "JSmith"]);
-  }
-
-  const settings = getSettings();
-  if (!settings.positionFormat) settings.positionFormat = "utm";
-  if (!settings.units) settings.units = "meters";
-  if (!settings.project) settings.project = "Site_A_2026";
-  if (!settings.username) settings.username = "WRH";
-  saveSettings(settings);
-
-  currentProject = settings.project;
-  currentUsername = settings.username;
 }
 
 function bindEvents() {
   bindNewOption("projectSelect", "newProjectInput");
   bindNewOption("usernameSelect", "newUsernameInput");
 
-  // Home Page
   el("startSurveyBtn").addEventListener("click", () => {
-    if (readIdentityFromHome()) {
-      showPage("survey");
-    }
+    if (readIdentityFromHome()) showPage("survey");
   });
-  el("homeExportDataBtn").addEventListener("click", exportProjectDataZip);
 
-  // Survey Page Artifact Buttons
+  el("homeExportDataBtn").addEventListener("click", exportProjectDataZip);
+  el("stickyExportDataBtn").addEventListener("click", exportProjectDataZip);
+
   document.querySelectorAll(".type-btn").forEach(button => {
     button.addEventListener("click", () => beginRecord(button.dataset.type));
   });
 
-  // Survey Page Nav/Action Buttons
-  el("reviewBtn").addEventListener("click", () => showPage("review"));
-  el("settingsBtn").addEventListener("click", () => showPage("settings"));
-  el("surveyHomeBtn").addEventListener("click", () => showPage("home"));
-  el("surveyExportDataBtn").addEventListener("click", exportProjectDataZip);
-  el("trackingBtn").addEventListener("click", toggleTracking);
-
-  // Low Accuracy Modal
   el("cancelLowAccuracyBtn").addEventListener("click", () => {
     pendingType = null;
     el("lowAccuracyModal").classList.remove("active");
   });
+
   el("confirmLowAccuracyBtn").addEventListener("click", () => {
     const type = pendingType;
     pendingType = null;
@@ -1985,13 +1811,20 @@ function bindEvents() {
     if (type) savePoint(type);
   });
 
-  // Records Page
-  el("backSurveyFromReviewBtn").addEventListener("click", () => showPage("survey"));
-  el("backHomeFromReviewBtn").addEventListener("click", () => showPage("home"));
-  el("recordsExportDataBtn").addEventListener("click", exportProjectDataZip);
+  el("toggleTrackingBtn").addEventListener("click", toggleTracking);
+  el("surveyHomeBtn").addEventListener("click", () => showPage("home"));
+  el("reviewBtn").addEventListener("click", () => showPage("review"));
+  el("settingsBtn").addEventListener("click", () => showPage("settings"));
+
+  el("backHomeFromReviewBtn").addEventListener("click", () => showPage("survey"));
+  el("backHomeFromSettingsBtn").addEventListener("click", () => showPage("survey"));
+  el("backToRecordsBtn").addEventListener("click", () => showPage("review"));
+  el("backToDetailFromRelocateBtn").addEventListener("click", () => showPage("detail"));
+
   el("recordSearchInput").addEventListener("input", renderReview);
   el("recordTypeFilter").addEventListener("change", renderReview);
   el("recordDateFilter").addEventListener("change", renderReview);
+
   el("clearRecordFiltersBtn").addEventListener("click", () => {
     el("recordSearchInput").value = "";
     el("recordTypeFilter").value = "all";
@@ -1999,30 +1832,18 @@ function bindEvents() {
     renderReview();
   });
 
-  // Detail & Relocate Navigation
-  el("backToRecordsBtn").addEventListener("click", () => showPage("review"));
-  el("detailHomeBtn").addEventListener("click", () => showPage("home"));
-  el("backToDetailFromRelocateBtn").addEventListener("click", () => showPage("detail"));
-  el("relocateHomeBtn").addEventListener("click", () => showPage("home"));
-
-  // Settings Page
-  el("backSurveyFromSettingsBtn").addEventListener("click", () => showPage("survey"));
-  el("backHomeFromSettingsBtn").addEventListener("click", () => showPage("home"));
   el("saveSettingsBtn").addEventListener("click", () => {
     const settings = getSettings();
     settings.positionFormat = el("positionFormatSelect").value || "utm";
     settings.units = el("unitsSelect").value || "meters";
-    settings.project = currentProject || settings.project || "";
-    settings.username = currentUsername || settings.username || "";
     saveSettings(settings);
     showToast("settings saved");
     showPage("survey");
   });
 
-  // Camera Input
   el("photoInput").addEventListener("change", event => {
     const file = event.target.files && event.target.files[0];
-    addPhotoFile(file);
+    if (file) addPhotoFile(file);
     event.target.value = "";
   });
 }
@@ -2035,8 +1856,8 @@ function init() {
   startHeadingTracking();
 
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker.register("./sw.js").catch(err => {
+      console.warn("ServiceWorker registration failed:", err);
     });
   }
 }
