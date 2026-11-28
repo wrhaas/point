@@ -1,426 +1,371 @@
-# Point V1f PWA
+# Point V1d PWA
 
-**Point V1f** is an offline-capable archaeological survey Progressive Web App (PWA) for field recording. It supports project/user setup, rapid artifact recording, GNSS coordinates, UTM conversion, tracking, photo attachment, record review, relocation guidance, and ZIP export.
+**Point V1d PWA** is a lightweight archaeological survey recording app designed for field use. It records artifact observations, GNSS position data, tracking data, notes, and photos, then exports project data as CSV files inside a ZIP archive.
 
-Point is designed for mobile field use on Android Chrome and iPhone Safari, with deployment through GitHub Pages or any HTTPS static host.
-
----
-
-## V1f Summary
-
-V1f includes the following core updates:
-
-- Home page is used to establish the active **project** and **username**.
-- The field recording page is named **Survey**.
-- Recording an artifact keeps the user on the Survey page for rapid continuous recording.
-- Settings displays project and username as read-only values.
-- Relocate compass uses **magnetic north**, labeled `MN`.
-- The projectile point image, `WMPcompass.png`, is used as the relocate pointer.
-- Declination utility and related true-north correction logic are removed.
-- Photos are stored as binary blobs in IndexedDB for better Android compatibility.
-- ZIP export includes CSV files and attached photos.
-- PWA files are configured for GitHub Pages-friendly relative paths.
+This version is packaged as a Progressive Web App (PWA), so it can be installed on supported mobile devices and used offline after the app shell has been cached.
 
 ---
 
-## Expected File Structure
+## Folder Structure
+
+Your project folder should look like this:
 
 ```text
-Point_V1f_PWA/
+Point_V1d_PWA/
   index.html
   manifest.webmanifest
   sw.js
   jszip.min.js
   WMPcompass.png
   fal_logo.png
-  pointLogo.png
-  README.md
   icons/
     icon-192.png
     icon-512.png
     maskable-512.png
 ```
 
-If `pointLogo.png` is not used in your current `index.html` or `sw.js`, it may be removed from the project and from the service worker cache list.
+### Required Files
+
+| File | Purpose |
+|---|---|
+| `index.html` | Main Point V1d PWA application |
+| `manifest.webmanifest` | PWA installation metadata |
+| `sw.js` | Service worker for offline caching |
+| `jszip.min.js` | Local ZIP export library |
+| `WMPcompass.png` | Projectile-point logo and relocation pointer asset |
+| `fal_logo.png` | Forager Archaeology Lab footer logo |
+| `icons/icon-192.png` | 192 x 192 app icon |
+| `icons/icon-512.png` | 512 x 512 app icon |
+| `icons/maskable-512.png` | Maskable app icon for Android launchers |
 
 ---
 
-## Required Files
+## Core Features
 
-### `index.html`
+Point V1d PWA includes:
 
-Main application file. Contains the app UI, survey workflow, record storage logic, GNSS handling, photo handling, relocate compass, CSV generation, and ZIP export calls.
-
-### `manifest.webmanifest`
-
-PWA manifest file. Defines the app name, start URL, scope, display mode, theme colors, and icons.
-
-### `sw.js`
-
-Service worker. Handles app-shell caching and offline fallback behavior.
-
-### `jszip.min.js`
-
-ZIP-generation library or lightweight JSZip-compatible helper used by export functions.
-
-### `WMPcompass.png`
-
-Projectile-point image used as the relocate pointer and app visual identity.
-
-### `fal_logo.png`
-
-Forager Archaeology Lab logo shown in the app footer or branding areas.
-
-### `icons/`
-
-PWA install icons. These must be actual square PNG images at the stated sizes.
+- Archaeological point recording by artifact category
+- Project and username assignment
+- GNSS position recording
+- UTM coordinate calculation
+- Device-reported `ellipsoidHt`
+- `ellipsoidHt.error.m` field
+- `error.m` field for horizontal GNSS error
+- `positionSource` field for records and tracking data
+- Blocking of point saving when position data are simulated/demo sourced
+- Tracking data logging after survey start
+- Tracking defaults to off until **start survey** is pressed
+- IndexedDB photo storage
+- ZIP export containing:
+  - `records.csv`
+  - `photos.csv`
+  - `tracking.csv`
+  - `photos/` directory with attached image files
+- Relocation tool using bearing, distance, heading, and magnetic declination
+- Magnetic declination setting, east-positive
+- PWA install support
+- Offline app-shell caching
 
 ---
 
-## GitHub Pages Deployment
+## Data Export
 
-1. Create or open the GitHub repository for the app.
-2. Upload the contents of `Point_V1f_PWA/` to the repository root, or to the branch/folder used by GitHub Pages.
-3. In GitHub, go to:
+When you select **export data**, the app creates a ZIP archive for the active project.
+
+The ZIP contains:
 
 ```text
-Settings → Pages
+records.csv
+photos.csv
+tracking.csv
+photos/
 ```
 
-4. Select the deployment branch and folder.
-5. Save the Pages configuration.
-6. Wait for the deployment to complete.
-7. Open the published URL over HTTPS.
+### Numeric CSV Formatting
 
-For a repository named `point` under user `wrhaas`, the GitHub Pages URL will usually be:
+Numeric values are exported without quotation marks. Text fields are quoted and escaped as standard CSV text.
+
+Missing elevation-related values are reported as:
 
 ```text
-https://wrhaas.github.io/point/
+NA
 ```
 
----
+### Key Data Fields
 
-## Important Path Requirements
-
-The app is designed to use relative paths, which are compatible with GitHub Pages subdirectory deployment.
-
-Expected references:
-
-```html
-<link rel="manifest" href="manifest.webmanifest">
-<script src="jszip.min.js"></script>
-```
-
-Expected service worker registration:
-
-```javascript
-navigator.serviceWorker.register("./sw.js");
-```
-
-Expected manifest paths:
-
-```json
-"start_url": "./index.html",
-"scope": "./"
-```
-
-Do not change these to root-relative paths such as `/index.html` unless the app is hosted at the domain root.
-
----
-
-## PWA Installation Testing
-
-### Android Chrome
-
-1. Open the deployed app URL in Chrome.
-2. Confirm the app loads online.
-3. Open Chrome menu.
-4. Select **Install app** or **Add to Home screen**.
-5. Launch the installed app from the home screen.
-6. Confirm it opens in standalone mode.
-
-### iPhone Safari
-
-1. Open the deployed app URL in Safari.
-2. Tap the Share button.
-3. Select **Add to Home Screen**.
-4. Launch the app from the home screen.
-5. Confirm it opens as a standalone web app.
-
-Note: iOS support for PWA features differs from Android. Always test camera, GNSS, orientation, offline launch, and export directly on the intended field devices.
-
----
-
-## Offline Testing Checklist
-
-Before field use, complete this test on each target device:
-
-1. Load the app online.
-2. Wait a few seconds for the service worker to install.
-3. Reload once while still online.
-4. Create a test project and username.
-5. Start Survey.
-6. Save at least one test artifact.
-7. Attach at least one photo.
-8. Export project data as ZIP.
-9. Turn off Wi-Fi and cellular data.
-10. Close the app completely.
-11. Reopen the installed app.
-12. Confirm the app shell loads offline.
-13. Confirm records are still present.
-14. Confirm photo thumbnails load.
-15. Confirm ZIP export still works.
-
-Do not begin field recording until this test passes.
-
----
-
-## Service Worker Cache Notes
-
-The V1f service worker uses a versioned cache name similar to:
-
-```javascript
-const CACHE_NAME = "point-v1f-pwa-cache-v1";
-```
-
-When updating any app-shell file, increment the cache version, for example:
-
-```javascript
-const CACHE_NAME = "point-v1f-pwa-cache-v2";
-```
-
-This helps devices detect and install the new version.
-
-The app shell should include only files that actually exist in the project folder. If the service worker caches a missing file, installation can fail.
-
----
-
-## Survey Workflow
-
-1. On the Home page, select or create a project.
-2. Select or create a username.
-3. Tap `survey`.
-4. On the Survey page, tap one of the artifact/type buttons.
-5. The record is saved immediately.
-6. The app stays on the Survey page for rapid continuous recording.
-7. Use Records/Review to inspect, edit, photograph, relocate, or export records.
-
----
-
-## Artifact Type Buttons
-
-The Survey page supports eight artifact/type categories:
+`records.csv` includes fields such as:
 
 ```text
-lithic
-ceramic
-faunal
-metal
-groundstone
-TAR
-feature
-other
-```
-
-Visible button text may be lowercase for UI consistency, but preserve the intended data value for `TAR` if the code stores it as uppercase.
-
----
-
-## Settings Behavior
-
-In V1f, project and username are established only on the Home page.
-
-The Settings page should display these values as read-only:
-
-```text
+record.id
 project
 username
+type
+latitude
+longitude
+UTM.zone
+UTM.east
+UTM.north
+ellipsoidHt
+ellipsoidHt.error.m
+error.m
+positionSource
+date.time
+notes
 ```
 
-The Settings page may still allow changes to preferences such as:
+`tracking.csv` includes fields such as:
 
 ```text
-position format
-units
+time.utc
+latitude
+longitude
+ellipsoidHt
+ellipsoidHt.error.m
+error.m
+positionSource
 ```
 
-Do not add duplicate project or username selectors to Settings.
-
 ---
 
-## Relocate Compass Behavior
+## PWA Installation Requirements
 
-The relocate compass uses magnetic north directly.
-
-Expected behavior:
-
-- The compass north label is `MN`.
-- The dial rotates according to device heading.
-- The projectile point image points toward the selected target record.
-- No declination utility is used.
-- No NOAA declination lookup is used.
-- No true-north correction is applied.
-
-If orientation is unavailable, the pointer may fall back to a north-referenced display and should show an explanatory status message.
-
----
-
-## Photo Storage Notes
-
-V1f stores photos as binary blobs in IndexedDB rather than base64 strings in localStorage.
-
-This improves reliability on Android Chrome and reduces localStorage quota problems.
-
-Expected behavior:
-
-1. Camera opens.
-2. User takes a photo.
-3. User confirms the photo.
-4. App saves the photo blob to IndexedDB.
-5. App saves photo metadata linked to the record.
-6. Thumbnail appears on the record detail screen.
-7. ZIP export includes the image file.
-
-If photo save fails, check the browser console and look for errors such as:
+To function as a PWA, the app must be served from either:
 
 ```text
-DataError
-QuotaExceededError
-NotFoundError
-SecurityError
+https://
 ```
 
----
-
-## ZIP Export Contents
-
-The project ZIP export should include:
+or:
 
 ```text
-project_records.csv
-project_photos.csv
-project_tracking.csv
-photos/
-  recordid_01.jpg
-  recordid_02.jpg
+localhost
 ```
 
-Filenames may include the current project name as a prefix.
+It will not fully function as a PWA when opened directly from the filesystem using:
 
-The ZIP export depends on `jszip.min.js`. Confirm that this file is present and loaded before testing export.
+```text
+file:///
+```
 
----
-
-## Data Storage
-
-Point V1f stores data locally in the browser. Depending on implementation details, data may use:
-
-- `localStorage` for records, settings, projects, usernames, and tracking metadata.
-- `IndexedDB` for photo blobs.
-
-Browser site-data clearing will delete locally stored records and photos.
-
-Always export project data before:
-
-- clearing browser storage,
-- uninstalling the PWA,
-- changing devices,
-- performing major app updates,
-- beginning risky troubleshooting.
+This is because service workers, install prompts, persistent offline caching, and geolocation require a secure browser context.
 
 ---
 
-## Known Field-Use Recommendations
+## Local Testing
 
-Before field deployment:
+From inside the `Point_V1d_PWA` directory, run:
 
-- Test on the exact phones or tablets that will be used.
-- Test both online and offline.
-- Test photo capture in bright outdoor conditions.
-- Test GNSS accuracy under expected field conditions.
-- Test the relocate compass while walking toward a known point.
-- Export a ZIP and inspect the CSV and photo contents on a computer.
-- Keep a paper or alternate backup workflow during early field trials.
+```bash
+python3 -m http.server 8080
+```
 
----
+Then open:
 
-## Troubleshooting
+```text
+http://localhost:8080
+```
 
-### App does not install
+If your system uses `python` instead of `python3`, use:
 
-Check:
-
-- Site is served over HTTPS.
-- `manifest.webmanifest` loads without error.
-- `sw.js` loads without error.
-- Icon files exist and are valid PNGs.
-- Browser console has no manifest or service-worker errors.
-
-### Offline mode fails
-
-Check:
-
-- All files listed in `APP_SHELL` exist.
-- Service worker cache name was incremented after updates.
-- App was loaded online at least once before going offline.
-- Browser storage was not cleared.
-
-### ZIP export fails
-
-Check:
-
-- `jszip.min.js` is present.
-- The script tag loads before export code runs.
-- Photos exist in IndexedDB.
-- Console does not show `JSZip is not defined`.
-
-### Photo save fails on Android
-
-Check:
-
-- IndexedDB is available.
-- The photo database schema uses out-of-line keys or a valid key path.
-- The selected record can be restored after camera return.
-- The browser has not exhausted storage quota.
-
-### Relocate pointer seems wrong
-
-Check:
-
-- Device orientation permission has been granted if required.
-- Phone compass is calibrated.
-- Device heading is updating.
-- You are not testing indoors near metal or magnets.
-- The target record has valid coordinates.
+```bash
+python -m http.server 8080
+```
 
 ---
 
-## Packaging as a ZIP
+## Creating a ZIP Package
 
-From the directory containing `Point_V1f_PWA`, run:
+From the directory that contains `Point_V1d_PWA`, run:
 
 ### macOS / Linux
 
 ```bash
-zip -r Point_V1f_PWA.zip Point_V1f_PWA
+zip -r Point_V1d_PWA.zip Point_V1d_PWA
 ```
 
 ### Windows PowerShell
 
 ```powershell
-Compress-Archive -Path .\Point_V1f_PWA -DestinationPath .\Point_V1f_PWA.zip -Force
+Compress-Archive -Path .\Point_V1d_PWA -DestinationPath .\Point_V1d_PWA.zip -Force
 ```
+
+---
+
+## Offline Use Notes
+
+The service worker caches the core app shell:
+
+- `index.html`
+- `manifest.webmanifest`
+- `sw.js`
+- `jszip.min.js`
+- `WMPcompass.png`
+- `fal_logo.png`
+- app icons
+
+After the app has loaded successfully once over HTTPS or localhost, the app shell should be available offline.
+
+Important: GNSS, camera access, device orientation, and downloads may vary by browser and operating system. Test on the actual field devices before deployment.
+
+---
+
+## Updating the App
+
+When you update core files, especially `index.html`, `sw.js`, `manifest.webmanifest`, icons, or app assets, update the cache name in `sw.js`.
+
+For example:
+
+```javascript
+const CACHE_NAME = "point-v1d-pwa-cache-v2";
+```
+
+Changing the cache name forces the service worker to create a new cache and remove the old one during activation.
+
+---
+
+## Deployment Options
+
+Good hosting options include:
+
+- GitHub Pages
+- Netlify
+- Vercel
+- Institutional HTTPS server
+- Localhost for development and field-device testing
+
+If deploying to GitHub Pages in a repository subfolder, confirm that `manifest.webmanifest` uses the correct `id`, `start_url`, and `scope` values.
+
+Current recommended manifest values for a portable folder deployment:
+
+```json
+{
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./"
+}
+```
+
+---
+
+## Field Testing Checklist
+
+Before using Point V1d PWA for production field recording, test the following on each field device.
+
+### General App Test
+
+- [ ] App loads from HTTPS or localhost
+- [ ] Projectile point image loads correctly
+- [ ] Forager Archaeology Lab logo loads correctly
+- [ ] Project selector works
+- [ ] Username selector works
+- [ ] New project can be created
+- [ ] New username can be created
+- [ ] **start survey** opens the Survey screen
+
+### GNSS Test
+
+- [ ] Browser requests location permission
+- [ ] GNSS position appears
+- [ ] UTM zone, easting, and northing appear
+- [ ] `ellipsoidHt` displays or reports `NA`
+- [ ] `ellipsoidHt.error.m` displays or reports `NA`
+- [ ] `error.m` displays correctly
+- [ ] Stale fixes are not accepted for new point saves
+- [ ] Demo/simulated positions are blocked from point saving
+
+### Tracking Test
+
+- [ ] Tracking is off when the app first opens
+- [ ] Tracking turns on only after **start survey** is pressed
+- [ ] Tracking button can turn tracking on and off
+- [ ] `tracking.csv` contains tracking rows only for the active project
+- [ ] `positionSource` appears in tracking export
+
+### Record Test
+
+- [ ] Artifact category buttons save records
+- [ ] Low-accuracy warning appears when expected
+- [ ] Records appear in the Review screen
+- [ ] Search works
+- [ ] Type filter works
+- [ ] Date filter works
+- [ ] Notes can be saved
+- [ ] `positionSource` appears in record detail and export
+
+### Photo Test
+
+- [ ] Photo attachment opens camera or file picker
+- [ ] Photo saves to IndexedDB
+- [ ] Photo thumbnails display after save
+- [ ] Photos persist after reload
+- [ ] Photos appear inside exported ZIP under `photos/`
+- [ ] `photos.csv` references exported photo filenames
+
+### Relocate Test
+
+- [ ] Relocate opens from a saved record
+- [ ] Distance to target updates
+- [ ] Bearing to target updates
+- [ ] Device heading permission is requested where required
+- [ ] Magnetic declination setting affects pointer direction
+- [ ] Pointer uses current GNSS error and target GNSS error for visual tolerance
+
+### PWA Test
+
+- [ ] Manifest loads in browser developer tools
+- [ ] Service worker registers successfully
+- [ ] App is installable where supported
+- [ ] App can be added to home screen on mobile
+- [ ] App opens in standalone mode
+- [ ] App reloads while offline
+- [ ] ZIP export works while offline
+
+---
+
+## Known Platform Considerations
+
+### iOS / Safari
+
+- Device orientation and compass behavior may require explicit user permission.
+- PWA installation uses **Share > Add to Home Screen**.
+- Download and ZIP behavior may vary by iOS version.
+- IndexedDB persistence should be tested under real field-use conditions.
+
+### Android / Chrome
+
+- PWA install prompts are generally better supported.
+- `deviceorientationabsolute` support varies by device.
+- Magnetic heading may still require field validation.
+
+### Desktop Browsers
+
+- GNSS is often unavailable or approximate.
+- Camera capture behavior depends on hardware and permissions.
+- Good for interface testing, but not sufficient for field validation.
+
+---
+
+## Asset Notes
+
+The primary app icon and relocation pointer use `WMPcompass.png`, a tan projectile point image against a dark background.
+
+Recommended app-icon composition:
+
+```text
+512 x 512 canvas
+#11100d background
+projectile point centered
+18–22% padding on all sides
+```
+
+For `maskable-512.png`, keep generous padding so the point tip and base are not cropped by Android adaptive icon masks.
 
 ---
 
 ## Version
 
 ```text
-Point V1f
+Point V1d PWA
 ```
 
-Recommended deployment label:
-
-```text
-point-v1f
-```
+This README corresponds to the PWA version of Point V1d.
