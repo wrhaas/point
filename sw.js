@@ -1,15 +1,16 @@
-const CACHE_NAME = "point-v1d-pwa-cache-v1";
+/* Point V1e PWA Service Worker */
+const CACHE_PREFIX = "point-v1e-pwa-cache-";
+const CACHE_NAME = `${CACHE_PREFIX}v1`;
 
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./jszip.min.js",
   "./WMPcompass.png",
   "./fal_logo.png",
-  "./jszip.min.js",
   "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/maskable-512.png"
+  "./icons/icon-512.png"
 ];
 
 self.addEventListener("install", event => {
@@ -17,9 +18,6 @@ self.addEventListener("install", event => {
     caches.open(CACHE_NAME)
       .then(cache => cache.addAll(APP_SHELL))
       .then(() => self.skipWaiting())
-      .catch(error => {
-        console.warn("Point service worker install cache failed:", error);
-      })
   );
 });
 
@@ -29,7 +27,7 @@ self.addEventListener("activate", event => {
       .then(keys =>
         Promise.all(
           keys
-            .filter(key => key !== CACHE_NAME)
+            .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
             .map(key => caches.delete(key))
         )
       )
@@ -40,6 +38,11 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
+  const requestUrl = new URL(event.request.url);
+
+  // Only handle same-origin requests. This avoids interfering with other services.
+  if (requestUrl.origin !== self.location.origin) return;
+
   event.respondWith(
     caches.match(event.request)
       .then(cachedResponse => {
@@ -47,21 +50,14 @@ self.addEventListener("fetch", event => {
 
         return fetch(event.request)
           .then(networkResponse => {
-            if (
-              !networkResponse ||
-              networkResponse.status !== 200 ||
-              networkResponse.type === "opaque"
-            ) {
+            if (!networkResponse || networkResponse.status !== 200) {
               return networkResponse;
             }
 
             const responseClone = networkResponse.clone();
-
             caches.open(CACHE_NAME)
               .then(cache => cache.put(event.request, responseClone))
-              .catch(error => {
-                console.warn("Point runtime cache failed:", error);
-              });
+              .catch(() => {});
 
             return networkResponse;
           })
@@ -72,10 +68,8 @@ self.addEventListener("fetch", event => {
 
             return new Response("Offline and resource not cached.", {
               status: 503,
-              statusText: "Offline",
-              headers: {
-                "Content-Type": "text/plain"
-              }
+              statusText: "Service Unavailable",
+              headers: { "Content-Type": "text/plain; charset=utf-8" }
             });
           });
       })
