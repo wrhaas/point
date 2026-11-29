@@ -1,16 +1,11 @@
 {
-  "name": "Point V1j PWA",
+  "name": "Point",
   "short_name": "Point",
-  "description": "Offline archaeological site survey app for recording observations, photos, tracking data, and relocation targets.",
-  "id": "./index.html",
+  "description": "Open archaeology siteless survey PWA for recording geolocated field observations, photos, and relocation targets.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui"
-  ],
-  "orientation": "portrait-primary",
+  "orientation": "portrait",
   "background_color": "#11100d",
   "theme_color": "#11100d",
   "categories": [
@@ -36,6 +31,47 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Survey",
+      "short_name": "Survey",
+      "description": "Open the Point survey screen.",
+      "url": "./index.html#survey",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Review Records",
+      "short_name": "Review",
+      "description": "Review saved Point records.",
+      "url": "./index.html#review",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Relocate",
+      "short_name": "Relocate",
+      "description": "Open the relocation compass.",
+      "url": "./index.html#relocate",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

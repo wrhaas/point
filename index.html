@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1j PWA</title>
+<title>Point V1k PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -54,7 +54,7 @@ button{cursor:pointer;text-transform:lowercase}
 .moderate{color:var(--yellow)}
 .poor{color:var(--red)}
 .neutral{color:var(--muted)}
-.utm-prominent{font-size:17px;font-weight:900;letter-spacing:.02em;color:#fff;display:inline-block;margin:2px 0}
+.utm-prominent{font-size:17px;font-weight:900;letter-spacing:.02em;display:inline-block;margin:2px 0;color:inherit}
 .pill{display:inline-flex;border-radius:999px;padding:6px 10px;font-family:var(--mono);font-size:11px;border:1px solid var(--line);background:#0d0b08;white-space:nowrap}
 .field-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed rgba(247,236,211,.12);font-size:13px}
 .field-row span:first-child{color:var(--muted)}
@@ -67,8 +67,20 @@ button{cursor:pointer;text-transform:lowercase}
 .modal.active{display:grid}
 .modal-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px}
 .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
-.photo-thumb{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:#0d0b08;display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:11px;text-align:center}
-.photo-thumb img{width:100%;height:100%;object-fit:cover}
+.photo-thumb{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:#0d0b08;display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:11px;text-align:center;cursor:pointer;transition:border-color .15s}
+.photo-thumb:hover{border-color:var(--ochre)}
+.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+
+/* Lightbox & Photo Viewer */
+.lightbox-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;flex-direction:column;align-items:center;justify-content:space-between;padding:16px;touch-action:pan-y}
+.lightbox-modal.active{display:flex}
+.lightbox-header{width:100%;display:flex;justify-content:space-between;align-items:center;color:var(--text);font-family:var(--mono);font-size:13px}
+.lightbox-close-btn{background:#2a2014;color:var(--ochre);border:1px solid rgba(229,168,74,.4);border-radius:12px;padding:8px 14px;font-weight:900}
+.lightbox-stage{flex:1;width:100%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;user-select:none}
+.lightbox-img{max-width:100%;max-height:75vh;object-fit:contain;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.8);transition:transform .2s ease-out}
+.lightbox-nav{display:flex;gap:12px;align-items:center;justify-content:center;width:100%;padding-bottom:12px}
+.lightbox-btn{background:#2a2014;color:var(--text);border:1px solid var(--line);border-radius:14px;padding:10px 18px;font-weight:900;font-size:15px}
+.lightbox-btn:active{background:#352a1b}
 
 /* Compass & Relocate */
 .compass-wrap{display:flex;justify-content:center;margin:24px 0 18px}
@@ -90,9 +102,12 @@ button{cursor:pointer;text-transform:lowercase}
 .sticky-bottom-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(17,16,13,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 16px;z-index:90;display:flex;justify-content:center}
 .shell-inner{width:min(480px,100%)}
 .lab-footer{margin-top:28px;padding-top:18px;border-top:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
-.lab-logo{width:54px;height:auto;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4));user-select:none;pointer-events:none}
+.lab-logo-link{display:inline-block;transition:transform .15s}
+.lab-logo-link:hover{transform:scale(1.05)}
+.lab-logo{width:54px;height:auto;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}
 .lab-name{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--text);text-transform:uppercase}
 .lab-link{font-size:12px;color:var(--ochre);text-decoration:none;font-family:var(--mono)}
+.lab-link:hover{text-decoration:underline}
 
 /* Dropdown Nav Menu */
 .nav-dropdown{position:fixed;top:60px;right:16px;background:#1d1913;border:1px solid rgba(229,168,74,.4);border-radius:18px;padding:8px;display:none;flex-direction:column;gap:4px;z-index:110;min-width:160px;box-shadow:0 12px 32px rgba(0,0,0,.85)}
@@ -125,11 +140,11 @@ button{cursor:pointer;text-transform:lowercase}
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
         <h1>Point</h1>
-        <div class="subtitle">open archaeology site survey</div>
+        <div class="subtitle">Open archaeology siteless survey</div>
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1j PWA</span>
+      <span id="versionBadge" class="pill neutral">V1k PWA</span>
       <button class="nav-menu-btn global-nav-toggle" aria-label="navigation menu">nav ▾</button>
     </div>
   </div>
@@ -145,7 +160,9 @@ button{cursor:pointer;text-transform:lowercase}
     <button id="homeSettingsBtn" class="button nav-action-btn full" style="margin-top:10px">settings</button>
     <p class="helper" style="margin-top:14px">Select a project and username. These values are attached to every saved point and tracking record.</p>
     <footer class="lab-footer">
-      <img src="fal_logo.png" alt="forager archaeology lab logo" class="lab-logo">
+      <a href="https://www.foragerarchaeology.org" target="_blank" rel="noopener noreferrer" class="lab-logo-link">
+        <img src="fal_logo.png" alt="forager archaeology lab logo" class="lab-logo">
+      </a>
       <div class="lab-name">Forager Archaeology Lab</div>
       <a href="https://www.foragerarchaeology.org" target="_blank" rel="noopener noreferrer" class="lab-link">www.foragerarchaeology.org</a>
     </footer>
@@ -279,7 +296,7 @@ button{cursor:pointer;text-transform:lowercase}
     </div>
     <div id="relocateDistance" class="relocate-distance">—</div>
     <div id="relocateBearing" class="relocate-bearing">Bearing: —</div>
-    <p id="relocateHeadingNote" class="helper" style="text-align:center;margin-top:10px">Heading status: acquiring...</p>
+    <p id="relocateHeadingNote" class="helper" style="text-align:center;margin-top:10px;line-height:1.6">Heading status: acquiring...</p>
   </div>
 </section>
 
@@ -337,6 +354,21 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
 </div>
 
+<!-- Lightbox Modal for Photo Swipe & Full-view -->
+<div id="lightboxModal" class="lightbox-modal">
+  <div class="lightbox-header">
+    <span id="lightboxCounter">1 / 1</span>
+    <button id="lightboxCloseBtn" class="lightbox-close-btn">close ✕</button>
+  </div>
+  <div id="lightboxStage" class="lightbox-stage">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="photo full view">
+  </div>
+  <div class="lightbox-nav">
+    <button id="lightboxPrevBtn" class="lightbox-btn">◀ prev</button>
+    <button id="lightboxNextBtn" class="lightbox-btn">next ▶</button>
+  </div>
+</div>
+
 <div id="toast" class="toast">point saved</div>
 <div id="lowAccuracyModal" class="modal">
   <div class="modal-card">
@@ -352,7 +384,7 @@ button{cursor:pointer;text-transform:lowercase}
 <input id="photoInput" type="file" accept="image/*" capture="environment" style="display:none">
 <script src="jszip.min.js"></script>
 <script>
-/* Point V1j PWA application logic */
+/* Point V1k PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -383,6 +415,10 @@ let trackingActive = false, magneticHeading = null, headingStarted = false, gotA
 let pointerAngle = 0, northAngle = 0, thumbURLs = [], toastTimer = null;
 let wakeLock = null;
 
+let currentRecordPhotos = [];
+let currentPhotoIndex = 0;
+let touchStartX = 0, touchEndX = 0;
+
 const pages = {
   home: document.getElementById("homePage"),
   survey: document.getElementById("surveyPage"),
@@ -402,6 +438,7 @@ function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;",
 function showToast(m="point saved",ms=1500){const t=el("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),ms)}
 function storageFull(){showToast("storage full — NOT saved. Export data now.",4000);if(navigator.vibrate)navigator.vibrate([200,100,200])}
 function degToRad(d){return d*Math.PI/180}
+function radToDeg(r){return r*180/Math.PI}
 function normalizeDegrees(v){return((v%360)+360)%360}
 function safeFilename(v){return String(v||"project").trim().replace(/[^a-z0-9_-]+/gi,"_").replace(/^_+|_+$/g,"")||"project"}
 function makeDateTimeId(d=new Date()){const p=(n,s=2)=>String(n).padStart(s,"0");return[d.getUTCFullYear(),p(d.getUTCMonth()+1),p(d.getUTCDate()),p(d.getUTCHours()),p(d.getUTCMinutes()),p(d.getUTCSeconds()),p(d.getUTCMilliseconds(),3)].join("")}
@@ -483,14 +520,13 @@ document.addEventListener("visibilitychange",()=>{
   }
 });
 
-/* Robust Photo Persistence: IndexedDB with Fallback and Blob Normalization */
+/* Photo Persistence: IndexedDB with Fallback and Multi-photo query support */
 const DB_NAME="PointDB_v1",DB_VERSION=1,PHOTO_STORE="photos";let dbInstance=null,dbInitAttempted=false;
 function initDB(){
   if(dbInitAttempted && dbInstance) return Promise.resolve(true);
   dbInitAttempted = true;
   return new Promise(resolve=>{
     if(!("indexedDB" in window)){
-      console.warn("IndexedDB not available in this environment.");
       resolve(false);
       return;
     }
@@ -571,7 +607,7 @@ async function dbSavePhoto(p){
       });
       idbSaved = true;
     }catch(e){
-      console.warn("IndexedDB put failed, persisting to localStorage fallback:", e);
+      console.warn("IndexedDB put failed, falling back to localStorage", e);
     }
   }
   if(!idbSaved){
@@ -648,7 +684,7 @@ async function exportProjectDataZip(){
 
 function latLonToUTM(lat,lon){const a=6378137,f=1/298.257223563,k0=.9996,e=Math.sqrt(f*(2-f)),zn=Math.floor((lon+180)/6)+1,lo=(zn-1)*6-180+3,lr=degToRad(lat),lor=degToRad(lon),lor0=degToRad(lo),eps=e*e/(1-e*e),N=a/Math.sqrt(1-e*e*Math.sin(lr)**2),T=Math.tan(lr)**2,C=eps*Math.cos(lr)**2,A=Math.cos(lr)*(lor-lor0),M=a*((1-e*e/4-3*e**4/64-5*e**6/256)*lr-(3*e*e/8+3*e**4/32+45*e**6/1024)*Math.sin(2*lr)+(15*e**4/256+45*e**6/1024)*Math.sin(4*lr)-(35*e**6/3072)*Math.sin(6*lr));const east=k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T**2+72*C-58*eps)*A**5/120)+500000;let north=k0*(M+N*Math.tan(lr)*(A**2/2+(5-T+9*C+4*C**2)*A**4/24+(61-58*T+T**2+600*C-330*eps)*A**6/720));const hemi=lat>=0?"N":"S";if(lat<0)north+=10000000;return{zone:`${zn}${hemi}`,east,north}}
 function haversineDistanceMeters(a,b,c,d){const R=6371000,p1=degToRad(a),p2=degToRad(c),dp=degToRad(c-a),dl=degToRad(d-b),x=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
-function bearingDegrees(a,b,c,d){const p1=degToRad(a),p2=degToRad(c),dl=degToRad(d-b),y=Math.sin(dl)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);return normalizeDegrees(Math.atan2(y,x)*180/Math.PI)}
+function bearingDegrees(a,b,c,d){const p1=degToRad(a),p2=degToRad(c),dl=degToRad(d-b),y=Math.sin(dl)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);return normalizeDegrees(radToDeg(Math.atan2(y,x)))}
 function metersToDisplay(m){return getSettings().units==="feet"?m*3.28084:m}
 function unitLabel(){return getSettings().units==="feet"?"ft":"m"}
 function fmtDist(v){const n=num(v);return n===null?"NA":`${metersToDisplay(n).toFixed(1)} ${unitLabel()}`}
@@ -664,6 +700,14 @@ function startGNSS(){if(!window.isSecureContext)gnssMessage="Location requires H
 function startSimulatedGNSS(){if(!DEMO_MODE||simTimer)return;let t=0;const tickCallback=()=>{t++;const lat=35.123456+Math.sin(t/18)*.00009,lon=-106.123456+Math.cos(t/21)*.00009;latestPosition=buildPosition(lat,lon,1584.2+Math.sin(t/10),3+Math.abs(Math.sin(t/7))*8,SRC_SIM,Date.now());renderGNSS()};tickCallback();simTimer=setInterval(tickCallback,1000)}
 function stopSimulatedGNSS(){if(simTimer){clearInterval(simTimer);simTimer=null}}
 
+function formatLatLonDegrees(lat, lon){
+  const latHemi = lat >= 0 ? "N" : "S";
+  const lonHemi = lon >= 0 ? "E" : "W";
+  const absLat = Math.abs(lat).toFixed(6);
+  const absLon = Math.abs(lon).toFixed(6);
+  return `${latHemi} ${absLat}°, ${lonHemi} ${absLon}°`;
+}
+
 function renderGNSS(){
   const ro=el("gnssReadout");
   if(!latestPosition){if(ro){ro.className="status neutral";ro.textContent=gnssMessage||"acquiring position..."}return}
@@ -672,18 +716,20 @@ function renderGNSS(){
   el("qualityPill").textContent=`${qualityLabel(p.GNSS_error_m)}${demo?" / Demo":""}${fresh?"":" / Stale"}`;
   
   let coordinateLine="";
+  const errPart=p.GNSS_error_m===null?"":` +/- ${metersToDisplay(p.GNSS_error_m).toFixed(1)} ${units}`;
+  
   if(settings.positionFormat==="polar"){
-    coordinateLine="Polar grid origin not configured.";
+    const latLonText = formatLatLonDegrees(p.latitude, p.longitude);
+    coordinateLine=`<span class="utm-prominent">${latLonText}</span>${errPart}`;
   }else{
     const eVal=Math.round(p.UTM_east);
     const nVal=Math.round(p.UTM_north);
-    const errPart=p.GNSS_error_m===null?"":` +/- ${metersToDisplay(p.GNSS_error_m).toFixed(1)} ${units}`;
-    coordinateLine=`UTM ${p.UTM_zone}: <span class="utm-prominent">E ${eVal}, N ${nVal}</span>${errPart}`;
+    coordinateLine=`UTM ${p.UTM_zone}: <span class="utm-prominent">E ${eVal} ${units}, N ${nVal} ${units}</span>${errPart}`;
   }
 
   if(ro){
     ro.className=`status ${cls}`;
-    ro.innerHTML=`Source: ${escapeHTML(p.positionSource)}${demo?" (DEMO — points blocked)":""}<br>${coordinateLine}<br>ellipsoidHt: ${fmtDist(p.ellipsoidHt)}${gnssMessage?"<br>"+escapeHTML(gnssMessage):""}`;
+    ro.innerHTML=`${coordinateLine}<br>ellipsoidHt: ${fmtDist(p.ellipsoidHt)}${gnssMessage?"<br>"+escapeHTML(gnssMessage):""}`;
   }
   updateRelocateDisplay();
 }
@@ -917,7 +963,11 @@ async function openDetail(id){
 
 async function renderDetail(){
   thumbURLs.forEach(u=>URL.revokeObjectURL(u));thumbURLs=[];
-  const r=selectedRecord,photos=(await dbGetPhotos()).filter(p=>String(p["record.id"])===String(r["record.id"])),m=v=>{const n=num(v);return n===null?"NA":n.toFixed(1)+" m"};
+  const r=selectedRecord;
+  const allPhotos=await dbGetPhotos();
+  currentRecordPhotos = allPhotos.filter(p=>String(p["record.id"])===String(r["record.id"]));
+  
+  const m=v=>{const n=num(v);return n===null?"NA":n.toFixed(1)+" m"};
   el("detailContent").innerHTML=`<div class="card">
     <h2>${escapeHTML(r.type)}</h2>
     <div class="field-row"><span>Record ID</span><span>${escapeHTML(r["record.id"])}</span></div>
@@ -933,10 +983,54 @@ async function renderDetail(){
     <label for="detailNotes">Notes</label>
     <textarea id="detailNotes">${escapeHTML(r.notes||"")}</textarea>
     <button id="saveNotesBtn" class="button nav-action-btn full" style="margin-top:10px">save notes</button>
-    <h3 style="margin-top:20px">Photos</h3>
-    ${photos.length?`<div class="photo-grid">${photos.map(p=>`<div class="photo-thumb" title="${escapeHTML(p["photo.file"])}"><img src="${photoSrc(p)}" alt="${escapeHTML(p["photo.file"])}"></div>`).join("")}</div>`:`<div class="empty">No photos attached.</div>`}
+    <h3 style="margin-top:20px">Photos (${currentRecordPhotos.length})</h3>
+    ${currentRecordPhotos.length?`<div class="photo-grid">${currentRecordPhotos.map((p,idx)=>`<div class="photo-thumb" data-photo-idx="${idx}" title="${escapeHTML(p["photo.file"])}"><img src="${photoSrc(p)}" alt="${escapeHTML(p["photo.file"])}"></div>`).join("")}</div>`:`<div class="empty">No photos attached.</div>`}
   </div>`;
   el("saveNotesBtn").addEventListener("click",saveDetailNotes);
+
+  document.querySelectorAll(".photo-thumb").forEach(thumb=>{
+    thumb.addEventListener("click",()=>{
+      const idx = parseInt(thumb.dataset.photoIdx, 10);
+      openLightbox(idx);
+    });
+  });
+}
+
+function openLightbox(idx){
+  if(!currentRecordPhotos.length) return;
+  currentPhotoIndex = Math.max(0, Math.min(idx, currentRecordPhotos.length - 1));
+  renderLightbox();
+  el("lightboxModal").classList.add("active");
+}
+
+function closeLightbox(){
+  el("lightboxModal").classList.remove("active");
+}
+
+function renderLightbox(){
+  if(!currentRecordPhotos.length || currentPhotoIndex < 0 || currentPhotoIndex >= currentRecordPhotos.length){
+    closeLightbox();
+    return;
+  }
+  const photo = currentRecordPhotos[currentPhotoIndex];
+  el("lightboxCounter").textContent = `${currentPhotoIndex + 1} / ${currentRecordPhotos.length}`;
+  el("lightboxImg").src = photoSrc(photo);
+  el("lightboxPrevBtn").style.visibility = currentPhotoIndex > 0 ? "visible" : "hidden";
+  el("lightboxNextBtn").style.visibility = currentPhotoIndex < currentRecordPhotos.length - 1 ? "visible" : "hidden";
+}
+
+function lightboxPrev(){
+  if(currentPhotoIndex > 0){
+    currentPhotoIndex--;
+    renderLightbox();
+  }
+}
+
+function lightboxNext(){
+  if(currentPhotoIndex < currentRecordPhotos.length - 1){
+    currentPhotoIndex++;
+    renderLightbox();
+  }
 }
 
 function saveDetailNotes(){
@@ -954,7 +1048,8 @@ async function addPhotoFile(file){
   try{
     const all=await dbGetPhotos();
     const u=uniqueDateTimeId(new Set(all.map(p=>String(p["photo.id"]))));
-    const seq=all.filter(p=>String(p["record.id"])===String(selectedRecord["record.id"])).length+1;
+    const recordPhotos=all.filter(p=>String(p["record.id"])===String(selectedRecord["record.id"]));
+    const seq=recordPhotos.length+1;
     const rawExt=file.name&&file.name.includes(".")?file.name.split(".").pop():((file.type||"image/jpeg").split("/")[1]||"jpg");
     const ext=String(rawExt).toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
     const fn=`photos/${selectedRecord["record.id"]}_${String(seq).padStart(2,"0")}.${ext}`;
@@ -1010,36 +1105,35 @@ function updateRelocateDisplay(){
   const b=bearingDegrees(p.latitude,p.longitude,tLat,tLon);
 
   el("relocateDistance").textContent=`${metersToDisplay(d).toFixed(1)} ${unitLabel()}`;
-  el("relocateBearing").textContent=`Bearing to target: ${b.toFixed(0)}° (Magnetic ${b.toFixed(0)}°)`;
+  el("relocateBearing").textContent=`Bearing to target: ${b.toFixed(0)}° TN`;
   el("relocateCurrentError").textContent=formatRelocateErrorUnits(p.GNSS_error_m);
 
-  let rot=b,northRot=0,msg;
+  let rot=b,northRot=0,headingStr="acquiring...";
   if(magneticHeading!==null){
     rot=normalizeDegrees(b-magneticHeading);
     northRot=normalizeDegrees(360-magneticHeading);
-    msg = headingDemo
-      ? `DEMO heading — not navigation guidance. Simulated heading: ${magneticHeading.toFixed(0)}°.`
-      : `Top of phone is heading ${magneticHeading.toFixed(0)}°. Pointer points directly to target.`;
-  }else{
-    msg = "North-up pointer. Compass heading unavailable — turn phone until bearing matches cardinal direction.";
+    headingStr=`${magneticHeading.toFixed(0)}°`;
   }
-
-  if(p.positionSource!==SRC_REAL)msg+=" Position is simulated.";
-  else if(!fixIsFresh(p))msg+=" GNSS fix is stale.";
 
   setPointerAngle(rot);
   setNorthAngle(northRot);
+
+  let msg = `current heading (top of phone): ${headingStr}<br>Pointer points directly to target.`;
+  if(headingDemo) msg = `[DEMO HEADING: ${magneticHeading.toFixed(0)}°]<br>` + msg;
+  if(p.positionSource!==SRC_REAL) msg += "<br>(Position is simulated demo)";
+  else if(!fixIsFresh(p)) msg += "<br>(GNSS fix is stale)";
 
   const cur=p.GNSS_error_m,tgt=targetError(t),tol=(cur!==null&&tgt!==null)?Math.hypot(cur,tgt):null;
   const level=tol!==null?(d<=tol?0:d<=2*tol?1:2):(d<=2?0:d<=10?1:2);
   const glow=["drop-shadow(0 0 16px rgba(57,217,138,.65))","drop-shadow(0 0 16px rgba(255,209,102,.58))","drop-shadow(0 0 16px rgba(255,91,87,.58))"][level];
   const a=el("compassArrow");
   if(a)a.style.filter=glow;
-  el("relocateHeadingNote").textContent=msg;
+  el("relocateHeadingNote").innerHTML=msg;
 }
 
 function showPage(n){
   closeNavMenu();
+  closeLightbox();
   Object.values(pages).forEach(p=>p.classList.remove("active"));
   pages[n].classList.add("active");
   el("surveyStickyFooter").style.display = n==="survey" ? "flex" : "none";
@@ -1052,7 +1146,7 @@ function showPage(n){
 }
 
 function renderSurvey(){
-  el("surveyContext").textContent=`Project: ${currentProject||"—"} · User: ${currentUsername||"—"}`;
+  el("surveyContext").textContent=`Survey — ${currentUsername||"—"}`;
   renderTrackingButton();
   renderGNSS();
 }
@@ -1162,6 +1256,28 @@ function bindEvents(){
     openRelocate(selectedRecord["record.id"]);
   });
 
+  /* Lightbox event bindings */
+  el("lightboxCloseBtn").addEventListener("click", closeLightbox);
+  el("lightboxPrevBtn").addEventListener("click", lightboxPrev);
+  el("lightboxNextBtn").addEventListener("click", lightboxNext);
+
+  const stage = el("lightboxStage");
+  stage.addEventListener("touchstart", e => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, {passive:true});
+  stage.addEventListener("touchend", e => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+  }, {passive:true});
+
+  function handleSwipe(){
+    const diff = touchEndX - touchStartX;
+    if(Math.abs(diff) > 40){
+      if(diff < 0) lightboxNext();
+      else lightboxPrev();
+    }
+  }
+
   el("recordSearchInput").addEventListener("input",renderReview);
   el("recordTypeFilter").addEventListener("change",renderReview);
   el("recordDateFilter").addEventListener("change",renderReview);
@@ -1199,7 +1315,7 @@ async function init(){
   bindEvents();
   renderTrackingButton();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1j PWA demo";
+    el("versionBadge").textContent="V1k PWA demo";
     startDemoHeading();
   }
   startGNSS();

@@ -1,7 +1,9 @@
-/* Point V1j PWA Service Worker
-   Provides app-shell caching for offline field use. */
+/* Point V1k PWA Service Worker
+ * Offline app-shell cache for index.html, manifest, local JSZip dependency,
+ * projectile-point branding assets, FAL logo, and PWA icons.
+ */
 
-const CACHE_NAME = "point-v1j-pwa-cache-v1";
+const CACHE_NAME = "point-v1k-pwa-cache-v1";
 
 const APP_SHELL = [
   "./",
@@ -20,39 +22,33 @@ self.addEventListener("install", event => {
     caches.open(CACHE_NAME)
       .then(cache => cache.addAll(APP_SHELL))
       .then(() => self.skipWaiting())
-      .catch(error => {
-        console.warn("Point V1j service worker install cache failed:", error);
-        return self.skipWaiting();
-      })
   );
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
+    caches.keys().then(keys => {
+      return Promise.all(
         keys
-          .filter(key => key !== CACHE_NAME && key.startsWith("point-"))
+          .filter(key => key !== CACHE_NAME)
           .map(key => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
+      );
+    }).then(() => self.clients.claim())
   );
 });
 
 self.addEventListener("fetch", event => {
-  const request = event.request;
+  if (event.request.method !== "GET") return;
 
-  if (request.method !== "GET") return;
+  const requestURL = new URL(event.request.url);
 
-  const url = new URL(request.url);
-
-  // Only cache/respond for same-origin app resources.
-  if (url.origin !== self.location.origin) return;
+  // Only handle same-origin requests for this PWA shell.
+  if (requestURL.origin !== self.location.origin) return;
 
   // Navigation requests: network first, cached index fallback.
-  if (request.mode === "navigate") {
+  if (event.request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
+      fetch(event.request)
         .then(response => {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
@@ -63,28 +59,20 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // App shell and same-origin assets: cache first, network fallback, cache update.
+  // App shell/static assets: cache first, then network fallback.
   event.respondWith(
-    caches.match(request)
-      .then(cached => {
-        if (cached) return cached;
+    caches.match(event.request).then(cached => {
+      if (cached) return cached;
 
-        return fetch(request)
-          .then(response => {
-            if (!response || response.status !== 200 || response.type !== "basic") {
-              return response;
-            }
-
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-            return response;
-          });
-      })
-      .catch(() => {
-        if (request.destination === "document") {
-          return caches.match("./index.html");
+      return fetch(event.request).then(response => {
+        if (!response || response.status !== 200 || response.type !== "basic") {
+          return response;
         }
-        return new Response("", { status: 504, statusText: "Offline" });
-      })
+
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+        return response;
+      });
+    })
   );
 });
