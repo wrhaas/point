@@ -1,12 +1,16 @@
 {
-  "name": "Point V1i PWA",
+  "name": "Point V1j PWA",
   "short_name": "Point",
-  "description": "Offline-capable archaeological site survey and point relocation tool.",
+  "description": "Offline archaeological site survey app for recording observations, photos, tracking data, and relocation targets.",
   "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
   "background_color": "#11100d",
   "theme_color": "#11100d",
   "categories": [

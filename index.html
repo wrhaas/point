@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1i PWA</title>
+<title>Point V1j PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -54,6 +54,7 @@ button{cursor:pointer;text-transform:lowercase}
 .moderate{color:var(--yellow)}
 .poor{color:var(--red)}
 .neutral{color:var(--muted)}
+.utm-prominent{font-size:17px;font-weight:900;letter-spacing:.02em;color:#fff;display:inline-block;margin:2px 0}
 .pill{display:inline-flex;border-radius:999px;padding:6px 10px;font-family:var(--mono);font-size:11px;border:1px solid var(--line);background:#0d0b08;white-space:nowrap}
 .field-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed rgba(247,236,211,.12);font-size:13px}
 .field-row span:first-child{color:var(--muted)}
@@ -81,9 +82,10 @@ button{cursor:pointer;text-transform:lowercase}
 .relocate-bearing{text-align:center;color:var(--muted);font-family:var(--mono);font-size:13px}
 
 /* Sticky Footers */
-.tracking-btn{width:100%;border:0;border-radius:18px;padding:16px;font-weight:950;font-size:18px;letter-spacing:.02em;text-transform:lowercase}
+.tracking-btn{width:100%;border:0;border-radius:18px;padding:16px;font-weight:950;font-size:18px;letter-spacing:.02em;text-transform:lowercase;transition:background .2s,opacity .2s}
 .tracking-on{background:var(--green);color:#06140c}
 .tracking-off{background:var(--red);color:#fff;animation:trackingBlink .9s infinite}
+.tracking-disabled{background:var(--red);color:#fff;animation:none;font-size:15px;line-height:1.2;cursor:not-allowed;opacity:.92}
 @keyframes trackingBlink{0%,100%{opacity:1}50%{opacity:.35}}
 .sticky-bottom-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(17,16,13,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 16px;z-index:90;display:flex;justify-content:center}
 .shell-inner{width:min(480px,100%)}
@@ -100,7 +102,7 @@ button{cursor:pointer;text-transform:lowercase}
 .nav-dropdown-backdrop{position:fixed;inset:0;background:transparent;z-index:105;display:none}
 .nav-dropdown-backdrop.open{display:block}
 
-@media(max-width:380px){h1{font-size:40px}.type-btn{min-height:74px;font-size:18px}.page-logo{width:32px;height:50px}}
+@media(max-width:380px){h1{font-size:40px}.type-btn{min-height:74px;font-size:18px}.page-logo{width:32px;height:50px}.tracking-disabled{font-size:13px}}
 </style>
 </head>
 <body>
@@ -127,7 +129,7 @@ button{cursor:pointer;text-transform:lowercase}
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1i PWA</span>
+      <span id="versionBadge" class="pill neutral">V1j PWA</span>
       <button class="nav-menu-btn global-nav-toggle" aria-label="navigation menu">nav ▾</button>
     </div>
   </div>
@@ -350,7 +352,7 @@ button{cursor:pointer;text-transform:lowercase}
 <input id="photoInput" type="file" accept="image/*" capture="environment" style="display:none">
 <script src="jszip.min.js"></script>
 <script>
-/* Point V1i PWA application logic */
+/* Point V1j PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -358,14 +360,25 @@ const STORAGE = {
   settings: "point.settings.v4",
   track: "point.track.v4",
   deviceId: "point.device_id.v4",
-  projectMeta: "point.project_metadata.v4"
+  projectMeta: "point.project_metadata.v4",
+  photosFallback: "point.photos_fallback.v4"
 };
 const SRC_REAL = "browser geolocation", SRC_SIM = "simulated demo position";
 const DEMO_MODE = new URLSearchParams(location.search).has("demo");
 const MAX_FIX_AGE_MS = 10000, TRACK_INTERVAL_MS = 5000, LOW_ACCURACY_M = 5;
 
+const DEFAULT_RELOCATE_TARGET = {
+  "record.id": "Poverty Point",
+  type: "forager mound site, 3500 BP",
+  latitude: 32.63635086180879,
+  longitude: -91.40349117418926,
+  "error.m": "NA",
+  "GNSS.error.m": null
+};
+
 let currentProject = "", currentUsername = "", latestPosition = null, gnssMessage = "", simTimer = null;
-let pendingType = null, pendingPosition = null, selectedRecord = null, relocateTargetRecord = null;
+let pendingType = null, pendingPosition = null, selectedRecord = null;
+let relocateTargetRecord = { ...DEFAULT_RELOCATE_TARGET };
 let trackingActive = false, magneticHeading = null, headingStarted = false, gotAbsolute = false, headingDemo = false;
 let pointerAngle = 0, northAngle = 0, thumbURLs = [], toastTimer = null;
 let wakeLock = null;
@@ -379,6 +392,10 @@ const pages = {
   settings: document.getElementById("settingsPage")
 };
 const el = id => document.getElementById(id);
+
+function isMiscellaneousProject(p = currentProject){
+  return String(p || "").trim().toLowerCase() === "miscellaneous";
+}
 
 function num(v){if(v===null||v===undefined||v===""||v==="NA")return null;const n=Number(v);return Number.isFinite(n)?n:null}
 function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -451,7 +468,7 @@ function buildProjectMetadataText(projName){
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
 async function acquireWakeLock(){
   try{
-    if("wakeLock" in navigator && !wakeLock){
+    if("wakeLock" in navigator && !wakeLock && trackingActive && !isMiscellaneousProject()){
       wakeLock = await navigator.wakeLock.request("screen");
       wakeLock.addEventListener("release",()=>{ wakeLock=null; });
     }
@@ -461,18 +478,132 @@ function releaseWakeLock(){
   if(wakeLock){ wakeLock.release().catch(()=>{}); wakeLock=null; }
 }
 document.addEventListener("visibilitychange",()=>{
-  if(document.visibilityState==="visible" && trackingActive){
+  if(document.visibilityState==="visible" && trackingActive && !isMiscellaneousProject()){
     acquireWakeLock();
   }
 });
 
-const DB_NAME="PointDB_v1",DB_VERSION=1,PHOTO_STORE="photos";let dbInstance=null;
-function initDB(){return new Promise(resolve=>{try{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=e=>{const db=e.target.result;if(!db.objectStoreNames.contains(PHOTO_STORE)){const s=db.createObjectStore(PHOTO_STORE,{keyPath:"photo.id"});s.createIndex("record.id","record.id",{unique:false})}};req.onsuccess=e=>{dbInstance=e.target.result;resolve(true)};req.onerror=()=>resolve(false);req.onblocked=()=>resolve(false)}catch(err){resolve(false)}})}
-function dbGetPhotos(){return new Promise(resolve=>{if(!dbInstance){resolve([]);return}try{const req=dbInstance.transaction(PHOTO_STORE,"readonly").objectStore(PHOTO_STORE).getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>resolve([])}catch(e){resolve([])}})}
-function dbSavePhoto(p){return new Promise((resolve,reject)=>{if(!dbInstance){reject(new Error("DB not ready"));return}try{const tx=dbInstance.transaction(PHOTO_STORE,"readwrite");tx.objectStore(PHOTO_STORE).put(p);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)}catch(e){reject(e)}})}
-function photoBlob(p){if(p.blob instanceof Blob)return p.blob;if(p.preview)return dataURLToBlob(p.preview);return null}
-function photoSrc(p){if(p.blob instanceof Blob){const u=URL.createObjectURL(p.blob);thumbURLs.push(u);return u}return p.preview||""}
-function dataURLToBlob(d){const p=String(d||"").split(","),m=p[0].match(/:(.*?);/),mime=m?m[1]:"application/octet-stream",bin=atob(p[1]||""),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:mime})}
+/* Robust Photo Persistence: IndexedDB with Fallback and Blob Normalization */
+const DB_NAME="PointDB_v1",DB_VERSION=1,PHOTO_STORE="photos";let dbInstance=null,dbInitAttempted=false;
+function initDB(){
+  if(dbInitAttempted && dbInstance) return Promise.resolve(true);
+  dbInitAttempted = true;
+  return new Promise(resolve=>{
+    if(!("indexedDB" in window)){
+      console.warn("IndexedDB not available in this environment.");
+      resolve(false);
+      return;
+    }
+    try{
+      const req=indexedDB.open(DB_NAME,DB_VERSION);
+      req.onupgradeneeded=e=>{
+        const db=e.target.result;
+        if(!db.objectStoreNames.contains(PHOTO_STORE)){
+          const s=db.createObjectStore(PHOTO_STORE,{keyPath:"photo.id"});
+          s.createIndex("record.id","record.id",{unique:false});
+        }
+      };
+      req.onsuccess=e=>{
+        dbInstance=e.target.result;
+        dbInstance.onversionchange=()=>{ try{dbInstance.close()}catch(err){} dbInstance=null; };
+        resolve(true);
+      };
+      req.onerror=()=>{ dbInstance=null; resolve(false); };
+      req.onblocked=()=>{ dbInstance=null; resolve(false); };
+    }catch(err){
+      dbInstance=null;
+      resolve(false);
+    }
+  });
+}
+
+function fileToDataURL(file){
+  return new Promise((resolve,reject)=>{
+    const r=new FileReader();
+    r.onload=()=>resolve(r.result);
+    r.onerror=()=>reject(r.error||new Error("Read failed"));
+    r.readAsDataURL(file);
+  });
+}
+
+function getFallbackPhotos(){return getJSON(STORAGE.photosFallback,[])}
+function saveFallbackPhotos(list){return setJSON(STORAGE.photosFallback,list)}
+
+async function dbGetPhotos(){
+  const mem=getFallbackPhotos();
+  if(!dbInstance){
+    await initDB();
+  }
+  if(!dbInstance){
+    return mem;
+  }
+  return new Promise(resolve=>{
+    try{
+      const tx=dbInstance.transaction(PHOTO_STORE,"readonly");
+      const req=tx.objectStore(PHOTO_STORE).getAll();
+      req.onsuccess=()=>{
+        const idbPhotos = req.result || [];
+        const map = new Map();
+        idbPhotos.forEach(p=>map.set(String(p["photo.id"]),p));
+        mem.forEach(p=>{ if(!map.has(String(p["photo.id"]))) map.set(String(p["photo.id"]),p); });
+        resolve(Array.from(map.values()));
+      };
+      req.onerror=()=>resolve(mem);
+    }catch(e){
+      resolve(mem);
+    }
+  });
+}
+
+async function dbSavePhoto(p){
+  if(!dbInstance){
+    await initDB();
+  }
+  let idbSaved = false;
+  if(dbInstance){
+    try{
+      await new Promise((resolve,reject)=>{
+        const tx=dbInstance.transaction(PHOTO_STORE,"readwrite");
+        tx.objectStore(PHOTO_STORE).put(p);
+        tx.oncomplete=()=>resolve();
+        tx.onerror=()=>reject(tx.error);
+        tx.onabort=()=>reject(tx.error);
+      });
+      idbSaved = true;
+    }catch(e){
+      console.warn("IndexedDB put failed, persisting to localStorage fallback:", e);
+    }
+  }
+  if(!idbSaved){
+    const mem=getFallbackPhotos();
+    const clean={...p};
+    if(clean.blob && !clean.preview){
+      try{ clean.preview = await fileToDataURL(clean.blob); }catch(err){}
+    }
+    delete clean.blob;
+    mem.push(clean);
+    saveFallbackPhotos(mem);
+  }
+}
+
+function photoBlob(p){
+  if(p.blob instanceof Blob)return p.blob;
+  if(p.preview)return dataURLToBlob(p.preview);
+  return null;
+}
+function photoSrc(p){
+  if(p.blob instanceof Blob){
+    const u=URL.createObjectURL(p.blob);
+    thumbURLs.push(u);
+    return u;
+  }
+  return p.preview||"";
+}
+function dataURLToBlob(d){
+  const p=String(d||"").split(","),m=p[0].match(/:(.*?);/),mime=m?m[1]:"application/octet-stream",bin=atob(p[1]||""),arr=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  return new Blob([arr],{type:mime});
+}
 
 const METER_FIELDS=new Set(["UTM.east","UTM.north","ellipsoidHt","error.m"]),DEGREE_FIELDS=new Set(["latitude","longitude"]);
 function csvText(v){return`"${String(v??"").replace(/"/g,'""')}"`}
@@ -539,8 +670,17 @@ function renderGNSS(){
   const p=latestPosition,fresh=fixIsFresh(p),demo=p.positionSource!==SRC_REAL,settings=getSettings(),units=unitLabel(),cls=fresh?qualityClass(p.GNSS_error_m):"poor";
   el("qualityPill").className=`pill ${cls}`;
   el("qualityPill").textContent=`${qualityLabel(p.GNSS_error_m)}${demo?" / Demo":""}${fresh?"":" / Stale"}`;
-  const errPart=p.GNSS_error_m===null?"":` +/- ${fmtDist(p.GNSS_error_m)}`;
-  let coordinateLine=settings.positionFormat==="polar"?"Polar grid origin not configured.":`UTM ${p.UTM_zone}: ${metersToDisplay(p.UTM_east).toFixed(1)} ${units} E, ${metersToDisplay(p.UTM_north).toFixed(1)} ${units} N${errPart}`;
+  
+  let coordinateLine="";
+  if(settings.positionFormat==="polar"){
+    coordinateLine="Polar grid origin not configured.";
+  }else{
+    const eVal=Math.round(p.UTM_east);
+    const nVal=Math.round(p.UTM_north);
+    const errPart=p.GNSS_error_m===null?"":` +/- ${metersToDisplay(p.GNSS_error_m).toFixed(1)} ${units}`;
+    coordinateLine=`UTM ${p.UTM_zone}: <span class="utm-prominent">E ${eVal}, N ${nVal}</span>${errPart}`;
+  }
+
   if(ro){
     ro.className=`status ${cls}`;
     ro.innerHTML=`Source: ${escapeHTML(p.positionSource)}${demo?" (DEMO — points blocked)":""}<br>${coordinateLine}<br>ellipsoidHt: ${fmtDist(p.ellipsoidHt)}${gnssMessage?"<br>"+escapeHTML(gnssMessage):""}`;
@@ -549,7 +689,7 @@ function renderGNSS(){
 }
 
 function logTrackPoint(){
-  if(!trackingActive||!latestPosition||!fixIsFresh())return;
+  if(isMiscellaneousProject()||!trackingActive||!latestPosition||!fixIsFresh())return;
   const p=latestPosition,pts=getTrackPoints();
   pts.push({project:currentProject,username:currentUsername,"time.utc":new Date().toISOString(),latitude:p.latitude,longitude:p.longitude,ellipsoidHt:p.ellipsoidHt??"NA","error.m":p.GNSS_error_m??"NA",positionSource:p.positionSource});
   if(!setJSON(STORAGE.track,pts)){trackingActive=false;releaseWakeLock();renderTrackingButton();storageFull()}
@@ -557,8 +697,25 @@ function logTrackPoint(){
 
 function renderTrackingButton(){
   const b=el("trackingToggleBtn");if(!b)return;
-  if(trackingActive){b.textContent="tracking";b.classList.remove("tracking-off");b.classList.add("tracking-on");acquireWakeLock()}
-  else{b.textContent="tracking off";b.classList.remove("tracking-on");b.classList.add("tracking-off");releaseWakeLock()}
+  if(isMiscellaneousProject()){
+    trackingActive=false;
+    releaseWakeLock();
+    b.textContent="tracking disabled for miscellaneous project";
+    b.className="tracking-btn tracking-disabled";
+    return;
+  }
+  b.classList.remove("tracking-disabled");
+  if(trackingActive){
+    b.textContent="tracking";
+    b.classList.remove("tracking-off");
+    b.classList.add("tracking-on");
+    acquireWakeLock();
+  }else{
+    b.textContent="tracking off";
+    b.classList.remove("tracking-on");
+    b.classList.add("tracking-off");
+    releaseWakeLock();
+  }
 }
 
 function tiltHeading(alpha,beta,gamma){
@@ -662,7 +819,9 @@ function readIdentityFromHome(){
   currentProject=p;currentUsername=u;
   ensureProjectMetadata(p);
   const s=getSettings();s.project=p;s.username=u;saveSettings(s);
-  renderOpening();return true;
+  renderOpening();
+  renderTrackingButton();
+  return true;
 }
 
 function readIdentityFromHomeIfVisible(){return pages.home.classList.contains("active")?readIdentityFromHome():true}
@@ -793,27 +952,59 @@ function saveDetailNotes(){
 async function addPhotoFile(file){
   if(!selectedRecord||!file)return;
   try{
-    const all=await dbGetPhotos(),u=uniqueDateTimeId(new Set(all.map(p=>String(p["photo.id"])))),seq=all.filter(p=>String(p["record.id"])===String(selectedRecord["record.id"])).length+1,rawExt=file.name&&file.name.includes(".")?file.name.split(".").pop():((file.type||"image/jpeg").split("/")[1]||"jpg"),ext=String(rawExt).toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg",fn=`photos/${selectedRecord["record.id"]}_${String(seq).padStart(2,"0")}.${ext}`;
-    await dbSavePhoto({"photo.id":u.id,"record.id":selectedRecord["record.id"],"photo.file":fn,"date.time":u.date.toISOString(),notes:"",blob:file});
+    const all=await dbGetPhotos();
+    const u=uniqueDateTimeId(new Set(all.map(p=>String(p["photo.id"]))));
+    const seq=all.filter(p=>String(p["record.id"])===String(selectedRecord["record.id"])).length+1;
+    const rawExt=file.name&&file.name.includes(".")?file.name.split(".").pop():((file.type||"image/jpeg").split("/")[1]||"jpg");
+    const ext=String(rawExt).toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+    const fn=`photos/${selectedRecord["record.id"]}_${String(seq).padStart(2,"0")}.${ext}`;
+    
+    let previewData="";
+    try{ previewData = await fileToDataURL(file); }catch(err){}
+
+    await dbSavePhoto({
+      "photo.id":u.id,
+      "record.id":selectedRecord["record.id"],
+      "photo.file":fn,
+      "date.time":u.date.toISOString(),
+      notes:"",
+      blob:file,
+      preview:previewData
+    });
     showToast("photo attached");
-    renderDetail();
+    await renderDetail();
   }catch(e){
+    console.error("Photo save error:", e);
     showToast("photo NOT saved — photo storage unavailable",3500);
   }
 }
 
 function targetError(r){return num(r["error.m"]??r["GNSS.error.m"])}
+function setupRelocateView(r){
+  relocateTargetRecord = r || { ...DEFAULT_RELOCATE_TARGET };
+  el("relocateRecordId").textContent = relocateTargetRecord["record.id"] || "—";
+  el("relocateType").textContent = relocateTargetRecord.type || "—";
+  el("relocateTargetError").textContent = formatRelocateErrorUnits(targetError(relocateTargetRecord));
+  updateRelocateDisplay();
+}
+
 function openRelocate(id){
-  relocateTargetRecord=getRecords().find(r=>String(r["record.id"])===String(id));
-  if(!relocateTargetRecord){showToast("Record not found.");return}
-  el("relocateRecordId").textContent=relocateTargetRecord["record.id"];
-  el("relocateType").textContent=relocateTargetRecord.type;
-  el("relocateTargetError").textContent=formatRelocateErrorUnits(targetError(relocateTargetRecord));
+  const found = getRecords().find(r=>String(r["record.id"])===String(id));
+  if(found){
+    setupRelocateView(found);
+  }else{
+    setupRelocateView(DEFAULT_RELOCATE_TARGET);
+  }
   showPage("relocate");
 }
 
 function updateRelocateDisplay(){
-  if(!relocateTargetRecord||!latestPosition)return;
+  if(!relocateTargetRecord) setupRelocateView(DEFAULT_RELOCATE_TARGET);
+  el("relocateRecordId").textContent = relocateTargetRecord["record.id"] || "—";
+  el("relocateType").textContent = relocateTargetRecord.type || "—";
+  el("relocateTargetError").textContent = formatRelocateErrorUnits(targetError(relocateTargetRecord));
+
+  if(!latestPosition)return;
   const t=relocateTargetRecord,p=latestPosition,tLat=Number(t.latitude),tLon=Number(t.longitude);
   const d=haversineDistanceMeters(p.latitude,p.longitude,tLat,tLon);
   const b=bearingDegrees(p.latitude,p.longitude,tLat,tLon);
@@ -857,7 +1048,7 @@ function showPage(n){
   if(n==="survey")renderSurvey();
   if(n==="review")renderReview();
   if(n==="settings")renderSettings();
-  if(n==="relocate")updateRelocateDisplay();
+  if(n==="relocate")setupRelocateView(relocateTargetRecord);
 }
 
 function renderSurvey(){
@@ -897,8 +1088,8 @@ function bindEvents(){
         if(!readIdentityFromHomeIfVisible())return;
         showPage("review");
       }else if(target==="relocate"){
-        if(!relocateTargetRecord){showToast("Open a record first to relocate.",2500);closeNavMenu();return}
         enableHeading().catch(()=>{});
+        if(!relocateTargetRecord) setupRelocateView(DEFAULT_RELOCATE_TARGET);
         showPage("relocate");
       }else if(target==="settings")showPage("settings");
     });
@@ -907,9 +1098,11 @@ function bindEvents(){
   el("startSurveyBtn").addEventListener("click",()=>{
     if(!readIdentityFromHome())return;
     enableHeading().catch(()=>{});
-    trackingActive=true;
+    if(!isMiscellaneousProject()){
+      trackingActive=true;
+      showToast("tracking started");
+    }
     showPage("survey");
-    showToast("tracking started");
   });
 
   el("homeRecordsBtn").addEventListener("click",()=>{
@@ -943,10 +1136,20 @@ function bindEvents(){
 
   el("backHomeFromReviewBtn").addEventListener("click",()=>showPage("survey"));
   el("backToRecordsBtn").addEventListener("click",()=>showPage("review"));
-  el("backToDetailFromRelocateBtn").addEventListener("click",()=>showPage("detail"));
+  el("backToDetailFromRelocateBtn").addEventListener("click",()=>{
+    if(selectedRecord){
+      showPage("detail");
+    }else{
+      showPage("review");
+    }
+  });
 
   el("recordsExportDataBtn").addEventListener("click",exportProjectDataZip);
   el("trackingToggleBtn").addEventListener("click",()=>{
+    if(isMiscellaneousProject()){
+      showToast("tracking disabled for miscellaneous project",2500);
+      return;
+    }
     trackingActive=!trackingActive;
     renderTrackingButton();
     showToast(trackingActive?"tracking":"tracking off");
@@ -980,26 +1183,28 @@ function bindEvents(){
     renderSurvey();
   });
 
-  el("photoInput").addEventListener("change",e=>{
-    addPhotoFile(e.target.files[0]);
+  el("photoInput").addEventListener("change",async e=>{
+    if(e.target.files && e.target.files[0]){
+      await addPhotoFile(e.target.files[0]);
+    }
     e.target.value="";
   });
 }
 
 async function init(){
-  const dbOk=await initDB();
+  await initDB();
   ensureDefaults();
+  setupRelocateView(DEFAULT_RELOCATE_TARGET);
   renderOpening();
   bindEvents();
   renderTrackingButton();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1i PWA demo";
+    el("versionBadge").textContent="V1j PWA demo";
     startDemoHeading();
   }
   startGNSS();
   setInterval(logTrackPoint,TRACK_INTERVAL_MS);
   setInterval(()=>{if(pages.survey.classList.contains("active"))renderGNSS()},1000);
-  if(!dbOk)showToast("photo storage unavailable on this browser",3500);
 }
 
 if("serviceWorker" in navigator){
