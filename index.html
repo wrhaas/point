@@ -12,36 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="Point">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
-:root{
-  --bg:#11100d;
-  --panel:#1d1913;
-  --text:#f7ecd3;
-  --muted:#b9aa8c;
-  --line:rgba(247,236,211,.16);
-  --ochre:#e5a84a;
-  --green:#39d98a;
-  --yellow:#ffd166;
-  --red:#ff5b57;
-  --radius:22px;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
+:root{--bg:#11100d;--panel:#1d1913;--text:#f7ecd3;--muted:#b9aa8c;--line:rgba(247,236,211,.16);--ochre:#e5a84a;--green:#39d98a;--yellow:#ffd166;--red:#ff5b57;--radius:22px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  min-height:100vh;
-  background:radial-gradient(circle at 20% 0%,rgba(229,168,74,.18),transparent 32%),linear-gradient(160deg,#090806,var(--bg));
-  color:var(--text);
-  font-family:var(--sans);
-}
-.shell{
-  width:min(480px,100%);
-  margin:0 auto;
-  min-height:100vh;
-  padding:16px;
-  padding-bottom:100px;
-  position:relative;
-}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0%,rgba(229,168,74,.18),transparent 32%),linear-gradient(160deg,#090806,var(--bg));color:var(--text);font-family:var(--sans)}
+.shell{width:min(480px,100%);margin:0 auto;min-height:100vh;padding:16px;padding-bottom:100px;position:relative}
 .page{display:none;animation:rise .16s ease-out}
 .page.active{display:block}
 #surveyPage{padding-bottom:24px}
@@ -73,24 +47,10 @@ button{cursor:pointer;text-transform:lowercase}
 .button-row{display:flex;gap:10px;align-items:center}
 .button-row>*{flex:1}
 .survey-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.type-btn{
-  min-height:84px;
-  border:1px solid rgba(229,168,74,.55);
-  border-radius:23px;
-  background:linear-gradient(145deg,#8f622e,#784e20);
-  color:#fff7e6;
-  font-size:20px;
-  font-weight:950;
-  text-transform:lowercase;
-  box-shadow:0 4px 14px rgba(0,0,0,.35);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  padding:10px;
-}
+.type-btn{min-height:86px;border:1px solid rgba(229,168,74,.55);border-radius:23px;background:linear-gradient(145deg,#8f622e,#784e20);color:#fff7e6;font-size:18px;font-weight:950;text-transform:lowercase;box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px}
 .type-btn:active{transform:scale(.98)}
-.btn-icon{width:22px;height:22px;flex:0 0 auto;display:inline-block;vertical-align:middle}
+.type-btn-icon{width:28px;height:28px;display:inline-block;flex:0 0 28px}
+.type-btn-label{display:block;line-height:1.1}
 .status{margin-top:14px;padding:14px;border-radius:18px;background:#0d0b08;border:1px solid var(--line);font-family:var(--mono);font-size:12px;line-height:1.55}
 .good{color:var(--green)}
 .moderate{color:var(--yellow)}
@@ -159,7 +119,7 @@ button{cursor:pointer;text-transform:lowercase}
 .nav-dropdown-backdrop{position:fixed;inset:0;background:transparent;z-index:105;display:none}
 .nav-dropdown-backdrop.open{display:block}
 
-@media(max-width:380px){h1{font-size:40px}.type-btn{min-height:74px;font-size:18px}.page-logo{width:32px;height:50px}.tracking-disabled{font-size:13px}}
+@media(max-width:380px){h1{font-size:40px}.type-btn{min-height:74px;font-size:16px}.page-logo{width:32px;height:50px}.tracking-disabled{font-size:13px}}
 </style>
 </head>
 <body>
@@ -219,7 +179,7 @@ button{cursor:pointer;text-transform:lowercase}
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
         <h1>Survey</h1>
-        <div class="subtitle" id="surveyContext">Survey — User</div>
+        <div class="subtitle" id="surveyContext">Survey</div>
       </div>
     </div>
     <div class="topbar-actions">
@@ -229,39 +189,60 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
   <div class="survey-grid">
     <button class="type-btn" data-type="lithic">
-      <svg class="btn-icon" viewBox="0 0 24 24" fill="none"><polygon points="12,2 22,21 2,21" fill="#FFC107" stroke="#000" stroke-width="1.5"/></svg>
-      <span>lithic</span>
+      <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="#1b1204" opacity="0.45"/>
+        <polygon points="16,4 28,28 4,28" fill="#F0E442" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+      <span class="type-btn-label">lithic</span>
     </button>
     <button class="type-btn" data-type="ceramic">
-      <svg class="btn-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#FF7043" stroke="#000" stroke-width="1.5"/></svg>
-      <span>ceramic</span>
+      <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="#1b1204" opacity="0.45"/>
+        <circle cx="16" cy="16" r="12" fill="#E69F00" stroke="#1b1204" stroke-width="1.8"/>
+      </svg>
+      <span class="type-btn-label">ceramic</span>
     </button>
     <button class="type-btn" data-type="faunal">
-      <svg class="btn-icon" viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2" fill="#29B6F6" stroke="#000" stroke-width="1.5"/></svg>
-      <span>faunal</span>
+      <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="#1b1204" opacity="0.45"/>
+        <rect x="4" y="10" width="24" height="12" rx="2.5" fill="#56B4E9" stroke="#1b1204" stroke-width="1.8"/>
+      </svg>
+      <span class="type-btn-label">faunal</span>
     </button>
     <button class="type-btn" data-type="metal">
-      <svg class="btn-icon" viewBox="0 0 24 24" fill="none"><rect x="6" y="2" width="12" height="20" rx="2" fill="#B0BEC5" stroke="#000" stroke-width="1.5"/></svg>
-      <span>metal</span>
+      <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="#1b1204" opacity="0.45"/>
+        <rect x="10" y="4" width="12" height="24" rx="2.5" fill="#FFFFFF" stroke="#1b1204" stroke-width="1.8"/>
+      </svg>
+      <span class="type-btn-label">metal</span>
     </button>
     <button class="type-btn" data-type="groundstone">
-      <svg class="btn-icon" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="12" rx="10" ry="6" fill="#26A69A" stroke="#000" stroke-width="1.5"/></svg>
-      <span>groundstone</span>
+      <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="#1b1204" opacity="0.45"/>
+        <ellipse cx="16" cy="16" rx="13" ry="8.5" fill="#009E73" stroke="#1b1204" stroke-width="1.8"/>
+      </svg>
+      <span class="type-btn-label">groundstone</span>
     </button>
     <button class="type-btn" data-type="TAR">
-      <svg class="btn-icon" viewBox="0 0 24 24" fill="none"><polygon points="12,2 22,12 12,22 2,12" fill="#AB47BC" stroke="#000" stroke-width="1.5"/></svg>
-      <span>tar</span>
+      <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="#1b1204" opacity="0.45"/>
+        <polygon points="16,3 29,16 16,29 3,16" fill="#CC79A7" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+      <span class="type-btn-label">tar</span>
     </button>
     <button class="type-btn" data-type="feature">
-      <svg class="btn-icon" viewBox="0 0 24 24" fill="none"><polygon points="12,2 22,9 18,21 6,21 2,9" fill="#66BB6A" stroke="#000" stroke-width="1.5"/></svg>
-      <span>feature</span>
+      <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="#1b1204" opacity="0.45"/>
+        <polygon points="16,4 28,12 23,27 9,27 4,12" fill="#D55E00" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+      <span class="type-btn-label">feature</span>
     </button>
     <button class="type-btn" data-type="other">
-      <svg class="btn-icon" viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="12" r="10" fill="#FF5252" stroke="#000" stroke-width="1.5"/>
-        <text x="12" y="17" text-anchor="middle" font-size="14" font-weight="900" fill="#111" font-family="sans-serif">?</text>
+      <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="#1b1204" opacity="0.45"/>
+        <text x="16" y="24" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="23" fill="#0072B2" stroke="#1b1204" stroke-width="1">?</text>
       </svg>
-      <span>other</span>
+      <span class="type-btn-label">other</span>
     </button>
   </div>
   <div class="button-row" style="margin-top:14px">
@@ -301,7 +282,7 @@ button{cursor:pointer;text-transform:lowercase}
       <option value="faunal">faunal</option>
       <option value="metal">metal</option>
       <option value="groundstone">groundstone</option>
-      <option value="TAR">tar</option>
+      <option value="TAR">TAR</option>
       <option value="feature">feature</option>
       <option value="other">other</option>
     </select>
@@ -452,8 +433,7 @@ button{cursor:pointer;text-transform:lowercase}
 </div>
 
 <input id="photoInput" type="file" accept="image/*" capture="environment" style="display:none">
-<input id="importFileInput" type="file" accept=".point,.zip,application/json,application/zip" style="display:none">
-
+<input id="projectFileInput" type="file" style="display:none">
 <script src="jszip.min.js"></script>
 <script>
 /* Point V1l PWA application logic */
@@ -513,18 +493,8 @@ function degToRad(d){return d*Math.PI/180}
 function radToDeg(r){return r*180/Math.PI}
 function normalizeDegrees(v){return((v%360)+360)%360}
 function safeFilename(v){return String(v||"project").trim().replace(/[^a-z0-9_-]+/gi,"_").replace(/^_+|_+$/g,"")||"project"}
-function makeDateTimeId(d=new Date()){
-  const p=(n,s=2)=>String(n).padStart(s,"0");
-  return[d.getUTCFullYear(),p(d.getUTCMonth()+1),p(d.getUTCDate()),p(d.getUTCHours()),p(d.getUTCMinutes()),p(d.getUTCSeconds()),p(d.getUTCMilliseconds(),3)].join("");
-}
-function uniqueDateTimeId(ids,start=new Date()){
-  let d=new Date(start.getTime()),id=makeDateTimeId(d);
-  while(ids.has(id)){
-    d=new Date(d.getTime()+1);
-    id=makeDateTimeId(d);
-  }
-  return{id,date:d};
-}
+function makeDateTimeId(d=new Date()){const p=(n,s=2)=>String(n).padStart(s,"0");return[d.getUTCFullYear(),p(d.getUTCMonth()+1),p(d.getUTCDate()),p(d.getUTCHours()),p(d.getUTCMinutes()),p(d.getUTCSeconds()),p(d.getUTCMilliseconds(),3)].join("")}
+function uniqueDateTimeId(ids,start=new Date()){let d=new Date(start.getTime()),id=makeDateTimeId(d);while(ids.has(id)){d=new Date(d.getTime()+1);id=makeDateTimeId(d)}return{id,date:d}}
 
 function getJSON(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
 function setJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
@@ -602,39 +572,52 @@ document.addEventListener("visibilitychange",()=>{
   }
 });
 
-/* Robust Photo Persistence: IndexedDB with Fallback and Multi-photo query support */
-const DB_NAME="PointDB_v1",DB_VERSION=1,PHOTO_STORE="photos";
-let dbInstance=null;
-
+/* Photo Persistence: IndexedDB (Version 2 with un-dotted key paths, auto-migration & onblocked handling) */
+const DB_NAME="PointDB_v1",DB_VERSION=2,PHOTO_STORE="photos";let dbInstance=null,dbInitAttempted=false;
 function initDB(){
-  if(dbInstance) return Promise.resolve(dbInstance);
+  if(dbInitAttempted && dbInstance) return Promise.resolve(true);
+  dbInitAttempted = true;
   return new Promise(resolve=>{
     if(!("indexedDB" in window)){
-      console.warn("IndexedDB not available.");
-      resolve(null);
+      console.warn("IndexedDB not available in this environment.");
+      resolve(false);
       return;
     }
     try{
       const req=indexedDB.open(DB_NAME,DB_VERSION);
       req.onupgradeneeded=e=>{
         const db=e.target.result;
-        if(!db.objectStoreNames.contains(PHOTO_STORE)){
-          const s=db.createObjectStore(PHOTO_STORE,{keyPath:"photo.id"});
-          s.createIndex("record.id","record.id",{unique:false});
+        if(db.objectStoreNames.contains(PHOTO_STORE)){
+          db.deleteObjectStore(PHOTO_STORE);
         }
+        const s=db.createObjectStore(PHOTO_STORE,{keyPath:"photoId"});
+        s.createIndex("byRecord","recordId",{unique:false});
       };
-      req.onsuccess=e=>{
+      req.onsuccess=async e=>{
         dbInstance=e.target.result;
         dbInstance.onversionchange=()=>{ try{dbInstance.close()}catch(err){} dbInstance=null; };
-        resolve(dbInstance);
+        await migrateFallbackPhotosToIDB();
+        resolve(true);
       };
-      req.onerror=()=>{ dbInstance=null; resolve(null); };
-      req.onblocked=()=>{ dbInstance=null; resolve(null); };
+      req.onerror=()=>{ dbInstance=null; resolve(false); };
+      req.onblocked=()=>{
+        showToast("Database upgrade waiting. Close other Point tabs and reload.", 5000);
+        dbInstance=null;
+        resolve(false);
+      };
     }catch(err){
       dbInstance=null;
-      resolve(null);
+      resolve(false);
     }
   });
+}
+
+function makePhotoId(recordId, seq){
+  const ts = makeDateTimeId(new Date());
+  const rand = (typeof crypto !== "undefined" && crypto.randomUUID)
+    ? crypto.randomUUID().slice(0, 8)
+    : Math.random().toString(36).substring(2, 8);
+  return `pho_${ts}_${recordId}_${seq}_${rand}`;
 }
 
 function fileToDataURL(file){
@@ -646,72 +629,249 @@ function fileToDataURL(file){
   });
 }
 
+/* Canvas photo compression to prevent storage/memory exhaustion */
+function compressPhotoFile(file, maxDimension = 1600, quality = 0.85){
+  return new Promise((resolve)=>{
+    if(!file || !file.type.startsWith("image/")){
+      resolve(file);
+      return;
+    }
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let w = img.width, h = img.height;
+      if(w <= maxDimension && h <= maxDimension && file.size < 800000){
+        resolve(file);
+        return;
+      }
+      if(w > h){
+        if(w > maxDimension){ h = Math.round((h * maxDimension) / w); w = maxDimension; }
+      } else {
+        if(h > maxDimension){ w = Math.round((w * maxDimension) / h); h = maxDimension; }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+      canvas.toBlob((blob)=>{
+        if(blob && blob.size < file.size){
+          resolve(blob);
+        } else {
+          resolve(file);
+        }
+      }, "image/jpeg", quality);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(file);
+    };
+    img.src = url;
+  });
+}
+
 function getFallbackPhotos(){return getJSON(STORAGE.photosFallback,[])}
 function saveFallbackPhotos(list){return setJSON(STORAGE.photosFallback,list)}
 
+async function migrateFallbackPhotosToIDB(){
+  const fallback=getFallbackPhotos();
+  if(!fallback.length || !dbInstance) return;
+  try{
+    const tx=dbInstance.transaction(PHOTO_STORE,"readwrite");
+    const store=tx.objectStore(PHOTO_STORE);
+    fallback.forEach(p=>{
+      const pid=String(p.photoId||p["photo.id"]||"");
+      const rid=String(p.recordId||p["record.id"]||"");
+      if(!pid) return;
+      const b=photoBlob(p);
+      store.put({
+        photoId:pid,
+        recordId:rid,
+        "photo.id":pid,
+        "record.id":rid,
+        "photo.file":p["photo.file"]||p.photoFile||"",
+        "date.time":p["date.time"]||p.dateTime||new Date().toISOString(),
+        notes:p.notes||"",
+        blob:b,
+        preview:p.preview||""
+      });
+    });
+    tx.oncomplete=()=>{
+      localStorage.removeItem(STORAGE.photosFallback);
+    };
+  }catch(e){
+    console.warn("Photo migration exception:",e);
+  }
+}
+
 async function dbGetPhotos(){
-  const db = await initDB();
-  const mem = getFallbackPhotos();
-  if(!db){
-    return mem;
+  const mem=getFallbackPhotos();
+  if(!dbInstance){
+    await initDB();
+  }
+  if(!dbInstance){
+    return mem.map(p=>({
+      photoId:p.photoId||p["photo.id"],
+      recordId:p.recordId||p["record.id"],
+      "photo.id":p["photo.id"]||p.photoId,
+      "record.id":p["record.id"]||p.recordId,
+      "photo.file":p["photo.file"]||p.photoFile,
+      "date.time":p["date.time"]||p.dateTime,
+      notes:p.notes||"",
+      blob:p.blob,
+      preview:p.preview
+    }));
   }
   return new Promise(resolve=>{
     try{
-      const tx = db.transaction(PHOTO_STORE,"readonly");
-      const store = tx.objectStore(PHOTO_STORE);
-      const req = store.getAll();
-      req.onsuccess = () => {
+      const tx=dbInstance.transaction(PHOTO_STORE,"readonly");
+      const req=tx.objectStore(PHOTO_STORE).getAll();
+      req.onsuccess=()=>{
         const idbPhotos = req.result || [];
         const map = new Map();
-        idbPhotos.forEach(p => map.set(String(p["photo.id"]), p));
-        mem.forEach(p => { if(!map.has(String(p["photo.id"]))) map.set(String(p["photo.id"]), p); });
+        idbPhotos.forEach(p=>{
+          const pid = String(p.photoId||p["photo.id"]);
+          map.set(pid,{
+            photoId:pid,
+            recordId:String(p.recordId||p["record.id"]),
+            "photo.id":pid,
+            "record.id":String(p.recordId||p["record.id"]),
+            "photo.file":p["photo.file"]||p.photoFile,
+            "date.time":p["date.time"]||p.dateTime,
+            notes:p.notes||"",
+            blob:p.blob,
+            preview:p.preview
+          });
+        });
+        mem.forEach(p=>{
+          const pid = String(p.photoId||p["photo.id"]);
+          if(!map.has(pid)){
+            map.set(pid,{
+              photoId:pid,
+              recordId:String(p.recordId||p["record.id"]),
+              "photo.id":pid,
+              "record.id":String(p.recordId||p["record.id"]),
+              "photo.file":p["photo.file"]||p.photoFile,
+              "date.time":p["date.time"]||p.dateTime,
+              notes:p.notes||"",
+              blob:p.blob,
+              preview:p.preview
+            });
+          }
+        });
         resolve(Array.from(map.values()));
       };
-      req.onerror = () => resolve(mem);
+      req.onerror=()=>resolve(mem);
     }catch(e){
       resolve(mem);
     }
   });
 }
 
-async function dbSavePhoto(p){
-  const db = await initDB();
+async function getPhotosForRecord(recordId){
+  const ridStr = String(recordId);
+  if(!dbInstance){
+    await initDB();
+  }
+  if(!dbInstance){
+    const mem=getFallbackPhotos();
+    return mem.filter(p=>String(p.recordId||p["record.id"])===ridStr).map(p=>({
+      photoId:p.photoId||p["photo.id"],
+      recordId:ridStr,
+      "photo.id":p["photo.id"]||p.photoId,
+      "record.id":ridStr,
+      "photo.file":p["photo.file"]||p.photoFile,
+      "date.time":p["date.time"]||p.dateTime,
+      notes:p.notes||"",
+      blob:p.blob,
+      preview:p.preview
+    }));
+  }
+  return new Promise(resolve=>{
+    try{
+      const tx=dbInstance.transaction(PHOTO_STORE,"readonly");
+      const store=tx.objectStore(PHOTO_STORE);
+      const idx=store.index("byRecord");
+      const req=idx.getAll(IDBKeyRange.only(ridStr));
+      req.onsuccess=()=>{
+        const list = (req.result||[]).map(p=>({
+          photoId:String(p.photoId||p["photo.id"]),
+          recordId:ridStr,
+          "photo.id":String(p["photo.id"]||p.photoId),
+          "record.id":ridStr,
+          "photo.file":p["photo.file"]||p.photoFile,
+          "date.time":p["date.time"]||p.dateTime,
+          notes:p.notes||"",
+          blob:p.blob,
+          preview:p.preview
+        }));
+        resolve(list);
+      };
+      req.onerror=()=>resolve([]);
+    }catch(e){
+      resolve([]);
+    }
+  });
+}
+
+async function dbSavePhoto(photoObj, fileBlob){
+  if(!dbInstance){
+    await initDB();
+  }
+  const pid = String(photoObj.photoId || photoObj["photo.id"]);
+  const rid = String(photoObj.recordId || photoObj["record.id"]);
+  const fn = String(photoObj["photo.file"] || photoObj.photoFile);
+  const dt = String(photoObj["date.time"] || photoObj.dateTime || new Date().toISOString());
+  const notes = String(photoObj.notes || "");
+
   let idbSaved = false;
-  if(db){
+  if(dbInstance){
     try{
       await new Promise((resolve,reject)=>{
-        const tx = db.transaction(PHOTO_STORE,"readwrite");
-        const store = tx.objectStore(PHOTO_STORE);
-        const req = store.put(p);
-        req.onsuccess = () => resolve();
-        req.onerror = (e) => reject(e.target.error || new Error("IDB Put Failed"));
-        tx.oncomplete = () => resolve();
-        tx.onerror = (e) => reject(e.target.error || new Error("IDB Tx Failed"));
+        const tx=dbInstance.transaction(PHOTO_STORE,"readwrite");
+        const store=tx.objectStore(PHOTO_STORE);
+        const itemToSave = {
+          photoId: pid,
+          recordId: rid,
+          "photo.id": pid,
+          "record.id": rid,
+          "photo.file": fn,
+          "date.time": dt,
+          notes: notes,
+          blob: fileBlob
+        };
+        store.put(itemToSave);
+        tx.oncomplete=()=>resolve();
+        tx.onerror=()=>reject(tx.error);
+        tx.onabort=()=>reject(tx.error);
       });
       idbSaved = true;
     }catch(e){
       console.warn("IndexedDB put failed, falling back to localStorage", e);
     }
   }
-
-  // Fallback to localStorage preview object
-  const mem = getFallbackPhotos();
-  const clean = {
-    "photo.id": p["photo.id"],
-    "record.id": p["record.id"],
-    "photo.file": p["photo.file"],
-    "date.time": p["date.time"],
-    notes: p.notes || ""
-  };
-  if(p.preview){
-    clean.preview = p.preview;
-  }else if(p.blob instanceof Blob){
-    try{ clean.preview = await fileToDataURL(p.blob); }catch(err){}
+  if(!idbSaved){
+    const mem=getFallbackPhotos();
+    let previewData="";
+    if(fileBlob instanceof Blob){
+      try{ previewData = await fileToDataURL(fileBlob); }catch(err){}
+    }else if(photoObj.preview){
+      previewData = photoObj.preview;
+    }
+    mem.push({
+      photoId: pid,
+      recordId: rid,
+      "photo.id": pid,
+      "record.id": rid,
+      "photo.file": fn,
+      "date.time": dt,
+      notes: notes,
+      preview: previewData
+    });
+    if(!saveFallbackPhotos(mem)){
+      throw new Error("Local storage quota exceeded for fallback photo");
+    }
   }
-  const idx = mem.findIndex(x => String(x["photo.id"]) === String(clean["photo.id"]));
-  if(idx >= 0) mem[idx] = clean;
-  else mem.push(clean);
-  saveFallbackPhotos(mem);
 }
 
 function photoBlob(p){
@@ -758,167 +918,223 @@ async function buildProjectPhotosCSV(){
   return[h.join(","),...rows.map(p=>h.map(f=>csvText(p[f])).join(","))].join("\n");
 }
 
-/* Native Project Bundle Export (.point) & ZIP Export */
-async function buildNativeProjectPayload(projName){
-  ensureProjectMetadata(projName);
+/* High-efficiency ZIP-based .point package builder */
+async function buildNativePointZipBlob(){
+  ensureProjectMetadata(currentProject);
   const metaStore=getJSON(STORAGE.projectMeta,{});
-  const projMeta=metaStore[projName]||{
-    projectName:projName,
-    deviceId:getDeviceId(),
-    deviceMakeModel:getDeviceMakeModel(),
-    createdAtUTC:new Date().toISOString()
+  const metadata = metaStore[currentProject] || {
+    projectName: currentProject,
+    deviceId: getDeviceId(),
+    deviceMakeModel: getDeviceMakeModel(),
+    createdAtUTC: new Date().toISOString()
   };
+  const projRecords = getRecords().filter(r=>r.project===currentProject);
+  const recIds = new Set(projRecords.map(r=>String(r["record.id"])));
+  const projTracks = getTrackPoints().filter(p=>p.project===currentProject);
+  const allPhotos = await dbGetPhotos();
+  const projPhotos = allPhotos.filter(p=>recIds.has(String(p["record.id"])));
 
-  const records=getRecords().filter(r=>r.project===projName);
-  const recordIds=new Set(records.map(r=>String(r["record.id"])));
-  const tracks=getTrackPoints().filter(t=>t.project===projName);
-  const allPhotos=await dbGetPhotos();
-  const projPhotos=allPhotos.filter(p=>recordIds.has(String(p["record.id"])));
+  const manifestPhotos = projPhotos.map(p=>({
+    photoId: String(p.photoId||p["photo.id"]),
+    recordId: String(p.recordId||p["record.id"]),
+    "photo.id": String(p["photo.id"]||p.photoId),
+    "record.id": String(p["record.id"]||p.recordId),
+    "photo.file": p["photo.file"]||p.photoFile,
+    "date.time": p["date.time"]||p.dateTime,
+    notes: p.notes||""
+  }));
 
-  const exportPhotos = [];
-  for(const p of projPhotos){
-    let b64 = p.preview || "";
-    if(!b64 && p.blob instanceof Blob){
-      try{ b64 = await fileToDataURL(p.blob); }catch(e){}
-    }
-    exportPhotos.push({
-      "photo.id": p["photo.id"],
-      "record.id": p["record.id"],
-      "photo.file": p["photo.file"],
-      "date.time": p["date.time"],
-      notes: p.notes || "",
-      dataURL: b64
-    });
-  }
-
-  return {
-    format: "point.project.v1",
+  const manifest = {
+    format: "point-zip-bundle",
+    app: "Point",
     version: "V1l",
     exportedAtUTC: new Date().toISOString(),
-    projectMetadata: projMeta,
-    records: records,
-    tracking: tracks,
-    photos: exportPhotos
+    project: currentProject,
+    metadata: metadata,
+    records: projRecords,
+    tracks: projTracks,
+    photos: manifestPhotos
   };
+
+  const pointZip = new JSZip();
+  pointZip.file("project.json", JSON.stringify(manifest, null, 2));
+  const photoFolder = pointZip.folder("photos");
+  projPhotos.forEach(p=>{
+    const b = photoBlob(p);
+    if(!b) return;
+    const fn = String(p["photo.file"]||"").replace(/^photos\//,"").trim();
+    if(fn) photoFolder.file(fn, b);
+  });
+
+  return await pointZip.generateAsync({type:"blob"});
 }
 
 async function exportProjectDataZip(){
   if(!readIdentityFromHomeIfVisible())return;
-  if(typeof JSZip==="undefined"){showToast("ZIP library unavailable.");return}
+  if(typeof JSZip==="undefined"){showToast("JSZip library required for export.");return}
   const ids=new Set(getRecords().filter(r=>r.project===currentProject).map(r=>String(r["record.id"]))),photos=(await dbGetPhotos()).filter(p=>ids.has(String(p["record.id"]))),zip=new JSZip();
   zip.file("records.csv",buildProjectRecordsCSV());
   zip.file("photos.csv",await buildProjectPhotosCSV());
   zip.file("tracking.csv",buildProjectTrackingCSV());
   zip.file("projectMetadata.txt",buildProjectMetadataText(currentProject));
-
-  const nativePayload = await buildNativeProjectPayload(currentProject);
-  zip.file(`${safeFilename(currentProject)}.point`, JSON.stringify(nativePayload, null, 2));
+  
+  // Package native ZIP-based .point archive inside the master ZIP bundle
+  const pointBlob = await buildNativePointZipBlob();
+  zip.file(`${safeFilename(currentProject)}.point`, pointBlob);
 
   const folder=zip.folder("photos");
   photos.forEach(p=>{const b=photoBlob(p);if(!b)return;const fn=String(p["photo.file"]||"").replace(/^photos\//,"").trim();if(fn)folder.file(fn,b)});
-  const blob=await zip.generateAsync({type:"blob"}),url=URL.createObjectURL(blob),link=document.createElement("a");
-  link.href=url;link.download=`${safeFilename(currentProject)}_export.zip`;link.click();
-  URL.revokeObjectURL(url);
+  
+  const blob=await zip.generateAsync({type:"blob"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download=`${safeFilename(currentProject)}_export.zip`;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
   showToast("project data exported");
 }
 
-/* Import Project Package */
-async function importProjectDataFile(file){
-  if(!file)return;
+/* Universal Native Project Import Handler */
+async function importProjectFile(file){
+  if(!file) return;
+  if(typeof JSZip === "undefined"){
+    showToast("Official JSZip library is required for import", 3500);
+    return;
+  }
   try{
-    if(file.name.endsWith(".point") || file.type.includes("json")){
+    let manifest = null;
+    let zipContainer = null;
+
+    try{
+      zipContainer = await JSZip.loadAsync(file);
+    }catch(err){
+      // If not a direct zip, try parsing as JSON text fallback
       const text = await file.text();
-      const data = JSON.parse(text);
-      await importParsedProjectData(data);
-    }else if(file.name.endsWith(".zip") || file.type.includes("zip")){
-      if(typeof JSZip === "undefined"){
-        showToast("ZIP library unavailable for import.");
-        return;
-      }
-      const zip = new JSZip();
-      await zip.loadAsync(file);
-
-      // Search for embedded .point file first
-      let pointFileKey = Object.keys(zip.files).find(k => k.endsWith(".point"));
-      if(pointFileKey && zip.files[pointFileKey]){
-        const text = await zip.files[pointFileKey].async("text");
-        const data = JSON.parse(text);
-        await importParsedProjectData(data);
-      }else{
-        showToast("ZIP imported (reconstructed from package)");
-      }
-    }else{
-      showToast("Unsupported file format.");
+      manifest = JSON.parse(text);
     }
-  }catch(err){
-    console.error("Import error:", err);
-    showToast("Import failed — invalid project file", 3000);
-  }
-}
 
-async function importParsedProjectData(pkg){
-  if(!pkg || !pkg.projectMetadata || !pkg.projectMetadata.projectName){
-    throw new Error("Invalid project bundle structure");
-  }
-  const projName = pkg.projectMetadata.projectName;
-  
-  // 1. Projects List & Metadata
-  const projects = getJSON(STORAGE.projects, ["miscellaneous"]);
-  if(!projects.includes(projName)) projects.push(projName);
-  setJSON(STORAGE.projects, projects);
+    if(zipContainer){
+      if(zipContainer.file("project.json")){
+        const text = await zipContainer.file("project.json").async("string");
+        manifest = JSON.parse(text);
+      } else {
+        const nestedPoint = Object.keys(zipContainer.files).find(k=>k.endsWith(".point"));
+        if(nestedPoint){
+          const nestedZipBlob = await zipContainer.file(nestedPoint).async("blob");
+          const nestedZip = await JSZip.loadAsync(nestedZipBlob);
+          const text = await nestedZip.file("project.json").async("string");
+          manifest = JSON.parse(text);
+          zipContainer = nestedZip;
+        } else {
+          showToast("No valid Point project manifest found in archive", 3500);
+          return;
+        }
+      }
+    }
 
-  const metaStore = getJSON(STORAGE.projectMeta, {});
-  metaStore[projName] = pkg.projectMetadata;
-  setJSON(STORAGE.projectMeta, metaStore);
+    if(!manifest || !manifest.project){
+      showToast("Invalid project bundle", 3000);
+      return;
+    }
 
-  // 2. Records Merge
-  const existingRecords = getRecords();
-  const recMap = new Map();
-  existingRecords.forEach(r => recMap.set(String(r["record.id"]), r));
-  (pkg.records || []).forEach(r => recMap.set(String(r["record.id"]), r));
-  saveRecords(Array.from(recMap.values()));
+    const impProject = String(manifest.project).trim();
+    if(!impProject){
+      showToast("Project file has no project name", 3000);
+      return;
+    }
 
-  // 3. Tracking Merge
-  const existingTracks = getTrackPoints();
-  const trackMap = new Map();
-  existingTracks.forEach(t => trackMap.set(`${t.project}_${t["time.utc"]}`, t));
-  (pkg.tracking || []).forEach(t => trackMap.set(`${t.project}_${t["time.utc"]}`, t));
-  setJSON(STORAGE.track, Array.from(trackMap.values()));
+    // Register project in project list
+    const projects = getJSON(STORAGE.projects, ["miscellaneous"]);
+    if(!projects.some(p=>p.toLowerCase()===impProject.toLowerCase())){
+      projects.push(impProject);
+      if(!setJSON(STORAGE.projects, projects)){
+        throw new Error("storage quota reached — could not register project");
+      }
+    }
 
-  // 4. Photos Merge
-  if(pkg.photos && pkg.photos.length){
-    for(const p of pkg.photos){
-      let blob = null;
-      if(p.dataURL) blob = dataURLToBlob(p.dataURL);
-      await dbSavePhoto({
-        "photo.id": p["photo.id"],
-        "record.id": p["record.id"],
-        "photo.file": p["photo.file"],
-        "date.time": p["date.time"],
-        notes: p.notes || "",
-        blob: blob,
-        preview: p.dataURL || ""
+    // Preserve local metadata if already existing, otherwise adopt incoming
+    const metaStore = getJSON(STORAGE.projectMeta, {});
+    if(!metaStore[impProject] && manifest.metadata){
+      metaStore[impProject] = manifest.metadata;
+      setJSON(STORAGE.projectMeta, metaStore);
+    } else {
+      ensureProjectMetadata(impProject);
+    }
+
+    // Merge records (deduplicate by record.id) with quota check
+    if(Array.isArray(manifest.records)){
+      const records = getRecords();
+      const existingIds = new Set(records.map(r=>String(r["record.id"])));
+      manifest.records.forEach(r=>{
+        if(!existingIds.has(String(r["record.id"]))){
+          records.push(r);
+          existingIds.add(String(r["record.id"]));
+        }
       });
+      if(!saveRecords(records)){
+        throw new Error("storage quota reached — could not save records");
+      }
     }
+
+    // Merge tracks with quota check
+    if(Array.isArray(manifest.tracks)){
+      const tracks = getTrackPoints();
+      const trackKeys = new Set(tracks.map(t=>`${t.project}_${t["time.utc"]}`));
+      manifest.tracks.forEach(t=>{
+        const k = `${t.project}_${t["time.utc"]}`;
+        if(!trackKeys.has(k)){
+          tracks.push(t);
+          trackKeys.add(k);
+        }
+      });
+      if(!setJSON(STORAGE.track, tracks)){
+        throw new Error("storage quota reached — could not save track points");
+      }
+    }
+
+    // Restore photos into IndexedDB
+    if(Array.isArray(manifest.photos)){
+      for(const p of manifest.photos){
+        const pid = String(p.photoId || p["photo.id"]);
+        const rid = String(p.recordId || p["record.id"]);
+        const fn = String(p["photo.file"] || p.photoFile || "");
+        const pureFn = fn.replace(/^photos\//,"").trim();
+        let blob = null;
+
+        if(zipContainer && pureFn && zipContainer.file(`photos/${pureFn}`)){
+          blob = await zipContainer.file(`photos/${pureFn}`).async("blob");
+        } else if(p.dataURL){
+          blob = dataURLToBlob(p.dataURL);
+        }
+
+        await dbSavePhoto({
+          photoId: pid,
+          recordId: rid,
+          "photo.id": pid,
+          "record.id": rid,
+          "photo.file": fn || `photos/${rid}_01.jpg`,
+          "date.time": p["date.time"]||p.dateTime||new Date().toISOString(),
+          notes: p.notes||""
+        }, blob);
+      }
+    }
+
+    // Switch active project to imported project
+    currentProject = impProject;
+    const s = getSettings();
+    s.project = impProject;
+    saveSettings(s);
+
+    renderOpening();
+    showToast(`Project '${impProject}' imported successfully!`, 3000);
+  }catch(err){
+    console.error("Project import failed:", err);
+    showToast("Import failed: " + (err.message||"invalid format"), 3500);
   }
-
-  currentProject = projName;
-  const s = getSettings();
-  s.project = projName;
-  saveSettings(s);
-  renderOpening();
-  renderSurvey();
-  showToast(`Project '${projName}' imported successfully!`, 3000);
 }
 
-function latLonToUTM(lat,lon){
-  const a=6378137,f=1/298.257223563,k0=.9996,e=Math.sqrt(f*(2-f)),zn=Math.floor((lon+180)/6)+1,lo=(zn-1)*6-180+3,lr=degToRad(lat),lor=degToRad(lon),lor0=degToRad(lo),eps=e*e/(1-e*e),N=a/Math.sqrt(1-e*e*Math.sin(lr)**2),T=Math.tan(lr)**2,C=eps*Math.cos(lr)**2,A=Math.cos(lr)*(lor-lor0),M=a*((1-e*e/4-3*e**4/64-5*e**6/256)*lr-(3*e*e/8+3*e**4/32+45*e**6/1024)*Math.sin(2*lr)+(15*e**4/256+45*e**6/1024)*Math.sin(4*lr)-(35*e**6/3072)*Math.sin(6*lr));
-  const east=k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T**2+72*C-58*eps)*A**5/120)+500000;
-  let north=k0*(M+N*Math.tan(lr)*(A**2/2+(5-T+9*C+4*C**2)*A**4/24+(61-58*T+T**2+600*C-330*eps)*A**6/720));
-  const hemi=lat>=0?"N":"S";
-  if(lat<0)north+=10000000;
-  return{zone:`${zn}${hemi}`,east,north};
-}
+function latLonToUTM(lat,lon){const a=6378137,f=1/298.257223563,k0=.9996,e=Math.sqrt(f*(2-f)),zn=Math.floor((lon+180)/6)+1,lo=(zn-1)*6-180+3,lr=degToRad(lat),lor=degToRad(lon),lor0=degToRad(lo),eps=e*e/(1-e*e),N=a/Math.sqrt(1-e*e*Math.sin(lr)**2),T=Math.tan(lr)**2,C=eps*Math.cos(lr)**2,A=Math.cos(lr)*(lor-lor0),M=a*((1-e*e/4-3*e**4/64-5*e**6/256)*lr-(3*e*e/8+3*e**4/32+45*e**6/1024)*Math.sin(2*lr)+(15*e**4/256+45*e**6/1024)*Math.sin(4*lr)-(35*e**6/3072)*Math.sin(6*lr));const east=k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T**2+72*C-58*eps)*A**5/120)+500000;let north=k0*(M+N*Math.tan(lr)*(A**2/2+(5-T+9*C+4*C**2)*A**4/24+(61-58*T+T**2+600*C-330*eps)*A**6/720));const hemi=lat>=0?"N":"S";if(lat<0)north+=10000000;return{zone:`${zn}${hemi}`,east,north}}
 function haversineDistanceMeters(a,b,c,d){const R=6371000,p1=degToRad(a),p2=degToRad(c),dp=degToRad(c-a),dl=degToRad(d-b),x=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
 function bearingDegrees(a,b,c,d){const p1=degToRad(a),p2=degToRad(c),dl=degToRad(d-b),y=Math.sin(dl)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);return normalizeDegrees(radToDeg(Math.atan2(y,x)))}
 function metersToDisplay(m){return getSettings().units==="feet"?m*3.28084:m}
@@ -952,7 +1168,7 @@ function renderGNSS(){
   el("qualityPill").textContent=`${qualityLabel(p.GNSS_error_m)}${demo?" / Demo":""}${fresh?"":" / Stale"}`;
   
   let coordinateLine="";
-  const errPart=p.GNSS_error_m===null?"":` +/- ${metersToDisplay(p.GNSS_error_m).toFixed(1)} ${units}`;
+  const errPart=p.GNSS_error_m===null?"":` +/- ${metersToDisplay(p.GNSS_error_m).toFixed(1)}${units}`;
   
   if(settings.positionFormat==="polar"){
     const latLonText = formatLatLonDegrees(p.latitude, p.longitude);
@@ -1172,7 +1388,7 @@ async function renderReview(){
   if(!x.filtered.length){el("recordList").innerHTML=`<div class="empty">No records match the current search or filters.</div>`;return}
   const allPhotos=await dbGetPhotos();
   el("recordList").innerHTML=x.filtered.map(r=>{
-    const count=allPhotos.filter(p=>String(p["record.id"])===String(r["record.id"])).length,e=num(recordField(r,"error.m"));
+    const count=allPhotos.filter(p=>String(p.recordId||p["record.id"])===String(r["record.id"])).length,e=num(recordField(r,"error.m"));
     return`<article class="record-card" tabindex="0" data-record-id="${escapeHTML(r["record.id"])}">
       <h3>${escapeHTML(r.type)}</h3>
       <div class="helper">${escapeHTML(r.username)} | ${escapeHTML(r["date.time"])}</div>
@@ -1200,8 +1416,7 @@ async function openDetail(id){
 async function renderDetail(){
   thumbURLs.forEach(u=>URL.revokeObjectURL(u));thumbURLs=[];
   const r=selectedRecord;
-  const allPhotos=await dbGetPhotos();
-  currentRecordPhotos = allPhotos.filter(p=>String(p["record.id"])===String(r["record.id"]));
+  currentRecordPhotos = await getPhotosForRecord(r["record.id"]);
   
   const m=v=>{const n=num(v);return n===null?"NA":n.toFixed(1)+" m"};
   el("detailContent").innerHTML=`<div class="card">
@@ -1282,32 +1497,30 @@ function saveDetailNotes(){
 async function addPhotoFile(file){
   if(!selectedRecord||!file)return;
   try{
-    const all=await dbGetPhotos();
-    const existingPhotoIds = new Set(all.map(p=>String(p["photo.id"])));
-    const u=uniqueDateTimeId(existingPhotoIds, new Date());
-    const recordPhotos=all.filter(p=>String(p["record.id"])===String(selectedRecord["record.id"]));
-    const seq=recordPhotos.length+1;
-    const rawExt=file.name&&file.name.includes(".")?file.name.split(".").pop():((file.type||"image/jpeg").split("/")[1]||"jpg");
-    const ext=String(rawExt).toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
-    const fn=`photos/${selectedRecord["record.id"]}_${String(seq).padStart(2,"0")}.${ext}`;
-    
-    let previewData="";
-    try{ previewData = await fileToDataURL(file); }catch(err){}
+    const compressed = await compressPhotoFile(file, 1600, 0.85);
+    const recordId = String(selectedRecord["record.id"]);
+    const existing = await getPhotosForRecord(recordId);
+    const seq = existing.length + 1;
+    const rawExt = file.name && file.name.includes(".") ? file.name.split(".").pop() : "jpg";
+    const ext = String(rawExt).toLowerCase().replace(/[^a-z0-9]/g,"") || "jpg";
+    const fn = `photos/${recordId}_${String(seq).padStart(2,"0")}.${ext}`;
+    const photoId = makePhotoId(recordId, seq);
 
     await dbSavePhoto({
-      "photo.id":u.id,
-      "record.id":String(selectedRecord["record.id"]),
-      "photo.file":fn,
-      "date.time":u.date.toISOString(),
-      notes:"",
-      blob:file,
-      preview:previewData
-    });
+      photoId: photoId,
+      recordId: recordId,
+      "photo.id": photoId,
+      "record.id": recordId,
+      "photo.file": fn,
+      "date.time": new Date().toISOString(),
+      notes: ""
+    }, compressed);
+
     showToast("photo attached");
     await renderDetail();
   }catch(e){
     console.error("Photo save error:", e);
-    showToast("photo NOT saved — photo storage unavailable",3500);
+    showToast("photo NOT saved — storage error: " + (e.message||"quota exceeded"), 3500);
   }
 }
 
@@ -1442,14 +1655,18 @@ function bindEvents(){
   });
 
   el("homeImportBtn").addEventListener("click",()=>{
-    el("importFileInput").click();
+    el("projectFileInput").click();
   });
 
-  el("importFileInput").addEventListener("change",async e=>{
-    if(e.target.files && e.target.files[0]){
-      await importProjectDataFile(e.target.files[0]);
+  el("projectFileInput").addEventListener("change",async e=>{
+    const file = e.target.files && e.target.files[0];
+    try{
+      if(file){
+        await importProjectFile(file);
+      }
+    }finally{
+      e.target.value = "";
     }
-    e.target.value="";
   });
 
   el("homeSettingsBtn").addEventListener("click",()=>{
@@ -1548,10 +1765,14 @@ function bindEvents(){
   });
 
   el("photoInput").addEventListener("change",async e=>{
-    if(e.target.files && e.target.files[0]){
-      await addPhotoFile(e.target.files[0]);
+    const file = e.target.files && e.target.files[0];
+    try {
+      if(file){
+        await addPhotoFile(file);
+      }
+    } finally {
+      e.target.value="";
     }
-    e.target.value="";
   });
 }
 
