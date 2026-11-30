@@ -1,16 +1,11 @@
 {
-  "name": "Point: Open archaeology siteless survey",
+  "name": "Point: Open Archaeology Siteless Survey",
   "short_name": "Point",
-  "description": "A mobile-first offline-capable archaeology siteless survey app from Forager Archaeology Lab.",
+  "description": "Point V1l: an offline-capable siteless archaeology survey app from Forager Archaeology Lab.",
   "id": "./?app=point-v1l",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui",
-    "browser"
-  ],
   "orientation": "portrait",
   "background_color": "#11100d",
   "theme_color": "#11100d",
@@ -45,7 +40,7 @@
     {
       "name": "Survey",
       "short_name": "Survey",
-      "description": "Open Point and begin recording survey observations.",
+      "description": "Open the survey page for one-tap archaeological observations.",
       "url": "./index.html#survey",
       "icons": [
         {
@@ -58,7 +53,7 @@
     {
       "name": "Review Records",
       "short_name": "Records",
-      "description": "Open Point and review saved observation records.",
+      "description": "Review recorded observations and attached photos.",
       "url": "./index.html#review",
       "icons": [
         {
@@ -71,7 +66,7 @@
     {
       "name": "Import Project",
       "short_name": "Import",
-      "description": "Open Point and import a native .point project file.",
+      "description": "Import a native Point project file from another device.",
       "url": "./index.html#import",
       "icons": [
         {
@@ -84,7 +79,7 @@
     {
       "name": "Relocate",
       "short_name": "Relocate",
-      "description": "Open Point relocation guidance.",
+      "description": "Navigate back to a selected recorded observation.",
       "url": "./index.html#relocate",
       "icons": [
         {
@@ -94,5 +89,6 @@
         }
       ]
     }
-  ]
+  ],
+  "prefer_related_applications": false
 }

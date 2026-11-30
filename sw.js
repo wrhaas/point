@@ -1,27 +1,23 @@
 /* Point V1l PWA Service Worker
- * App: Point: Open archaeology siteless survey App
- * Lab: Forager Archaeology Lab
- * Purpose: Offline app-shell caching for index.html, manifest, local JSZip dependency,
- * branding images, and PWA icons.
+ * Offline app-shell cache for Point: Open archaeology siteless survey App V1l
+ * Forager Archaeology Lab
  */
 
-const POINT_VERSION = "V1l";
-const CACHE_NAME = "point-v1l-app-shell";
-const RUNTIME_CACHE = "point-v1l-runtime";
+const CACHE_NAME = 'point-v1l-cache-2026-11-30-r2';
 
 const APP_SHELL = [
-  "./",
-  "./index.html",
-  "./manifest.webmanifest",
-  "./jszip.min.js",
-  "./WMPcompass.png",
-  "./fal_logo.png",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/maskable-512.png"
+  './',
+  './index.html',
+  './jszip.min.js',
+  './manifest.webmanifest',
+  './WMPcompass.png',
+  './fal_logo.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/maskable-512.png'
 ];
 
-self.addEventListener("install", event => {
+self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => cache.addAll(APP_SHELL))
@@ -29,76 +25,55 @@ self.addEventListener("install", event => {
   );
 });
 
-self.addEventListener("activate", event => {
+self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(keys => {
-      return Promise.all(
+    caches.keys()
+      .then(keys => Promise.all(
         keys
-          .filter(key => key !== CACHE_NAME && key !== RUNTIME_CACHE)
+          .filter(key => key !== CACHE_NAME && key.startsWith('point-'))
           .map(key => caches.delete(key))
-      );
-    }).then(() => self.clients.claim())
+      ))
+      .then(() => self.clients.claim())
   );
 });
 
-async function networkFirst(request) {
-  try {
-    const fresh = await fetch(request);
-    const cache = await caches.open(RUNTIME_CACHE);
-    cache.put(request, fresh.clone());
-    return fresh;
-  } catch (err) {
-    const cached = await caches.match(request);
-    if (cached) return cached;
-    return caches.match("./index.html");
-  }
-}
-
-async function cacheFirst(request) {
-  const cached = await caches.match(request);
-  if (cached) return cached;
-
-  const response = await fetch(request);
-  if (response && response.ok) {
-    const cache = await caches.open(RUNTIME_CACHE);
-    cache.put(request, response.clone());
-  }
-  return response;
-}
-
-self.addEventListener("fetch", event => {
+self.addEventListener('fetch', event => {
   const request = event.request;
 
-  if (request.method !== "GET") return;
+  if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
 
-  // Only handle same-origin app assets. This avoids interfering with external links.
+  // Only handle same-origin requests. Avoid interfering with external links.
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests should prefer the network, then fall back to cached index.html.
-  if (request.mode === "navigate") {
-    event.respondWith(networkFirst(request));
+  // Navigation: try network first, then cached app shell.
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
+          return response;
+        })
+        .catch(() => caches.match('./index.html').then(response => response || caches.match('./')))
+    );
     return;
   }
 
-  // App shell and static assets should load cache-first for offline reliability.
-  if (
-    url.pathname.endsWith("/") ||
-    url.pathname.endsWith("/index.html") ||
-    url.pathname.endsWith("/manifest.webmanifest") ||
-    url.pathname.endsWith("/jszip.min.js") ||
-    url.pathname.endsWith("/WMPcompass.png") ||
-    url.pathname.endsWith("/fal_logo.png") ||
-    url.pathname.includes("/icons/") ||
-    url.pathname.endsWith(".png") ||
-    url.pathname.endsWith(".webp") ||
-    url.pathname.endsWith(".jpg") ||
-    url.pathname.endsWith(".jpeg") ||
-    url.pathname.endsWith(".svg") ||
-    url.pathname.endsWith(".css") ||
-    url.pathname.endsWith(".js")
-  ) {
-    event.respondWith(cacheFirst(request));
-  }
+  // Static assets: cache first, then network, then update cache.
+  event.respondWith(
+    caches.match(request)
+      .then(cached => {
+        if (cached) return cached;
+        return fetch(request).then(response => {
+          if (!response || response.status !== 200 || response.type !== 'basic') {
+            return response;
+          }
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+          return response;
+        });
+      })
+  );
 });

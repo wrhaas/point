@@ -1,95 +1,109 @@
 # Point V1l PWA
 
 **Point: Open archaeology siteless survey App V1l**  
-**Forager Archaeology Lab**  
-<https://www.foragerarchaeology.org>
+**Forager Archaeology Lab**
 
-Point V1l is a mobile-first progressive web app (PWA) for open archaeology siteless survey. It records geolocated field observations, photos, tracking data, and relocation targets directly in the browser with offline-capable storage and export.
+Point is a mobile-first, offline-capable progressive web app for siteless archaeological survey. It records one-tap observations with GNSS coordinates, project/user metadata, optional notes, attached photos, tracking points, and exportable project data.
+
+Version **V1l** builds from the V1k baseline and includes the corrected multi-photo recording workflow, native project export/import support, compact coordinate formatting, artifact button icons, and updated project metadata headers.
 
 ---
 
-## 1. Package Contents
+## Package Contents
 
-A complete V1l deployment folder should include:
+A complete V1l deployment should include:
 
 ```text
-index.html
-README.md
-manifest.webmanifest
-sw.js
-jszip.min.js
-WMPcompass.png
-fal_logo.png
-icons/
-  icon-192.png
-  icon-512.png
-  maskable-512.png
+/index.html
+/jszip.min.js
+/sw.js
+/manifest.webmanifest
+/WMPcompass.png
+/fal_logo.png
+/icons/icon-192.png
+/icons/icon-512.png
+/icons/maskable-512.png
 ```
 
-### Required assets
-
-| File | Purpose |
-|---|---|
-| `index.html` | Main Point V1l PWA application |
-| `manifest.webmanifest` | PWA install metadata and icon declarations |
-| `sw.js` | Service worker for offline app-shell caching |
-| `jszip.min.js` | Local offline ZIP dependency for project export/import |
-| `WMPcompass.png` | Projectile point graphic used for app branding and relocate pointer |
-| `fal_logo.png` | Forager Archaeology Lab logo on home screen |
-| `icons/icon-192.png` | 192×192 PWA icon |
-| `icons/icon-512.png` | 512×512 PWA icon |
-| `icons/maskable-512.png` | Maskable PWA icon |
-
----
-
-## 2. Deployment Requirements
-
-Point uses browser geolocation, device orientation, service workers, IndexedDB, and camera/file capture. For full functionality, deploy it from a secure origin.
-
-Recommended deployment options:
-
-- `https://` web hosting
-- `localhost` for development testing
-- static hosting such as GitHub Pages, Netlify, institutional web hosting, or similar HTTPS-capable platforms
-
-Do **not** expect full GNSS, camera, service worker, or install behavior from a plain `file://` launch.
-
----
-
-## 3. Core Workflow
-
-### Home page
-
-1. Select or create a **Project**.
-2. Select or create a **Username**.
-3. Tap **survey** to begin recording observations.
-4. Tap **records** to review saved observations.
-5. Tap **import project** to import a native `.point` project package or compatible exported ZIP containing a `.point` package.
-6. Tap **settings** to adjust coordinate display format and units.
-
-The home page displays the subtitle:
+Recommended GitHub Pages structure:
 
 ```text
-Open archaeology siteless survey
+point/
+├── index.html
+├── jszip.min.js
+├── sw.js
+├── manifest.webmanifest
+├── WMPcompass.png
+├── fal_logo.png
+└── icons/
+    ├── icon-192.png
+    ├── icon-512.png
+    └── maskable-512.png
 ```
-
-The Forager Archaeology Lab logo and text link both open:
-
-```text
-https://www.foragerarchaeology.org
-```
-
-in a new browser page/tab.
 
 ---
 
-## 4. Survey Page
+## Version
 
-The Survey page is optimized for field recording.
+```text
+Point V1l PWA
+```
 
-### Subtitle
+The app badge displays:
 
-The Survey page subtitle displays the active project and username:
+```text
+V1l PWA
+```
+
+In demo mode, it displays:
+
+```text
+V1l PWA demo
+```
+
+---
+
+## Major Features
+
+### 1. One-Tap Archaeological Observation Recording
+
+The Survey page provides large field-ready artifact buttons for:
+
+- lithic
+- ceramic
+- faunal
+- metal
+- groundstone
+- TAR
+- feature
+- other
+
+Each tap creates a record containing:
+
+```text
+record.id
+project
+username
+type
+latitude
+longitude
+UTM.zone
+UTM.east
+UTM.north
+ellipsoidHt
+error.m
+positionSource
+date.time
+notes
+```
+
+Records are saved locally in browser storage.
+
+---
+
+### 2. Survey Page Project/User Subtitle
+
+The Survey page subtitle displays the active project name and username:
 
 ```text
 <Project Name> — <Username>
@@ -98,223 +112,151 @@ The Survey page subtitle displays the active project and username:
 Example:
 
 ```text
-miscellaneous — wrh
+Poverty_Point_Test — WRH
 ```
 
-### Artifact buttons
+---
 
-V1l adds high-visibility, colorblind-conscious icons to the artifact buttons:
+### 3. Compact Coordinate Display
 
-| Button | Icon | Color |
+V1l removes spaces between coordinate prefixes, values, and unit suffixes on the Survey page.
+
+Example UTM display:
+
+```text
+UTM 15N: E451240m, N3612450m +/- 1.2 m
+```
+
+Example Polar Grid display:
+
+```text
+N32.636351°, W91.403491° +/- 1.2 m
+```
+
+The underlying data schema is unchanged.
+
+---
+
+### 4. Artifact Button Icons
+
+Survey buttons include simple color-coded icons optimized for outdoor visibility and colorblind accessibility:
+
+| Type | Icon | Color |
 |---|---|---|
-| `lithic` | Triangle | Bright amber/yellow |
-| `ceramic` | Circle | Vivid orange |
-| `faunal` | Horizontal rectangle | Sky blue |
-| `metal` | Vertical rectangle | Light steel/silver |
-| `groundstone` | Horizontal oval | Mint/teal |
-| `tar` | Diamond | Plum/purple |
-| `feature` | Pentagon | Spring green |
-| `other` | Question mark | Salmon red |
-
-Tapping an artifact button saves a point using the current GNSS position, active project, active username, artifact type, WGS84 latitude/longitude, UTM coordinates, ellipsoid height, error estimate, timestamp, and blank notes field.
+| lithic | triangle | amber/yellow |
+| ceramic | circle | vivid orange |
+| faunal | horizontal rectangle | sky blue |
+| metal | vertical rectangle | light steel/silver |
+| groundstone | horizontal oval | mint/teal |
+| TAR | diamond | plum/purple |
+| feature | pentagon | spring green |
+| other | question mark | salmon red |
 
 ---
 
-## 5. Geolocation Display
+### 5. Corrected Multi-Photo Record Attachments
 
-The Survey page displays geolocation information in a compact, outdoor-readable format.
+V1l includes a corrected photo attachment workflow.
 
-### UTM mode
+Each record can now support multiple attached photos. Photos should:
 
-When **Position format** is set to `UTM coordinates`, the Survey page displays coordinates with no spaces between prefixes, values, and units:
+- Open the device camera from the Record Detail page.
+- Save to the selected record.
+- Use sequential filenames.
+- Appear immediately in the record photo grid.
+- Increment the displayed photo count.
+- Work for multiple photos on the same record.
+- Work for photos attached to different records.
 
-```text
-UTM 15N: E451240m, N3612450m +/- 1.2m
-```
-
-The easting and northing text is enlarged and uses the same color as the GNSS quality state:
-
-- Green = good accuracy
-- Yellow = moderate accuracy
-- Red = poor or stale accuracy
-
-### Polar grid mode
-
-When **Position format** is set to `Polar grid`, the Survey page displays WGS84 latitude and longitude values in decimal degrees to six decimal places, using hemisphere prefixes:
+Example photo filenames:
 
 ```text
-N32.636351°, W91.403491° +/- 1.2m
+photos/20261130142233123_01.jpg
+photos/20261130142233123_02.jpg
+photos/20261130142233123_03.jpg
 ```
 
-This setting only changes the on-screen display. It does **not** alter stored coordinate values or CSV export precision.
+Photo storage uses IndexedDB as the primary store, with localStorage fallback support.
 
-### Source line
+Important implementation behavior:
 
-The Survey page does **not** display the geolocation `Source:` line in V1l.
+- Each photo has a unique `photo.id`.
+- Each photo links to a parent `record.id`.
+- The record detail page queries all photos matching the current `record.id`.
+- The photo grid renders all matching photos.
+- A full-screen lightbox supports viewing photos with previous/next controls and swipe navigation.
 
 ---
 
-## 6. Tracking Behavior
+### 6. Record Review and Detail Pages
 
-Point supports background breadcrumb tracking for active survey projects.
+The Records page supports:
 
-Tracking records include:
+- Project-specific record review
+- Search
+- Type filtering
+- Date filtering
+- Photo count display
+- Tap-to-open record detail
 
-- Project
-- Username
-- UTC timestamp
-- Latitude
-- Longitude
-- Ellipsoid height
-- GNSS error
-- Position source
+The Record Detail page supports:
 
-### Miscellaneous project safeguard
-
-When the active project is:
-
-```text
-miscellaneous
-```
-
-tracking is disabled. The tracking button is solid red, does not blink, and displays:
-
-```text
-tracking disabled for miscellaneous project
-```
-
-This prevents unintended background tracking during default/test sessions.
-
----
-
-## 7. Records Page
-
-The Records page provides searchable/filterable access to saved observations.
-
-Features include:
-
-- Search by record ID, type, username, notes, coordinates, date/time, and related fields
-- Filter by artifact type
-- Filter by date
-- Photo count display for each record
-- Sticky **export data** button
-
-Tapping a record opens the Record Detail page.
-
----
-
-## 8. Record Detail Page
-
-The Record Detail page displays:
-
-- Record ID
-- Project
-- Username
-- Date/time
-- Latitude
-- Longitude
-- UTM zone/easting/northing
-- Ellipsoid height
-- GNSS error
-- Position source
-- Editable notes
+- Full record metadata review
+- Notes editing
+- Add Photo
 - Photo grid
-
-Sticky buttons at the bottom provide quick access to:
-
-- `add photo`
-- `relocate`
+- Full-screen photo viewer
+- Relocate to record
 
 ---
 
-## 9. Photo Capture and Viewing
+### 7. Relocate Function
 
-V1l supports multiple photos per record.
+The Relocate page supports live return navigation to a selected record or the default fallback target.
 
-### Add photos
-
-1. Open a record.
-2. Tap **add photo**.
-3. Capture or select an image.
-4. The photo is attached to the active record.
-5. The photo grid and photo count update after save.
-
-Photos are named sequentially per record, for example:
-
-```text
-photos/20261130124530123_01.jpg
-photos/20261130124530123_02.jpg
-photos/20261130124530123_03.jpg
-```
-
-### Photo storage
-
-Photos are stored primarily in IndexedDB with a localStorage base64 fallback for improved browser resilience.
-
-### Photo viewer
-
-Tapping a photo thumbnail opens the full-screen lightbox viewer.
-
-Viewer controls:
-
-- Tap **prev** / **next** to move through photos
-- Swipe left/right to move through photos on touch devices
-- Tap **close** to return to the record
-
----
-
-## 10. Relocate Tool
-
-The Relocate page guides the user back to a saved record or default target.
-
-### Default target
-
-If no saved record is selected, the default relocation target is:
-
-```text
-Record ID: Poverty Point
-Type: forager mound site, 3500 BP
-Latitude: 32.63635086180879
-Longitude: -91.40349117418926
-Datum: WGS84
-```
-
-### Relocate display
-
-The Relocate page displays:
+It displays:
 
 - Record ID
-- Type
+- Record type
 - Target GNSS error
 - Current GNSS error
-- Compass/pointer graphic
 - Distance to target
-- Bearing to target relative to true north
+- Bearing to target relative to True North
 - Current heading of the top of the phone
-- Pointer guidance text
+- Dynamic compass pointer using `WMPcompass.png`
 
-Bearing line format:
-
-```text
-Bearing to target: 123° TN
-```
-
-Heading text:
+The bearing label uses:
 
 ```text
-current heading (top of phone): 87°
-Pointer points directly to target.
+Bearing to target: X° TN
 ```
 
-The projectile point pointer uses `WMPcompass.png`.
+The compass pointer is intended to point directly toward the target.
 
 ---
 
-## 11. Exporting Data
+### 8. Project Tracking
 
-Tap **export data** from the Survey or Records workflow to generate a project export ZIP.
+When a non-miscellaneous project is active, starting a survey enables tracking by default.
 
-The ZIP contains:
+Tracking points include:
+
+```text
+time.utc
+latitude
+longitude
+ellipsoidHt
+error.m
+positionSource
+```
+
+Tracking is disabled for the `miscellaneous` project by design.
+
+---
+
+### 9. Export Data
+
+The export feature creates a ZIP package containing:
 
 ```text
 records.csv
@@ -322,44 +264,14 @@ photos.csv
 tracking.csv
 projectMetadata.txt
 <ProjectName>.point
-photos/
-  [photo files]
+/photos/
 ```
 
-### records.csv
+The `/photos/` folder contains exported image files linked to their parent records through `photos.csv`.
 
-Includes observation records with fields such as:
+---
 
-- `record.id`
-- `project`
-- `username`
-- `type`
-- `latitude`
-- `longitude`
-- `UTM.zone`
-- `UTM.east`
-- `UTM.north`
-- `ellipsoidHt`
-- `error.m`
-- `positionSource`
-- `date.time`
-- `notes`
-
-### photos.csv
-
-Includes photo metadata:
-
-- `photo.id`
-- `record.id`
-- `photo.file`
-- `date.time`
-- `notes`
-
-### tracking.csv
-
-Includes breadcrumb tracking records for the active project.
-
-### projectMetadata.txt
+### 10. Project Metadata Header
 
 In V1l, `projectMetadata.txt` begins with:
 
@@ -368,128 +280,246 @@ Point: Open archaeology siteless survey App V1l
 Forager Archaeology Lab
 ```
 
-followed by:
+Then it includes:
 
 ```text
-Project Name: ...
-Device Identifier: ...
-Device Make and Model: ...
-Creation Date (UTC): ...
+Project Name
+Device Identifier
+Device Make and Model
+Creation Date (UTC)
 ```
 
-### Native `.point` project package
+Example:
 
-The export ZIP also includes a native `.point` project file. This file is a portable JSON-based project package containing:
+```text
+Point: Open archaeology siteless survey App V1l
+Forager Archaeology Lab
+Project Name: Poverty_Point_Test
+Device Identifier: 123e4567-e89b-12d3-a456-426614174000
+Device Make and Model: Linux armv8l | Mozilla/5.0 ...
+Creation Date (UTC): 2026-11-30T18:25:00.000Z
+```
+
+---
+
+### 11. Native `.point` Project Export and Import
+
+V1l creates a native project file inside each export ZIP:
+
+```text
+<ProjectName>.point
+```
+
+The `.point` file is a portable project bundle that can be shared with another device and imported into Point.
+
+It contains:
 
 - Project metadata
-- Observation records
+- Records
 - Tracking points
 - Photo metadata
 - Base64-encoded photo payloads
 
-This `.point` file is intended for moving a complete project from one device/browser to another.
+The Home page includes an:
+
+```text
+import project
+```
+
+button.
+
+Supported import formats:
+
+```text
+.point
+.zip containing an embedded .point file
+```
+
+Import restores:
+
+- Project name
+- Project metadata
+- Survey records
+- Tracking data
+- Photo records
+- Photo image payloads
 
 ---
 
-## 12. Importing a Project
+## CSV Schemas
 
-V1l adds a home screen **import project** button.
+### records.csv
 
-Supported import types:
+```csv
+record.id,project,username,type,latitude,longitude,UTM.zone,UTM.east,UTM.north,ellipsoidHt,error.m,positionSource,date.time,notes
+```
 
-- `.point` native project package
-- `.zip` export containing a `.point` package
+### photos.csv
 
-Import behavior:
+```csv
+photo.id,record.id,photo.file,date.time,notes
+```
 
-1. Adds the imported project to the project list if it does not already exist.
-2. Imports or updates project metadata.
-3. Merges records by `record.id`.
-4. Merges tracking points.
-5. Restores photos into browser storage.
-6. Selects the imported project after import.
+### tracking.csv
 
-If a project file is malformed or lacks required fields, the app displays an error toast.
-
----
-
-## 13. Offline Behavior
-
-Point V1l is designed for offline field use once the app shell has been loaded and cached.
-
-Offline-capable components:
-
-- App interface
-- Local project/username settings
-- Records
-- Photos
-- Tracking points
-- ZIP export dependency via local `jszip.min.js`
-- PWA shell assets cached by `sw.js`
-
-For reliable offline use:
-
-1. Open the app while online once.
-2. Confirm the service worker installs.
-3. Add the PWA to the device home screen if desired.
-4. Test recording a point and adding a photo before field deployment.
-5. Test export while offline.
+```csv
+time.utc,latitude,longitude,ellipsoidHt,error.m,positionSource
+```
 
 ---
 
-## 14. Browser Storage Notes
+## Offline/PWA Behavior
 
-Point uses:
+Point V1l is designed to run as a PWA with offline app-shell support.
 
-- `localStorage` for records, project lists, settings, project metadata, tracking data, and photo fallback metadata
-- `IndexedDB` for primary photo persistence
-- service worker cache for offline app-shell files
+Offline support depends on:
 
-Storage may be cleared by the browser if the site is unused, if storage pressure is high, or if the user clears site data. Export project data regularly during fieldwork.
+```text
+sw.js
+manifest.webmanifest
+jszip.min.js
+```
 
-Recommended field practice:
+The service worker caches the app shell and local dependencies so that the app can open without network access after initial load.
 
-- Export at least once per day
-- Export before switching devices
-- Export before clearing browser history/cache
-- Keep copies of the ZIP and `.point` file in separate storage locations
+For best results:
 
----
-
-## 15. Field Readiness Checklist
-
-Before field deployment:
-
-- [ ] App opens over HTTPS or localhost
-- [ ] App installs as a PWA if desired
-- [ ] GNSS permission granted
-- [ ] Camera/photo permission works
-- [ ] Compass/orientation permission granted where required
-- [ ] Test point can be recorded
-- [ ] Multiple photos can be added to the same record
-- [ ] Photo lightbox opens and swipes between photos
-- [ ] Export ZIP downloads successfully
-- [ ] `.point` file is included in the export ZIP
-- [ ] Import project workflow works on a second test device/browser
-- [ ] Offline mode tested before leaving network coverage
+1. Deploy over HTTPS.
+2. Open the app once while online.
+3. Confirm it loads correctly.
+4. Install it to the Android home screen if desired.
+5. Test offline before field deployment.
 
 ---
 
-## 16. Version Notes
+## Required Browser Permissions
 
-### V1l highlights
+Point requires or benefits from:
 
-- Survey subtitle displays project and username
-- Compact coordinate display with no spaces between prefixes/values/units
-- Multi-photo recording and visible photo grid improvements
-- Full-screen photo lightbox with swipe navigation
-- Metadata header updated with app name, version, and lab name
-- Native `.point` project export/import support
-- Home screen `import project` button
-- Artifact buttons now include simple high-visibility icons
+- Location access for GNSS recording
+- Camera access for photo attachments
+- Device orientation access for compass/relocation behavior
+- Local browser storage for records, tracking, project metadata, and photos
+
+On Android Chrome, test in the normal Chrome browser rather than an embedded browser.
+
+Avoid testing from:
+
+- Gmail embedded browser
+- Google Drive preview
+- Facebook/Instagram embedded browsers
+- LMS embedded browsers
+- local `file:///` paths
+
+Use HTTPS, for example:
+
+```text
+https://<username>.github.io/point/
+```
 
 ---
 
-## 17. Caution
+## Clearing Old PWA Cache During Updates
 
-Point is intended as a lightweight browser-based field recording aid. Always verify coordinates, exports, and imported data before relying on them for final research, compliance, curation, or publication workflows.
+When replacing an older version, Android Chrome or the installed PWA may retain cached files.
+
+Recommended update procedure:
+
+1. Commit the new `index.html`, `sw.js`, `manifest.webmanifest`, and dependency files.
+2. Increment the service worker cache name in `sw.js` if needed.
+3. On the phone, open Chrome site settings for the app domain.
+4. Clear site data.
+5. Remove the installed PWA icon if present.
+6. Reopen the HTTPS URL.
+7. Reload.
+8. Reinstall the PWA if desired.
+
+---
+
+## Field Test Checklist
+
+Before field use, confirm:
+
+- The app opens on Android Chrome.
+- Location permission is granted.
+- Camera permission is granted.
+- Survey page shows the correct project and username.
+- UTM coordinates display in compact format.
+- A lithic/ceramic/etc. record can be created.
+- A first photo can be attached to a record.
+- A second photo can be attached to the same record.
+- Photos appear in the photo grid.
+- Photo count updates correctly on the Records page.
+- Photos can be attached to another record.
+- Export ZIP downloads successfully.
+- `records.csv`, `photos.csv`, `tracking.csv`, `projectMetadata.txt`, and `/photos/` are present.
+- The `.point` file is included in the export ZIP.
+- A `.point` file can be imported on another device.
+- Imported records and photos appear correctly.
+- The app opens offline after initial online load.
+
+---
+
+## Known Limitations and Cautions
+
+- Browser storage limits vary by device and browser.
+- Large photos can consume local storage quickly.
+- IndexedDB support is required for best photo persistence.
+- localStorage fallback is useful but not ideal for large photo collections.
+- Device compass behavior varies by phone model and browser.
+- GNSS accuracy depends on device hardware, sky visibility, and environmental conditions.
+- Sensitive archaeological site data should be handled according to project, institutional, and legal requirements.
+- Exported ZIP and `.point` files may contain precise locations and photos; share only with authorized users.
+
+---
+
+## Recommended Deployment
+
+For GitHub Pages:
+
+1. Create or use the repository folder:
+
+```text
+point/
+```
+
+2. Add the package files.
+3. Confirm file paths match:
+
+```text
+./index.html
+./sw.js
+./manifest.webmanifest
+./jszip.min.js
+./WMPcompass.png
+./fal_logo.png
+./icons/icon-192.png
+./icons/icon-512.png
+./icons/maskable-512.png
+```
+
+4. Enable GitHub Pages.
+5. Visit the live HTTPS URL.
+6. Test on Android Chrome.
+
+---
+
+## Version Notes: V1l
+
+V1l includes the following major changes from the V1k baseline:
+
+- Survey subtitle now displays project and username.
+- Survey coordinate display uses compact prefix/value/unit formatting.
+- Multi-photo record attachment behavior has been corrected.
+- Project metadata export includes the Point app title/version and Forager Archaeology Lab header.
+- Export includes a native `.point` project file.
+- Home page includes project import.
+- Survey artifact buttons include high-visibility geometric icons.
+
+---
+
+## Credits
+
+**Point: Open archaeology siteless survey App**  
+**Forager Archaeology Lab**  
+<https://www.foragerarchaeology.org>
