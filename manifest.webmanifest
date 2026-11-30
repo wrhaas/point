@@ -1,28 +1,20 @@
 {
-  "name": "Point V1m",
+  "name": "Point V1n",
   "short_name": "Point",
-  "description": "Offline-capable archaeology siteless survey app for recording GNSS points, photos, tracking data, project exports, and map-based record review.",
-  "id": "./index.html",
+  "description": "Open archaeology siteless survey app for offline-first field recording.",
+  "id": "./?app=point-v1n",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": [
-    "standalone",
-    "fullscreen",
-    "minimal-ui",
-    "browser"
-  ],
   "orientation": "portrait",
-  "background_color": "#11100d",
-  "theme_color": "#11100d",
+  "background_color": "#14110d",
+  "theme_color": "#2a2118",
   "categories": [
-    "education",
-    "navigation",
     "productivity",
-    "utilities"
+    "utilities",
+    "education",
+    "navigation"
   ],
-  "lang": "en-US",
-  "dir": "ltr",
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -45,10 +37,10 @@
   ],
   "shortcuts": [
     {
-      "name": "Survey",
+      "name": "Open Survey",
       "short_name": "Survey",
-      "description": "Open Point and begin survey recording.",
-      "url": "./index.html",
+      "description": "Open Point and begin field survey recording.",
+      "url": "./index.html#survey",
       "icons": [
         {
           "src": "icons/icon-192.png",
@@ -58,23 +50,10 @@
       ]
     },
     {
-      "name": "Records",
+      "name": "Review Records",
       "short_name": "Records",
-      "description": "Open Point to review project records.",
-      "url": "./index.html",
-      "icons": [
-        {
-          "src": "icons/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "Map",
-      "short_name": "Map",
-      "description": "Open Point to view recorded survey objects on the project map.",
-      "url": "./index.html",
+      "description": "Open Point record review.",
+      "url": "./index.html#records",
       "icons": [
         {
           "src": "icons/icon-192.png",
@@ -83,6 +62,5 @@
         }
       ]
     }
-  ],
-  "prefer_related_applications": false
+  ]
 }

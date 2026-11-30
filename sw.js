@@ -1,84 +1,83 @@
 /*
-  Point V1m Service Worker
-  Forager Archaeology Lab
+  Point V1n Service Worker
+  Offline-first app shell + targeted field-map tile caching.
 
-  Strategy overview:
-  1. App shell: Cache-first with update on install.
-  2. Navigation requests: Network-first, fallback to cached index.html.
-  3. Static local assets: Cache-first.
-  4. Map tiles:
-     - OpenTopoMap hiking tiles: Cache-first + stale-while-revalidate refresh.
-     - Esri World Imagery satellite tiles: Cache-first + stale-while-revalidate refresh.
+  Strategy summary:
+  - App shell/local assets: Cache First
+  - Navigation requests: Network First with cached index.html fallback
+  - OpenTopoMap tiles: Cache First + Stale-While-Revalidate background refresh
+  - Esri World Imagery tiles: Cache First + Stale-While-Revalidate background refresh
 
-  Tile behavior:
-  - If a tile has been viewed before, it can be served offline from cache.
-  - If online, the cached tile is returned immediately and refreshed in the background.
-  - If no cached tile exists and the network is unavailable, the request fails silently;
-    MapLibre will continue showing the map background and any local project markers.
+  Field-map behavior:
+  Previously viewed OpenTopoMap and Esri Satellite tiles remain available offline.
+  Tiles for areas never viewed while online will not be available offline unless pre-cached separately.
 */
 
-const CACHE_VERSION = "v1";
-const APP_CACHE = `point-v1m-app-shell-${CACHE_VERSION}`;
-const STATIC_CACHE = `point-v1m-static-${CACHE_VERSION}`;
-const TILE_CACHE = `point-v1m-map-tiles-${CACHE_VERSION}`;
+const APP_CACHE = "point-v1n-app-shell-v1";
+const TILE_CACHE = "point-v1n-map-tiles-v1";
+const RUNTIME_CACHE = "point-v1n-runtime-v1";
 
+/*
+  V1n app-shell assets.
+
+  IMPORTANT:
+  If your downloaded MapLibre v5+ / v6+ distribution includes additional .mjs chunks,
+  worker files, WASM files, or other dist assets, add them here using the same paths
+  used by mapLibre/maplibre-gl.mjs. Do not rename internal MapLibre chunks unless
+  imports are rewritten accordingly.
+*/
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./README.md",
   "./manifest.webmanifest",
-  "./sw.js",
   "./jszip.min.js",
-  "./maplibre-gl.js",
-  "./maplibre-gl.css",
   "./WMPcompass.png",
   "./fal_logo.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./icons/maskable-512.png"
+  "./icons/maskable-512.png",
+  "./mapLibre/maplibre-gl.mjs",
+  "./mapLibre/maplibre-gl.css"
 ];
 
-const ALL_POINT_CACHE_PREFIXES = [
-  "point-v1m-app-shell-",
-  "point-v1m-static-",
-  "point-v1m-map-tiles-",
-  "point-v1l-",
-  "point-v1k-",
-  "point-v1j-",
-  "point-v1i-",
-  "point-v1h-",
-  "point-v1g-",
-  "point-v1f-",
-  "point-"
-];
-
-const MAX_TILE_CACHE_ENTRIES = 1200;
-const TILE_CACHE_TRIM_INTERVAL = 50;
-let tileCacheWriteCount = 0;
+const MAX_TILE_ENTRIES = 1800;
+const MAX_RUNTIME_ENTRIES = 120;
 
 self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(APP_CACHE)
-      .then(cache => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(APP_CACHE);
+
+    /*
+      Cache files individually so one missing optional asset does not abort the
+      entire service worker installation. Missing files are logged for debugging.
+    */
+    await Promise.all(APP_SHELL.map(async url => {
+      try {
+        const response = await fetch(url, { cache: "reload" });
+        if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+        await cache.put(url, response);
+      } catch (err) {
+        console.warn("[Point SW] App-shell asset not cached:", url, err);
+      }
+    }));
+
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
-        keys.map(key => {
-          const isPointCache = ALL_POINT_CACHE_PREFIXES.some(prefix => key.startsWith(prefix));
-          const isCurrent = [APP_CACHE, STATIC_CACHE, TILE_CACHE].includes(key);
-          if (isPointCache && !isCurrent) {
-            return caches.delete(key);
-          }
-          return Promise.resolve(false);
-        })
-      ))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keep = new Set([APP_CACHE, TILE_CACHE, RUNTIME_CACHE]);
+    const names = await caches.keys();
+    await Promise.all(names.map(name => keep.has(name) ? undefined : caches.delete(name)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener("message", event => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("fetch", event => {
@@ -88,8 +87,8 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
 
-  if (isOpenTopoMapTile(url) || isEsriSatelliteTile(url)) {
-    event.respondWith(cacheFirstStaleWhileRevalidateTile(request));
+  if (isTargetMapTile(url)) {
+    event.respondWith(cacheFirstStaleWhileRevalidate(request, TILE_CACHE, MAX_TILE_ENTRIES));
     return;
   }
 
@@ -99,104 +98,143 @@ self.addEventListener("fetch", event => {
   }
 
   if (url.origin === self.location.origin) {
-    event.respondWith(cacheFirstStatic(request));
+    event.respondWith(cacheFirst(request, APP_CACHE));
     return;
   }
+
+  event.respondWith(staleWhileRevalidate(request, RUNTIME_CACHE, MAX_RUNTIME_ENTRIES));
 });
 
-function isOpenTopoMapTile(url) {
-  return (
-    ["a.tile.opentopomap.org", "b.tile.opentopomap.org", "c.tile.opentopomap.org"].includes(url.hostname) &&
-    /^\/\d+\/\d+\/\d+\.png$/.test(url.pathname)
+function isTargetMapTile(url) {
+  const host = url.hostname.toLowerCase();
+  const path = url.pathname;
+
+  /* OpenTopoMap raster tiles used by Point V1n hiking style */
+  const isOpenTopo = (
+    host === "a.tile.opentopomap.org" ||
+    host === "b.tile.opentopomap.org" ||
+    host === "c.tile.opentopomap.org" ||
+    host === "tile.opentopomap.org"
+  ) && /^\/\d+\/\d+\/\d+\.png$/i.test(path);
+
+  /* Esri World Imagery raster tiles used by Point V1n satellite style */
+  const isEsriWorldImagery = (
+    host === "server.arcgisonline.com" &&
+    /\/ArcGIS\/rest\/services\/World_Imagery\/MapServer\/tile\/\d+\/\d+\/\d+\/?$/i.test(path)
   );
+
+  return isOpenTopo || isEsriWorldImagery;
 }
 
-function isEsriSatelliteTile(url) {
-  return (
-    url.hostname === "server.arcgisonline.com" &&
-    url.pathname.includes("/ArcGIS/rest/services/World_Imagery/MapServer/tile/")
-  );
-}
-
-async function networkFirstNavigation(request) {
-  try {
-    const fresh = await fetch(request);
-    const cache = await caches.open(APP_CACHE);
-    cache.put("./index.html", fresh.clone());
-    return fresh;
-  } catch (err) {
-    const cached = await caches.match("./index.html");
-    if (cached) return cached;
-    return new Response("Point is offline and the app shell is not cached.", {
-      status: 503,
-      headers: { "Content-Type": "text/plain; charset=utf-8" }
-    });
-  }
-}
-
-async function cacheFirstStatic(request) {
+async function cacheFirst(request, cacheName) {
   const cached = await caches.match(request);
   if (cached) return cached;
 
   try {
-    const fresh = await fetch(request);
-    if (fresh && fresh.ok) {
-      const cache = await caches.open(STATIC_CACHE);
-      cache.put(request, fresh.clone());
+    const response = await fetch(request);
+    if (response && response.ok) {
+      const cache = await caches.open(cacheName);
+      await cache.put(request, response.clone());
     }
-    return fresh;
+    return response;
   } catch (err) {
-    return new Response("Offline asset unavailable.", {
-      status: 503,
-      headers: { "Content-Type": "text/plain; charset=utf-8" }
-    });
+    const fallback = await caches.match("./index.html");
+    if (request.destination === "document" && fallback) return fallback;
+    throw err;
   }
 }
 
-async function cacheFirstStaleWhileRevalidateTile(request) {
-  const cache = await caches.open(TILE_CACHE);
-  const cached = await cache.match(request, { ignoreVary: true });
+async function networkFirstNavigation(request) {
+  try {
+    const response = await fetch(request);
+    if (response && response.ok) {
+      const cache = await caches.open(APP_CACHE);
+      await cache.put("./index.html", response.clone());
+    }
+    return response;
+  } catch (err) {
+    return (await caches.match("./index.html")) || (await caches.match("./"));
+  }
+}
 
-  const networkUpdate = fetch(request)
-    .then(response => {
-      if (isCacheableTileResponse(response)) {
-        cache.put(request, response.clone());
-        tileCacheWriteCount += 1;
-        if (tileCacheWriteCount % TILE_CACHE_TRIM_INTERVAL === 0) {
-          trimCache(TILE_CACHE, MAX_TILE_CACHE_ENTRIES);
-        }
-      }
-      return response;
-    })
-    .catch(() => null);
+async function staleWhileRevalidate(request, cacheName, maxEntries) {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(request);
 
+  const networkPromise = fetch(request).then(async response => {
+    if (isCacheableResponse(response)) {
+      await cache.put(request, response.clone());
+      trimCache(cacheName, maxEntries);
+    }
+    return response;
+  }).catch(() => undefined);
+
+  return cached || networkPromise || fetch(request);
+}
+
+async function cacheFirstStaleWhileRevalidate(request, cacheName, maxEntries) {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(request);
+
+  /*
+    If the tile has been viewed before, return it immediately for field speed
+    and offline reliability. When online, refresh the tile in the background.
+  */
   if (cached) {
-    eventlessWaitUntil(networkUpdate);
+    eventlessBackgroundRefresh(request, cacheName, maxEntries);
     return cached;
   }
 
-  const fresh = await networkUpdate;
-  if (fresh) return fresh;
+  /*
+    If the tile has not been cached, try the network. If the device is offline,
+    this will fail, which tells MapLibre that the specific tile is unavailable.
+  */
+  const response = await fetch(request, {
+    mode: "cors",
+    credentials: "omit",
+    cache: "no-store"
+  });
 
-  return new Response("", {
-    status: 504,
-    statusText: "Map tile unavailable offline"
+  if (isCacheableResponse(response)) {
+    await cache.put(request, response.clone());
+    trimCache(cacheName, maxEntries);
+  }
+
+  return response;
+}
+
+function eventlessBackgroundRefresh(request, cacheName, maxEntries) {
+  fetch(request, {
+    mode: "cors",
+    credentials: "omit",
+    cache: "no-store"
+  }).then(async response => {
+    if (!isCacheableResponse(response)) return;
+    const cache = await caches.open(cacheName);
+    await cache.put(request, response.clone());
+    await trimCache(cacheName, maxEntries);
+  }).catch(() => {
+    /* Offline or blocked: keep previously cached tile. */
   });
 }
 
-function isCacheableTileResponse(response) {
+function isCacheableResponse(response) {
   if (!response) return false;
-  if (response.type === "opaque") return true;
-  return response.ok;
-}
 
-function eventlessWaitUntil(promise) {
-  promise.catch(() => {});
+  /*
+    Cross-origin tile servers usually return CORS-enabled responses for browser
+    map rendering. If a response is opaque, it may still be usable, but opaque
+    responses can hide errors. Cache status 0 only for no-cors/opaque fallback.
+  */
+  return response.ok || response.status === 0;
 }
 
 async function trimCache(cacheName, maxEntries) {
+  if (!maxEntries || maxEntries < 1) return;
+
   const cache = await caches.open(cacheName);
   const keys = await cache.keys();
+
   if (keys.length <= maxEntries) return;
 
   const deleteCount = keys.length - maxEntries;

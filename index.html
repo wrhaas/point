@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1m PWA</title>
+<title>Point V1n PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Point">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="maplibre-gl.css" />
+<link rel="stylesheet" href="mapLibre/maplibre-gl.css" />
 <style>
 :root{--bg:#11100d;--panel:#1d1913;--text:#f7ecd3;--muted:#b9aa8c;--line:rgba(247,236,211,.16);--ochre:#e5a84a;--green:#39d98a;--yellow:#ffd166;--red:#ff5b57;--radius:22px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
@@ -173,7 +173,7 @@ button{cursor:pointer;text-transform:lowercase}
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1m PWA</span>
+      <span id="versionBadge" class="pill neutral">V1n PWA</span>
       <button class="nav-menu-btn global-nav-toggle" aria-label="navigation menu">nav ▾</button>
     </div>
   </div>
@@ -330,16 +330,14 @@ button{cursor:pointer;text-transform:lowercase}
       <option value="faunal">faunal</option>
       <option value="metal">metal</option>
       <option value="groundstone">groundstone</option>
-      <option value="TAR">TAR</option>
+      <option value="TAR">tar</option>
       <option value="feature">feature</option>
       <option value="other">other</option>
     </select>
-    <label for="recordDateFilter">Date</label>
+    <label for="recordDateFilter">Date (UTC)</label>
     <input id="recordDateFilter" type="date">
-    <div class="button-row" style="margin-top:12px">
-      <button id="clearRecordFiltersBtn" class="button nav-action-btn">clear filters</button>
-      <div id="recordResultCount" class="helper" style="text-align:right">Showing 0 of 0 records</div>
-    </div>
+    <button id="clearRecordFiltersBtn" class="button nav-action-btn full" style="margin-top:10px">clear filters</button>
+    <div id="recordResultCount" class="helper" style="margin-top:12px">Showing 0 records</div>
   </div>
   <div id="recordList"></div>
 </section>
@@ -484,9 +482,23 @@ button{cursor:pointer;text-transform:lowercase}
 <input id="photoInput" type="file" accept="image/*" capture="environment" style="display:none">
 <input id="projectFileInput" type="file" style="display:none">
 <script src="jszip.min.js"></script>
-<script src="maplibre-gl.js"></script>
+<script type="module">
+  /* MapLibre ES module async loader with global fallback */
+  window.__pointMapLibreState = { status: "loading" };
+  try {
+    const mod = await import("./mapLibre/maplibre-gl.mjs");
+    window.maplibregl = mod.default || mod;
+    window.__pointMapLibreState.status = "ready";
+    window.dispatchEvent(new CustomEvent("point:maplibre-ready"));
+  } catch (err) {
+    console.warn("Failed to load ./mapLibre/maplibre-gl.mjs ES module:", err);
+    window.__pointMapLibreState.status = "error";
+    window.__pointMapLibreState.error = err;
+    window.dispatchEvent(new CustomEvent("point:maplibre-error", { detail: { error: err } }));
+  }
+</script>
 <script>
-/* Point V1m PWA application logic */
+/* Point V1n PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -616,14 +628,263 @@ function isMiscellaneousProject(p = currentProject){
 }
 
 function num(v){if(v===null||v===undefined||v===""||v==="NA")return null;const n=Number(v);return Number.isFinite(n)?n:null}
-function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showToast(m="point saved",ms=1500){const t=el("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),ms)}
-function storageFull(){showToast("storage full — NOT saved. Export data now.",4000);if(navigator.vibrate)navigator.vibrate([200,100,200])}
+function escapeHTML(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function safeFilename(n){return String(n||"project").replace(/[^a-z0-9_-]/gi,"_")}
 function degToRad(d){return d*Math.PI/180}
 function radToDeg(r){return r*180/Math.PI}
-function normalizeDegrees(v){return((v%360)+360)%360}
-function safeFilename(v){return String(v||"project").trim().replace(/[^a-z0-9_-]+/gi,"_").replace(/^_+|_+$/g,"")||"project"}
-function makeDateTimeId(d=new Date()){const p=(n,s=2)=>String(n).padStart(s,"0");return[d.getUTCFullYear(),p(d.getUTCMonth()+1),p(d.getUTCDate()),p(d.getUTCHours()),p(d.getUTCMinutes()),p(d.getUTCSeconds()),p(d.getUTCMilliseconds(),3)].join("")}
+function normalizeDegrees(d){return(d%360+360)%360}
+
+function bearingDegrees(lat1,lon1,lat2,lon2){
+  const φ1=degToRad(lat1),φ2=degToRad(lat2),Δλ=degToRad(lon2-lon1);
+  const y=Math.sin(Δλ)*Math.cos(φ2);
+  const x=Math.cos(φ1)*Math.sin(φ2)-Math.sin(φ1)*Math.cos(φ2)*Math.cos(Δλ);
+  return normalizeDegrees(radToDeg(Math.atan2(y,x)));
+}
+
+function unitLabel(){return getSettings().units==="feet"?"ft":"m"}
+function metersToDisplay(m){return getSettings().units==="feet"?(m===null?null:m*3.28084):m}
+function formatRelocateErrorUnits(e){const d=metersToDisplay(e);return d===null?"Unavailable":`${d.toFixed(1)} ${unitLabel()}`}
+function fmtDist(m){const v=metersToDisplay(m);return v===null?"NA":`${v.toFixed(1)} ${unitLabel()}`}
+
+function showToast(msg,dur=2000){
+  const t=el("toast");if(!t)return;
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove("show"),dur);
+}
+
+function qualityLabel(e){if(e===null)return"No GNSS";if(e<=5)return"High";if(e<=10)return"Moderate";return"Low"}
+function qualityClass(e){if(e===null)return"neutral";if(e<=5)return"good";if(e<=10)return"moderate";return"poor"}
+function accuracyTierLabel(e){if(e===null)return"Unavailable";if(e<=5)return"Good";if(e<=10)return"Moderate";return"Poor"}
+function fixIsFresh(p=latestPosition){return!!p&&(Date.now()-p.fixMs)<=MAX_FIX_AGE_MS}
+
+function buildPosition(lat,lon,alt,err,source,fixMs){const utm=latLonToUTM(lat,lon);return{latitude:lat,longitude:lon,ellipsoidHt:alt,GNSS_error_m:err,UTM_zone:utm.zone,UTM_east:utm.east,UTM_north:utm.north,positionSource:source,fixMs,time:new Date(fixMs).toISOString()}}
+function onRealPosition(pos){stopSimulatedGNSS();gnssMessage="";const c=pos.coords;latestPosition=buildPosition(c.latitude,c.longitude,num(c.altitude),num(c.accuracy),SRC_REAL,pos.timestamp);renderGNSS();updateMapUserLocation()}
+function onGeoError(err){if(err.code===1){gnssMessage="Location permission denied. Allow location access for this site.";showToast("location permission denied",3000)}else if(err.code===2)gnssMessage="Position unavailable. Move to open sky.";else gnssMessage="GNSS timeout. Waiting for a new fix...";renderGNSS()}
+function startGNSS(){if(!window.isSecureContext)gnssMessage="Location requires HTTPS (or localhost). Host the file on a secure site.";if("geolocation"in navigator)navigator.geolocation.watchPosition(onRealPosition,onGeoError,{enableHighAccuracy:true,maximumAge:0,timeout:20000});else gnssMessage="Geolocation is not supported on this device.";if(DEMO_MODE)startSimulatedGNSS();renderGNSS()}
+function startSimulatedGNSS(){if(!DEMO_MODE||simTimer)return;let t=0;const tickCallback=()=>{t++;const lat=35.123456+Math.sin(t/18)*.00009,lon=-106.123456+Math.cos(t/21)*.00009;latestPosition=buildPosition(lat,lon,1584.2+Math.sin(t/10),3+Math.abs(Math.sin(t/7))*8,SRC_SIM,Date.now());renderGNSS();updateMapUserLocation()};tickCallback();simTimer=setInterval(tickCallback,1000)}
+function stopSimulatedGNSS(){if(simTimer){clearInterval(simTimer);simTimer=null}}
+
+function formatLatLonDegrees(lat, lon){
+  const latHemi = lat >= 0 ? "N" : "S";
+  const lonHemi = lon >= 0 ? "E" : "W";
+  const absLat = Math.abs(lat).toFixed(6);
+  const absLon = Math.abs(lon).toFixed(6);
+  return `${latHemi}${absLat}°, ${lonHemi}${absLon}°`;
+}
+
+function renderGNSS(){
+  const ro=el("gnssReadout");
+  if(!latestPosition){if(ro){ro.className="status neutral";ro.textContent=gnssMessage||"acquiring position..."}return}
+  const p=latestPosition,fresh=fixIsFresh(p),demo=p.positionSource!==SRC_REAL,settings=getSettings(),units=unitLabel(),cls=fresh?qualityClass(p.GNSS_error_m):"poor";
+  el("qualityPill").className=`pill ${cls}`;
+  el("qualityPill").textContent=`${qualityLabel(p.GNSS_error_m)}${demo?" / Demo":""}${fresh?"":" / Stale"}`;
+  
+  let coordinateLine="";
+  const errPart=p.GNSS_error_m===null?"":` +/- ${metersToDisplay(p.GNSS_error_m).toFixed(1)}${units}`;
+  
+  if(settings.positionFormat==="polar"){
+    const latLonText = formatLatLonDegrees(p.latitude, p.longitude);
+    coordinateLine=`<span class="utm-prominent">${latLonText}</span>${errPart}`;
+  }else{
+    const eVal=Math.round(p.UTM_east);
+    const nVal=Math.round(p.UTM_north);
+    coordinateLine=`UTM ${p.UTM_zone}: <span class="utm-prominent">E${eVal}${units}, N${nVal}${units}</span>${errPart}`;
+  }
+
+  if(ro){
+    ro.className=`status ${cls}`;
+    ro.innerHTML=`${coordinateLine}<br>ellipsoidHt: ${fmtDist(p.ellipsoidHt)}${gnssMessage?"<br>"+escapeHTML(gnssMessage):""}`;
+  }
+  updateRelocateDisplay();
+}
+
+function logTrackPoint(){
+  if(isMiscellaneousProject()||!trackingActive||!latestPosition||!fixIsFresh())return;
+  const p=latestPosition,pts=getTrackPoints();
+  pts.push({project:currentProject,username:currentUsername,"time.utc":new Date().toISOString(),latitude:p.latitude,longitude:p.longitude,ellipsoidHt:p.ellipsoidHt??"NA","error.m":p.GNSS_error_m??"NA",positionSource:p.positionSource});
+  if(!setJSON(STORAGE.track,pts)){trackingActive=false;releaseWakeLock();renderTrackingButton();storageFull()}
+}
+
+function renderTrackingButton(){
+  const b=el("trackingToggleBtn");if(!b)return;
+  if(isMiscellaneousProject()){
+    trackingActive=false;
+    releaseWakeLock();
+    b.textContent="tracking disabled for miscellaneous project";
+    b.className="tracking-btn tracking-disabled";
+    return;
+  }
+  b.classList.remove("tracking-disabled");
+  if(trackingActive){
+    b.textContent="tracking";
+    b.classList.remove("tracking-off");
+    b.classList.add("tracking-on");
+    acquireWakeLock();
+  }else{
+    b.textContent="tracking off";
+    b.classList.remove("tracking-on");
+    b.classList.add("tracking-off");
+    releaseWakeLock();
+  }
+}
+
+function tiltHeading(alpha,beta,gamma){
+  const r=Math.PI/180,x=(beta||0)*r,y=(gamma||0)*r,z=(alpha||0)*r,cY=Math.cos(y),cZ=Math.cos(z),sX=Math.sin(x),sY=Math.sin(y),sZ=Math.sin(z),Vx=-cZ*sY-sZ*sX*cY,Vy=-sZ*sY+cZ*sX*cY;
+  return normalizeDegrees(Math.atan2(Vx,Vy)*180/Math.PI);
+}
+function onAbsoluteOrientation(e){if(e.alpha===null||e.alpha===undefined)return;gotAbsolute=true;headingDemo=false;magneticHeading=tiltHeading(e.alpha,e.beta,e.gamma);updateRelocateDisplay()}
+function onOrientation(e){if(typeof e.webkitCompassHeading==="number"&&Number.isFinite(e.webkitCompassHeading)){headingDemo=false;magneticHeading=normalizeDegrees(e.webkitCompassHeading)}else if(!gotAbsolute&&e.absolute===true&&e.alpha!==null&&e.alpha!==undefined){headingDemo=false;magneticHeading=tiltHeading(e.alpha,e.beta,e.gamma)}else return;updateRelocateDisplay()}
+
+async function enableHeading(){
+  if(headingStarted)return;
+  try{
+    if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
+      const r=await DeviceOrientationEvent.requestPermission();
+      if(r!=="granted"){showToast("compass permission denied",3000);return}
+    }
+  }catch(e){showToast("compass permission unavailable",3000);return}
+  headingStarted=true;
+  window.addEventListener("deviceorientationabsolute",onAbsoluteOrientation,true);
+  window.addEventListener("deviceorientation",onOrientation,true);
+}
+
+function startDemoHeading(){
+  headingDemo=true;magneticHeading=0;
+  setInterval(()=>{if(!headingDemo)return;magneticHeading=normalizeDegrees(magneticHeading+1.5);updateRelocateDisplay()},500);
+}
+
+function setPointerAngle(target){
+  pointerAngle += ((((target - pointerAngle + 540) % 360) + 360) % 360) - 180;
+  const grp = el("compassNeedleGroup");
+  if(grp) grp.style.transform = `rotate(${pointerAngle}deg)`;
+}
+
+function setNorthAngle(target){
+  northAngle += ((((target - northAngle + 540) % 360) + 360) % 360) - 180;
+  const dial = el("compassNorthDial");
+  if(dial) dial.style.transform = `rotate(${northAngle}deg)`;
+}
+
+function ensureDefaults(){
+  if(!localStorage.getItem(STORAGE.projects)){
+    setJSON(STORAGE.projects,["miscellaneous"]);
+    ensureProjectMetadata("miscellaneous");
+  }else{
+    const p=getJSON(STORAGE.projects,[]);
+    if(!p.length){
+      setJSON(STORAGE.projects,["miscellaneous"]);
+      ensureProjectMetadata("miscellaneous");
+    }else{
+      p.forEach(ensureProjectMetadata);
+    }
+  }
+  ensureProjectMetadata("miscellaneous");
+  if(!localStorage.getItem(STORAGE.usernames))setJSON(STORAGE.usernames,[]);
+  const s=getSettings();
+  s.positionFormat=s.positionFormat||"utm";
+  s.units=s.units||"meters";
+  s.project=s.project||"miscellaneous";
+  s.username=s.username||"";
+  saveSettings(s);
+  currentProject=s.project;
+  currentUsername=s.username;
+}
+
+function fillSelect(sel,vals,current,newLabel){
+  sel.innerHTML="";
+  vals.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;sel.appendChild(o)});
+  const n=document.createElement("option");n.value="__new__";n.textContent=newLabel;sel.appendChild(n);
+  sel.value=vals.includes(current)?current:(vals[0]||"__new__");
+}
+
+function renderOpening(){
+  fillSelect(el("projectSelect"),getJSON(STORAGE.projects,["miscellaneous"]),currentProject,"New project...");
+  fillSelect(el("usernameSelect"),getJSON(STORAGE.usernames,[]),currentUsername,"New username...");
+  el("newProjectInput").style.display=el("projectSelect").value==="__new__"?"block":"none";
+  el("newUsernameInput").style.display=el("usernameSelect").value==="__new__"?"block":"none";
+}
+
+function renderSettings(){
+  const s=getSettings();
+  el("settingsProjectDisplay").textContent=currentProject||s.project||"—";
+  el("settingsUsernameDisplay").textContent=currentUsername||s.username||"—";
+  el("positionFormatSelect").value=s.positionFormat||"utm";
+  el("unitsSelect").value=s.units||"meters";
+}
+
+function maybeAddValue(k,v){
+  const c=String(v||"").trim();if(!c)return null;
+  const list=getJSON(k,[]),ex=list.find(i=>i.toLowerCase()===c.toLowerCase());
+  if(ex)return ex;
+  list.push(c);setJSON(k,list);
+  if(k===STORAGE.projects)ensureProjectMetadata(c);
+  return c;
+}
+
+function readIdentityFromHome(){
+  let p=el("projectSelect").value,u=el("usernameSelect").value;
+  if(p==="__new__")p=maybeAddValue(STORAGE.projects,el("newProjectInput").value);
+  if(u==="__new__")u=maybeAddValue(STORAGE.usernames,el("newUsernameInput").value);
+  if(!p||!u){showToast("Select project and username.");return false}
+  currentProject=p;currentUsername=u;
+  ensureProjectMetadata(p);
+  const s=getSettings();s.project=p;s.username=u;saveSettings(s);
+  renderOpening();
+  renderTrackingButton();
+  return true;
+}
+
+function readIdentityFromHomeIfVisible(){return pages.home.classList.contains("active")?readIdentityFromHome():true}
+function bindNewOption(s,i){el(s).addEventListener("change",()=>{el(i).style.display=el(s).value==="__new__"?"block":"none"})}
+
+function pointBlockReason(p,checkAge){
+  if(!p)return"GNSS is still acquiring.";
+  if(p.positionSource!==SRC_REAL)return"demo position — point not saved";
+  if(checkAge&&!fixIsFresh(p))return"GNSS fix is stale — point not saved";
+  return null;
+}
+
+function beginRecord(type){
+  const p=latestPosition,why=pointBlockReason(p,true);
+  if(why){showToast(why,2500);return}
+  const snapshot={...p,tapDate:new Date()};
+  if(p.GNSS_error_m!==null&&p.GNSS_error_m>LOW_ACCURACY_M){
+    pendingType=type;pendingPosition=snapshot;
+    el("lowAccuracyModal").classList.add("active");return;
+  }
+  savePoint(type,snapshot);
+}
+
+function savePoint(type,p){
+  const why=pointBlockReason(p,false);
+  if(why){showToast(why,2500);return}
+  const records=getRecords(),ids=new Set(records.map(r=>String(r["record.id"])));
+  const {id,date}=uniqueDateTimeId(ids,p.tapDate||new Date());
+  records.push({
+    "record.id":id,
+    project:currentProject,
+    username:currentUsername,
+    type:type,
+    latitude:p.latitude,
+    longitude:p.longitude,
+    "UTM.zone":p.UTM_zone,
+    "UTM.east":p.UTM_east,
+    "UTM.north":p.UTM_north,
+    ellipsoidHt:p.ellipsoidHt??"NA",
+    "error.m":p.GNSS_error_m??"NA",
+    positionSource:p.positionSource,
+    "date.time":date.toISOString(),
+    notes:""
+  });
+  if(!saveRecords(records)){storageFull();return}
+  showToast("point saved");
+  renderReview();
+}
+
+function storageFull(){showToast("Local storage full.",3500)}
+
+function makeDateTimeId(d){const p=(n,l=2)=>String(n).padStart(l,"0");return[d.getUTCFullYear(),p(d.getUTCMonth()+1),p(d.getUTCDate()),p(d.getUTCHours()),p(d.getUTCMinutes()),p(d.getUTCSeconds()),p(d.getUTCMilliseconds(),3)].join("")}
 function uniqueDateTimeId(ids,start=new Date()){let d=new Date(start.getTime()),id=makeDateTimeId(d);while(ids.has(id)){d=new Date(d.getTime()+1);id=makeDateTimeId(d)}return{id,date:d}}
 
 function getJSON(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
@@ -641,7 +902,7 @@ function getDeviceId(){
     if(typeof crypto!=="undefined"&&crypto.randomUUID){
       id=crypto.randomUUID();
     }else{
-      id="dev_"+Math.random().toString(36).substring(2,15)+"_"+Date.now().toString(36);
+      id="dev_"+Math.random().toString(36).substring(2,15)+Date.now().toString(36);
     }
     localStorage.setItem(STORAGE.deviceId,id);
   }
@@ -649,39 +910,43 @@ function getDeviceId(){
 }
 
 function getDeviceMakeModel(){
-  const ua=navigator.userAgent||"Unknown Device";
-  let platform=navigator.platform||"";
-  if(navigator.userAgentData){
-    const uad=navigator.userAgentData;
-    platform=uad.platform||platform;
+  const ua=navigator.userAgent||"";
+  if(/iPhone/i.test(ua))return"Apple iPhone";
+  if(/iPad/i.test(ua))return"Apple iPad";
+  if(/Android/i.test(ua)){
+    const m=ua.match(/Android[^;]+;\s*([^;)]+)/);
+    return m?`Android (${m[1].trim()})`:"Android Device";
   }
-  return `${platform} | ${ua}`;
+  if(/Macintosh/i.test(ua))return"Apple Mac";
+  if(/Windows/i.test(ua))return"Windows PC";
+  if(/Linux/i.test(ua))return"Linux Device";
+  return"Generic Device";
 }
 
 function ensureProjectMetadata(projName){
   if(!projName)return;
-  const metaStore=getJSON(STORAGE.projectMeta,{});
-  if(!metaStore[projName]){
-    metaStore[projName]={
+  const store=getJSON(STORAGE.projectMeta,{});
+  if(!store[projName]){
+    store[projName]={
       projectName:projName,
       deviceId:getDeviceId(),
       deviceMakeModel:getDeviceMakeModel(),
       createdAtUTC:new Date().toISOString()
     };
-    setJSON(STORAGE.projectMeta,metaStore);
+    setJSON(STORAGE.projectMeta,store);
   }
 }
 
 function buildProjectMetadataText(projName){
   ensureProjectMetadata(projName);
-  const metaStore=getJSON(STORAGE.projectMeta,{});
-  const m=metaStore[projName]||{
+  const store=getJSON(STORAGE.projectMeta,{});
+  const m=store[projName]||{
     projectName:projName,
     deviceId:getDeviceId(),
     deviceMakeModel:getDeviceMakeModel(),
     createdAtUTC:new Date().toISOString()
   };
-  return `Point: Open archaeology siteless survey App V1m\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
+  return `Point: Open archaeology siteless survey App V1n\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
 }
 
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
@@ -1077,7 +1342,7 @@ async function buildNativePointZipBlob(){
   const manifest = {
     format: "point-zip-bundle",
     app: "Point",
-    version: "V1m",
+    version: "V1n",
     exportedAtUTC: new Date().toISOString(),
     project: currentProject,
     metadata: metadata,
@@ -1264,245 +1529,10 @@ async function importProjectFile(file){
 }
 
 function latLonToUTM(lat,lon){const a=6378137,f=1/298.257223563,k0=.9996,e=Math.sqrt(f*(2-f)),zn=Math.floor((lon+180)/6)+1,lo=(zn-1)*6-180+3,lr=degToRad(lat),lor=degToRad(lon),lor0=degToRad(lo),eps=e*e/(1-e*e),N=a/Math.sqrt(1-e*e*Math.sin(lr)**2),T=Math.tan(lr)**2,C=eps*Math.cos(lr)**2,A=Math.cos(lr)*(lor-lor0),M=a*((1-e*e/4-3*e**4/64-5*e**6/256)*lr-(3*e*e/8+3*e**4/32+45*e**6/1024)*Math.sin(2*lr)+(15*e**4/256+45*e**6/1024)*Math.sin(4*lr)-(35*e**6/3072)*Math.sin(6*lr));const east=k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T**2+72*C-58*eps)*A**5/120)+500000;let north=k0*(M+N*Math.tan(lr)*(A**2/2+(5-T+9*C+4*C**2)*A**4/24+(61-58*T+T**2+600*C-330*eps)*A**6/720));const hemi=lat>=0?"N":"S";if(lat<0)north+=10000000;return{zone:`${zn}${hemi}`,east,north}}
-function haversineDistanceMeters(a,b,c,d){const R=6371000,p1=degToRad(a),p2=degToRad(c),dp=degToRad(c-a),dl=degToRad(d-b),x=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
-function bearingDegrees(a,b,c,d){const p1=degToRad(a),p2=degToRad(c),dl=degToRad(d-b),y=Math.sin(dl)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);return normalizeDegrees(radToDeg(Math.atan2(y,x)))}
-function metersToDisplay(m){return getSettings().units==="feet"?m*3.28084:m}
-function unitLabel(){return getSettings().units==="feet"?"ft":"m"}
-function fmtDist(v){const n=num(v);return n===null?"NA":`${metersToDisplay(n).toFixed(1)} ${unitLabel()}`}
-function formatRelocateErrorUnits(v){const n=num(v);return n===null?"unavailable":`${metersToDisplay(n).toFixed(1)} ${unitLabel()}`}
-function qualityClass(e){if(e===null)return"neutral";if(e<=5)return"good";if(e<=10)return"moderate";return"poor"}
-function qualityLabel(e){if(e===null)return"Unavailable";if(e<=5)return"Good";if(e<=10)return"Moderate";return"Poor"}
-function fixIsFresh(p=latestPosition){return!!p&&(Date.now()-p.fixMs)<=MAX_FIX_AGE_MS}
-
-function buildPosition(lat,lon,alt,err,source,fixMs){const utm=latLonToUTM(lat,lon);return{latitude:lat,longitude:lon,ellipsoidHt:alt,GNSS_error_m:err,UTM_zone:utm.zone,UTM_east:utm.east,UTM_north:utm.north,positionSource:source,fixMs,time:new Date(fixMs).toISOString()}}
-function onRealPosition(pos){stopSimulatedGNSS();gnssMessage="";const c=pos.coords;latestPosition=buildPosition(c.latitude,c.longitude,num(c.altitude),num(c.accuracy),SRC_REAL,pos.timestamp);renderGNSS();updateMapUserLocation()}
-function onGeoError(err){if(err.code===1){gnssMessage="Location permission denied. Allow location access for this site.";showToast("location permission denied",3000)}else if(err.code===2)gnssMessage="Position unavailable. Move to open sky.";else gnssMessage="GNSS timeout. Waiting for a new fix...";renderGNSS()}
-function startGNSS(){if(!window.isSecureContext)gnssMessage="Location requires HTTPS (or localhost). Host the file on a secure site.";if("geolocation"in navigator)navigator.geolocation.watchPosition(onRealPosition,onGeoError,{enableHighAccuracy:true,maximumAge:0,timeout:20000});else gnssMessage="Geolocation is not supported on this device.";if(DEMO_MODE)startSimulatedGNSS();renderGNSS()}
-function startSimulatedGNSS(){if(!DEMO_MODE||simTimer)return;let t=0;const tickCallback=()=>{t++;const lat=35.123456+Math.sin(t/18)*.00009,lon=-106.123456+Math.cos(t/21)*.00009;latestPosition=buildPosition(lat,lon,1584.2+Math.sin(t/10),3+Math.abs(Math.sin(t/7))*8,SRC_SIM,Date.now());renderGNSS();updateMapUserLocation()};tickCallback();simTimer=setInterval(tickCallback,1000)}
-function stopSimulatedGNSS(){if(simTimer){clearInterval(simTimer);simTimer=null}}
-
-function formatLatLonDegrees(lat, lon){
-  const latHemi = lat >= 0 ? "N" : "S";
-  const lonHemi = lon >= 0 ? "E" : "W";
-  const absLat = Math.abs(lat).toFixed(6);
-  const absLon = Math.abs(lon).toFixed(6);
-  return `${latHemi}${absLat}°, ${lonHemi}${absLon}°`;
-}
-
-function renderGNSS(){
-  const ro=el("gnssReadout");
-  if(!latestPosition){if(ro){ro.className="status neutral";ro.textContent=gnssMessage||"acquiring position..."}return}
-  const p=latestPosition,fresh=fixIsFresh(p),demo=p.positionSource!==SRC_REAL,settings=getSettings(),units=unitLabel(),cls=fresh?qualityClass(p.GNSS_error_m):"poor";
-  el("qualityPill").className=`pill ${cls}`;
-  el("qualityPill").textContent=`${qualityLabel(p.GNSS_error_m)}${demo?" / Demo":""}${fresh?"":" / Stale"}`;
-  
-  let coordinateLine="";
-  const errPart=p.GNSS_error_m===null?"":` +/- ${metersToDisplay(p.GNSS_error_m).toFixed(1)}${units}`;
-  
-  if(settings.positionFormat==="polar"){
-    const latLonText = formatLatLonDegrees(p.latitude, p.longitude);
-    coordinateLine=`<span class="utm-prominent">${latLonText}</span>${errPart}`;
-  }else{
-    const eVal=Math.round(p.UTM_east);
-    const nVal=Math.round(p.UTM_north);
-    coordinateLine=`UTM ${p.UTM_zone}: <span class="utm-prominent">E${eVal}${units}, N${nVal}${units}</span>${errPart}`;
-  }
-
-  if(ro){
-    ro.className=`status ${cls}`;
-    ro.innerHTML=`${coordinateLine}<br>ellipsoidHt: ${fmtDist(p.ellipsoidHt)}${gnssMessage?"<br>"+escapeHTML(gnssMessage):""}`;
-  }
-  updateRelocateDisplay();
-}
-
-function logTrackPoint(){
-  if(isMiscellaneousProject()||!trackingActive||!latestPosition||!fixIsFresh())return;
-  const p=latestPosition,pts=getTrackPoints();
-  pts.push({project:currentProject,username:currentUsername,"time.utc":new Date().toISOString(),latitude:p.latitude,longitude:p.longitude,ellipsoidHt:p.ellipsoidHt??"NA","error.m":p.GNSS_error_m??"NA",positionSource:p.positionSource});
-  if(!setJSON(STORAGE.track,pts)){trackingActive=false;releaseWakeLock();renderTrackingButton();storageFull()}
-}
-
-function renderTrackingButton(){
-  const b=el("trackingToggleBtn");if(!b)return;
-  if(isMiscellaneousProject()){
-    trackingActive=false;
-    releaseWakeLock();
-    b.textContent="tracking disabled for miscellaneous project";
-    b.className="tracking-btn tracking-disabled";
-    return;
-  }
-  b.classList.remove("tracking-disabled");
-  if(trackingActive){
-    b.textContent="tracking";
-    b.classList.remove("tracking-off");
-    b.classList.add("tracking-on");
-    acquireWakeLock();
-  }else{
-    b.textContent="tracking off";
-    b.classList.remove("tracking-on");
-    b.classList.add("tracking-off");
-    releaseWakeLock();
-  }
-}
-
-function tiltHeading(alpha,beta,gamma){
-  const r=Math.PI/180,x=(beta||0)*r,y=(gamma||0)*r,z=(alpha||0)*r,cY=Math.cos(y),cZ=Math.cos(z),sX=Math.sin(x),sY=Math.sin(y),sZ=Math.sin(z),Vx=-cZ*sY-sZ*sX*cY,Vy=-sZ*sY+cZ*sX*cY;
-  return normalizeDegrees(Math.atan2(Vx,Vy)*180/Math.PI);
-}
-function onAbsoluteOrientation(e){if(e.alpha===null||e.alpha===undefined)return;gotAbsolute=true;headingDemo=false;magneticHeading=tiltHeading(e.alpha,e.beta,e.gamma);updateRelocateDisplay()}
-function onOrientation(e){if(typeof e.webkitCompassHeading==="number"&&Number.isFinite(e.webkitCompassHeading)){headingDemo=false;magneticHeading=normalizeDegrees(e.webkitCompassHeading)}else if(!gotAbsolute&&e.absolute===true&&e.alpha!==null&&e.alpha!==undefined){headingDemo=false;magneticHeading=tiltHeading(e.alpha,e.beta,e.gamma)}else return;updateRelocateDisplay()}
-
-async function enableHeading(){
-  if(headingStarted)return;
-  try{
-    if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
-      const r=await DeviceOrientationEvent.requestPermission();
-      if(r!=="granted"){showToast("compass permission denied",3000);return}
-    }
-  }catch(e){showToast("compass permission unavailable",3000);return}
-  headingStarted=true;
-  window.addEventListener("deviceorientationabsolute",onAbsoluteOrientation,true);
-  window.addEventListener("deviceorientation",onOrientation,true);
-}
-
-function startDemoHeading(){
-  headingDemo=true;magneticHeading=0;
-  setInterval(()=>{if(!headingDemo)return;magneticHeading=normalizeDegrees(magneticHeading+1.5);updateRelocateDisplay()},500);
-}
-
-function setPointerAngle(target){
-  pointerAngle += ((((target - pointerAngle + 540) % 360) + 360) % 360) - 180;
-  const grp = el("compassNeedleGroup");
-  if(grp) grp.style.transform = `rotate(${pointerAngle}deg)`;
-}
-
-function setNorthAngle(target){
-  northAngle += ((((target - northAngle + 540) % 360) + 360) % 360) - 180;
-  const dial = el("compassNorthDial");
-  if(dial) dial.style.transform = `rotate(${northAngle}deg)`;
-}
-
-function ensureDefaults(){
-  if(!localStorage.getItem(STORAGE.projects)){
-    setJSON(STORAGE.projects,["miscellaneous"]);
-    ensureProjectMetadata("miscellaneous");
-  }else{
-    const p=getJSON(STORAGE.projects,[]);
-    if(!p.length){
-      setJSON(STORAGE.projects,["miscellaneous"]);
-      ensureProjectMetadata("miscellaneous");
-    }else{
-      p.forEach(ensureProjectMetadata);
-    }
-  }
-  ensureProjectMetadata("miscellaneous");
-  if(!localStorage.getItem(STORAGE.usernames))setJSON(STORAGE.usernames,[]);
-  const s=getSettings();
-  s.positionFormat=s.positionFormat||"utm";
-  s.units=s.units||"meters";
-  s.project=s.project||"miscellaneous";
-  s.username=s.username||"";
-  saveSettings(s);
-  currentProject=s.project;
-  currentUsername=s.username;
-}
-
-function fillSelect(sel,vals,current,newLabel){
-  sel.innerHTML="";
-  vals.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;sel.appendChild(o)});
-  const n=document.createElement("option");n.value="__new__";n.textContent=newLabel;sel.appendChild(n);
-  sel.value=vals.includes(current)?current:(vals[0]||"__new__");
-}
-
-function renderOpening(){
-  fillSelect(el("projectSelect"),getJSON(STORAGE.projects,["miscellaneous"]),currentProject,"New project...");
-  fillSelect(el("usernameSelect"),getJSON(STORAGE.usernames,[]),currentUsername,"New username...");
-  el("newProjectInput").style.display=el("projectSelect").value==="__new__"?"block":"none";
-  el("newUsernameInput").style.display=el("usernameSelect").value==="__new__"?"block":"none";
-}
-
-function renderSettings(){
-  const s=getSettings();
-  el("settingsProjectDisplay").textContent=currentProject||s.project||"—";
-  el("settingsUsernameDisplay").textContent=currentUsername||s.username||"—";
-  el("positionFormatSelect").value=s.positionFormat||"utm";
-  el("unitsSelect").value=s.units||"meters";
-}
-
-function maybeAddValue(k,v){
-  const c=String(v||"").trim();if(!c)return null;
-  const list=getJSON(k,[]),ex=list.find(i=>i.toLowerCase()===c.toLowerCase());
-  if(ex)return ex;
-  list.push(c);setJSON(k,list);
-  if(k===STORAGE.projects)ensureProjectMetadata(c);
-  return c;
-}
-
-function readIdentityFromHome(){
-  let p=el("projectSelect").value,u=el("usernameSelect").value;
-  if(p==="__new__")p=maybeAddValue(STORAGE.projects,el("newProjectInput").value);
-  if(u==="__new__")u=maybeAddValue(STORAGE.usernames,el("newUsernameInput").value);
-  if(!p||!u){showToast("Select project and username.");return false}
-  currentProject=p;currentUsername=u;
-  ensureProjectMetadata(p);
-  const s=getSettings();s.project=p;s.username=u;saveSettings(s);
-  renderOpening();
-  renderTrackingButton();
-  return true;
-}
-
-function readIdentityFromHomeIfVisible(){return pages.home.classList.contains("active")?readIdentityFromHome():true}
-function bindNewOption(s,i){el(s).addEventListener("change",()=>{el(i).style.display=el(s).value==="__new__"?"block":"none"})}
-
-function pointBlockReason(p,checkAge){
-  if(!p)return"GNSS is still acquiring.";
-  if(p.positionSource!==SRC_REAL)return"demo position — point not saved";
-  if(checkAge&&!fixIsFresh(p))return"GNSS fix is stale — point not saved";
-  return null;
-}
-
-function beginRecord(type){
-  const p=latestPosition,why=pointBlockReason(p,true);
-  if(why){showToast(why,2500);return}
-  const snapshot={...p,tapDate:new Date()};
-  if(p.GNSS_error_m!==null&&p.GNSS_error_m>LOW_ACCURACY_M){
-    pendingType=type;pendingPosition=snapshot;
-    el("lowAccuracyModal").classList.add("active");return;
-  }
-  savePoint(type,snapshot);
-}
-
-function savePoint(type,p){
-  const why=pointBlockReason(p,false);
-  if(why){showToast(why,2500);return}
-  const records=getRecords(),u=uniqueDateTimeId(new Set(records.map(r=>String(r["record.id"]))),p.tapDate||new Date());
-  records.push({
-    "record.id":u.id,
-    project:currentProject,
-    username:currentUsername,
-    type,
-    latitude:p.latitude,
-    longitude:p.longitude,
-    "UTM.zone":p.UTM_zone,
-    "UTM.east":p.UTM_east,
-    "UTM.north":p.UTM_north,
-    ellipsoidHt:p.ellipsoidHt??"NA",
-    "error.m":p.GNSS_error_m??"NA",
-    positionSource:p.positionSource,
-    "date.time":u.date.toISOString(),
-    notes:""
-  });
-  if(!saveRecords(records)){storageFull();return}
-  if(navigator.vibrate)navigator.vibrate(80);
-  showToast("point saved");
-  if(pages.map.classList.contains("active")){
-    refreshMapMarkers();
-  }
-}
+function haversineDistanceMeters(a,b,c,d){const R=6371000,p1=degToRad(a),p2=degToRad(c),dp=degToRad(c-a),dl=degToRad(d-b),x=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
 
 function recordMatchesSearch(r,q){
-  if(!q.trim())return true;
-  const n=q.trim().toLowerCase();
+  const n=String(q||"").trim().toLowerCase();if(!n)return true;
   return[r["record.id"],r.type,r.username,r["date.time"],r.notes,r.latitude,r.longitude,r["UTM.zone"],r["UTM.east"],r["UTM.north"],recordField(r,"error.m"),recordField(r,"positionSource")].some(v=>String(v??"").toLowerCase().includes(n));
 }
 function recordMatchesType(r,t){return!t||t==="all"||r.type===t}
@@ -1716,7 +1746,8 @@ function updateRelocateDisplay(){
 /* MapLibre Engine Integration & Realtime Markers */
 function initMapLibre(){
   if(typeof maplibregl === "undefined"){
-    showToast("Map engine unavailable. Check local maplibre-gl.js file.", 3500);
+    const st = window.__pointMapLibreState && window.__pointMapLibreState.status;
+    showToast(st === "loading" ? "Map engine is still initializing..." : "Map engine unavailable. Check ./mapLibre/ files.", 3500);
     return;
   }
   if(mapInstance) return;
@@ -1750,7 +1781,7 @@ function initMapLibre(){
 
 function toggleMapBasemap(){
   if(typeof maplibregl === "undefined"){
-    showToast("Map engine unavailable. Check local maplibre-gl.js file.", 3500);
+    showToast("Map engine unavailable. Check ./mapLibre/ files.", 3500);
     return;
   }
   if(!mapInstance) return;
@@ -1765,7 +1796,7 @@ function toggleMapBasemap(){
 
 function centerMapOnUser(){
   if(typeof maplibregl === "undefined"){
-    showToast("Map engine unavailable. Check local maplibre-gl.js file.", 3500);
+    showToast("Map engine unavailable. Check ./mapLibre/ files.", 3500);
     return;
   }
   if(!latestPosition){
@@ -2041,6 +2072,12 @@ function bindEvents(){
       e.target.value="";
     }
   });
+
+  window.addEventListener("point:maplibre-ready", ()=>{
+    if(pages.map && pages.map.classList.contains("active") && !mapInstance){
+      initMapLibre();
+    }
+  });
 }
 
 async function init(){
@@ -2051,7 +2088,7 @@ async function init(){
   bindEvents();
   renderTrackingButton();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1m PWA demo";
+    el("versionBadge").textContent="V1n PWA demo";
     startDemoHeading();
   }
   startGNSS();

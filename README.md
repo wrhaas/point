@@ -1,222 +1,268 @@
-# Point V1m PWA
+# Point V1n
 
-**Point** is an offline-capable progressive web app for open archaeology siteless survey. It records artifact/object observations, GNSS coordinates, photos, tracking data, project metadata, and supports project export/import through ZIP and `.point` packages.
+**Point** is an offline-first, browser-based archaeology siteless survey app developed for rapid field recording of surface observations, photos, tracks, relocation targets, and project exports.
 
-Version: **V1m**  
-Lab: **Forager Archaeology Lab**  
-Website: <https://www.foragerarchaeology.org>
+Version: **V1n**  
+Organization: **Forager Archaeology Lab**  
+App subtitle: **Open archaeology siteless survey**
 
 ---
 
-## What Is New in V1m
+## Overview
 
-V1m builds on the V1l baseline and adds the following changes:
+Point V1n is a Progressive Web App (PWA) designed for mobile field use. It records archaeological observations with GNSS location, artifact class, notes, photos, and project metadata. It also includes project import/export tools and a map page using modern **MapLibre GL JS ES module** deployment.
 
-1. **Map page**
-   - Adds a nearly full-screen map page.
-   - Uses the open-source **MapLibre GL JS** web mapping engine.
-   - Defaults to the user’s current location when GNSS is available.
-   - Uses a zoom level intended to show approximately 1 square kilometer.
-   - Defaults to a Hiking/OpenTopoMap basemap.
-   - Provides a Satellite basemap option using Esri World Imagery.
-   - Displays recorded project objects on the map using the same symbology as the Survey page buttons.
-   - Updates map markers when records are added and when the map page is opened.
-   - Lets users tap/click a map marker and open the corresponding record detail page.
-   - Includes a live user-location marker.
-   - Remains usable without background tiles if the basemap is unavailable, as long as MapLibre files are available locally.
+Core capabilities include:
 
-2. **Navigation updates**
-   - Adds `map` to the global navigation menu.
-   - Adds a sticky `map` button on the Records page above the `export data` button.
+- Project and username selection
+- Survey recording by artifact/object type
+- GNSS capture with WGS84 latitude/longitude, UTM coordinates, ellipsoid height, and accuracy
+- Optional tracking for non-miscellaneous projects
+- Multi-photo attachment per record
+- Records review, filtering, notes editing, and photo lightbox viewing
+- Relocation compass using a projectile-point pointer graphic
+- Map page with project records shown using the same symbology as the Survey page
+- Project export as CSV, photos, metadata, tracking, and native `.point` project bundle
+- Project import from `.point` or exported `.zip` files
+- Offline-first app shell through service worker caching
 
-3. **Survey icon cleanup**
-   - Removes the dark circles behind each icon on the Survey page.
+---
 
-4. **Home page layout**
-   - Arranges the four main Home page buttons in a 2x2 grid:
-     - survey
-     - records
-     - import project
-     - settings
+## Recommended GitHub Pages File Structure
 
-5. **Offline dependency patch**
-   - V1m now references local MapLibre files:
-     - `maplibre-gl.js`
-     - `maplibre-gl.css`
-   - The app shows a clear toast warning if the local MapLibre JavaScript file is unavailable.
+For V1n, MapLibre files should be placed in a sub-directory named **`mapLibre`**.
+
+```text
+Point-V1n/
+├── index.html
+├── README.md
+├── manifest.webmanifest
+├── sw.js
+├── jszip.min.js
+├── WMPcompass.png
+├── fal_logo.png
+├── mapLibre/
+│   ├── maplibre-gl.mjs
+│   └── maplibre-gl.css
+└── icons/
+    ├── icon-192.png
+    ├── icon-512.png
+    └── maskable-512.png
+```
+
+The V1n `index.html` expects MapLibre at:
+
+```html
+<link rel="stylesheet" href="mapLibre/maplibre-gl.css" />
+```
+
+and dynamically imports:
+
+```javascript
+import("./mapLibre/maplibre-gl.mjs")
+```
+
+Do not place the modern MapLibre file at the repository root unless you also update the paths in `index.html` and `sw.js`.
 
 ---
 
 ## Required Files
 
-A complete V1m deployment folder should include:
+### App files
 
-```text
-index.html
-README.md
-manifest.webmanifest
-sw.js
-jszip.min.js
-maplibre-gl.js
-maplibre-gl.css
-WMPcompass.png
-fal_logo.png
-icons/
-  icon-192.png
-  icon-512.png
-  maskable-512.png
-```
+| File | Purpose |
+|---|---|
+| `index.html` | Main Point V1n app file |
+| `manifest.webmanifest` | PWA install metadata |
+| `sw.js` | Service worker for offline app-shell caching |
+| `README.md` | Project documentation |
+| `jszip.min.js` | Required for project export/import ZIP handling |
 
-### Important
+### Image/icon assets
 
-For true offline operation, the following files must be stored locally beside `index.html`:
+| File | Purpose |
+|---|---|
+| `WMPcompass.png` | Projectile-point logo and relocation pointer graphic |
+| `fal_logo.png` | Forager Archaeology Lab logo shown on the home page |
+| `icons/icon-192.png` | PWA icon |
+| `icons/icon-512.png` | PWA icon |
+| `icons/maskable-512.png` | Maskable PWA icon |
 
-```text
-jszip.min.js
-maplibre-gl.js
-maplibre-gl.css
-```
+### MapLibre files
 
-Do not rely on CDN-hosted scripts for field deployment.
+| File | Purpose |
+|---|---|
+| `mapLibre/maplibre-gl.mjs` | Modern MapLibre GL JS ES module engine |
+| `mapLibre/maplibre-gl.css` | Matching MapLibre stylesheet |
+
+Use the official files from the same MapLibre GL JS release.
 
 ---
 
-## Local MapLibre Dependency
+## MapLibre GL JS Notes for V1n
 
-The V1m `index.html` expects local MapLibre files:
+Point V1n uses the modern MapLibre GL JS ES module deployment pattern. Current MapLibre versions no longer rely on the older legacy UMD pattern:
 
 ```html
-<link rel="stylesheet" href="maplibre-gl.css" />
 <script src="maplibre-gl.js"></script>
 ```
 
-If `maplibre-gl.js` is missing, the Map page will not initialize and the app will display a toast message:
+Instead, V1n loads MapLibre asynchronously as an ES module:
+
+```javascript
+const mod = await import("./mapLibre/maplibre-gl.mjs");
+window.maplibregl = mod.default || mod;
+```
+
+The app then uses `window.maplibregl` internally so the existing Point map code can continue to work without major changes.
+
+### Important
+
+Modern MapLibre distributions may include additional module chunks or support files depending on the release. If the official MapLibre release you download includes more than:
 
 ```text
-Map engine unavailable. Check local maplibre-gl.js file.
+maplibre-gl.mjs
+maplibre-gl.css
 ```
 
-The rest of the app should continue to function.
+copy the additional required `dist/` files into the same `mapLibre/` directory and include them in your service worker cache list.
+
+Do **not** rename internal MapLibre module chunks unless you know the import paths have also been rewritten.
 
 ---
 
-## Basemap Behavior
+## Recommended MapLibre Update Workflow
 
-V1m includes two online raster basemap options:
+1. Choose a specific MapLibre GL JS release.
+2. Download the official distribution files from the release package.
+3. Copy the required files into:
 
-1. **Hiking / OpenTopoMap**
-   - Default basemap.
-   - Useful for pedestrian field survey and terrain context.
+```text
+mapLibre/
+```
 
-2. **Satellite / Esri World Imagery**
-   - Optional basemap toggle.
-   - Useful for aerial imagery context.
+4. Confirm that `index.html` references:
 
-### Offline Map Behavior
+```text
+mapLibre/maplibre-gl.css
+./mapLibre/maplibre-gl.mjs
+```
 
-The app can still display recorded project markers and the user-location marker without background map tiles, provided that `maplibre-gl.js` and `maplibre-gl.css` are locally available.
-
-However, background basemap tiles from OpenTopoMap and Esri require network access unless they were previously cached by the browser or a service worker tile-caching strategy has been added.
+5. Update `sw.js` to cache the MapLibre files.
+6. Bump the service worker cache name.
+7. Test online.
+8. Install the PWA.
+9. Test offline.
 
 ---
 
-## Recommended Service Worker Update for V1m
+## Service Worker Notes
 
-The service worker should use a new V1m cache name so installed devices do not keep serving older V1l files.
+The service worker should cache the main app shell and local dependencies.
 
-Recommended cache name:
+At minimum, `sw.js` should include entries like:
 
 ```javascript
-const CACHE_NAME = "point-v1m-app-shell-v1";
+"./index.html",
+"./manifest.webmanifest",
+"./jszip.min.js",
+"./WMPcompass.png",
+"./fal_logo.png",
+"./icons/icon-192.png",
+"./icons/icon-512.png",
+"./icons/maskable-512.png",
+"./mapLibre/maplibre-gl.mjs",
+"./mapLibre/maplibre-gl.css"
 ```
 
-The app shell cache list should include:
+If your MapLibre version ships additional `.mjs`, worker, or asset files, add those paths too.
+
+After changing cached files, increment the cache name in `sw.js`, for example:
 
 ```javascript
-const APP_SHELL = [
-  "./",
-  "./index.html",
-  "./README.md",
-  "./manifest.webmanifest",
-  "./sw.js",
-  "./jszip.min.js",
-  "./maplibre-gl.js",
-  "./maplibre-gl.css",
-  "./WMPcompass.png",
-  "./fal_logo.png",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/maskable-512.png"
-];
+const CACHE_NAME = "point-v1n-app-shell-v2";
 ```
 
-Optional: add runtime caching for OpenTopoMap and Esri tile URLs if previously viewed tiles should remain available offline.
+Otherwise, browsers may continue serving stale cached files.
 
 ---
 
-## Data Recorded
+## Offline Behavior
 
-Point V1m records project observations with fields including:
+Point V1n is designed to remain usable offline after installation and initial caching.
 
-- `record.id`
-- project
-- username
-- type
-- latitude
-- longitude
-- UTM zone
-- UTM easting
-- UTM northing
-- ellipsoid height
-- GNSS error in meters
-- position source
-- date/time
-- notes
+Offline-capable features include:
 
-The app also supports:
+- Opening the app shell
+- Creating records if the browser/device provides location data
+- Saving records locally
+- Saving notes
+- Saving photos to IndexedDB when supported
+- Reviewing existing records
+- Exporting project data
+- Using the relocation tool
+- Viewing the map page with locally stored project points
 
-- photo attachments
-- tracking points
-- project metadata
-- local project import/export
+### Basemap caveat
 
----
+The app can load offline, and the MapLibre engine can run offline if its files are locally cached. However, online basemap tiles are separate from the MapLibre engine.
 
-## Survey Object Types and Symbology
+The default map styles use online tile sources for:
 
-The Survey page and Map page use matching colorblind-friendly symbol categories:
+- Hiking/OpenTopoMap tiles
+- Satellite imagery tiles
 
-| Type | Shape | Color |
-|---|---|---|
-| lithic | triangle | yellow |
-| ceramic | circle | orange |
-| faunal | horizontal rectangle | sky blue |
-| metal | vertical rectangle | white |
-| groundstone | horizontal oval | bluish green |
-| TAR / tar | diamond | reddish purple |
-| feature | pentagon | vermilion |
-| other | question mark | blue |
+Previously viewed tiles may be available from browser or service-worker cache depending on configuration, but new areas that were never loaded online will not automatically have basemap imagery offline.
 
-The V1m Survey page removes the dark circular backing behind these icons.
+Field users should assume:
+
+> Point V1n works offline after installation, but basemap imagery is only available offline for areas that have been cached or otherwise packaged in advance.
 
 ---
 
-## Photo Storage
+## Deployment on GitHub Pages
 
-Photos are stored in browser IndexedDB when available, with a localStorage fallback.
+1. Create or open the GitHub repository.
+2. Place files in the recommended structure shown above.
+3. Commit all files.
+4. Enable GitHub Pages from the repository settings.
+5. Serve from the desired branch and folder, usually:
 
-V1m includes canvas-based image compression to reduce storage pressure:
+```text
+main / root
+```
 
-- maximum dimension: approximately 1600 px
-- JPEG quality: approximately 0.85
+6. Visit the GitHub Pages URL on a mobile browser.
+7. Allow location access.
+8. Install the app to the home screen if desired.
+9. Test online and offline.
 
-This helps reduce memory and storage issues during field recording.
+GitHub Pages serves over HTTPS, which is required for:
+
+- Geolocation
+- Service workers
+- PWA installation
+- ES module imports
 
 ---
 
-## Exported Files
+## Data Storage
 
-The `export data` workflow creates a project ZIP archive. The export typically includes:
+Point V1n stores application data locally in the browser.
+
+Primary storage mechanisms:
+
+- `localStorage` for project lists, settings, records, metadata, and tracks
+- `IndexedDB` for photo storage
+- Service worker cache for app-shell files
+
+Because data is local to the device/browser, users should export project data regularly.
+
+---
+
+## Exported Project Data
+
+Point V1n exports a project ZIP archive containing:
 
 ```text
 records.csv
@@ -227,143 +273,183 @@ projectMetadata.txt
 photos/
 ```
 
-The `.point` file is a ZIP-based native Point project package containing project records, tracks, metadata, and photo references/assets.
+### `records.csv`
 
----
+Contains survey observations for the active project.
 
-## Importing Projects
+### `photos.csv`
 
-Use the **import project** button on the Home page to import a Point project package.
+Contains photo metadata linked to record IDs.
 
-Supported import paths include:
+### `tracking.csv`
 
-- `.point` project bundle
-- ZIP archive containing a `.point` package or `project.json`
+Contains tracking points for the active project when tracking is enabled.
 
-Imported records are deduplicated by `record.id`.
+Tracking is disabled for the miscellaneous project.
 
----
+### `projectMetadata.txt`
 
-## Installation / Deployment
-
-### Local field deployment
-
-1. Place all required files in the same folder structure.
-2. Host the folder on HTTPS, localhost, or a local secure field server.
-3. Open `index.html` in a browser.
-4. Install the app as a PWA if desired.
-5. Confirm GNSS permissions are allowed.
-6. Confirm `maplibre-gl.js`, `maplibre-gl.css`, and `jszip.min.js` are available locally.
-
-### Important browser requirements
-
-GNSS/location access usually requires:
-
-- HTTPS, or
-- localhost, or
-- a browser-approved secure context.
-
-Opening the app as a raw `file://` URL may prevent geolocation and service worker functionality.
-
----
-
-## Recommended Field Test Checklist
-
-Before field use, test the following:
-
-### Basic app shell
-
-- [ ] Home page loads.
-- [ ] Survey page loads.
-- [ ] Records page loads.
-- [ ] Map page loads.
-- [ ] Settings page loads.
-- [ ] Relocate page loads.
-
-### Offline app shell
-
-- [ ] Install the PWA.
-- [ ] Open once online.
-- [ ] Turn on airplane mode.
-- [ ] Relaunch the app.
-- [ ] Confirm app shell still loads.
-- [ ] Confirm Map page opens even if background tiles are unavailable.
-
-### Map
-
-- [ ] Hiking basemap loads when online.
-- [ ] Satellite basemap toggle works when online.
-- [ ] User location appears.
-- [ ] Recorded objects appear on the map.
-- [ ] Marker symbology matches Survey buttons.
-- [ ] Tapping a marker opens the corresponding record.
-- [ ] Map markers remain visible without background tiles.
-
-### Survey recording
-
-- [ ] Each object type records correctly.
-- [ ] GNSS error warning appears when accuracy is low.
-- [ ] New records appear in Records.
-- [ ] New records appear on Map.
-
-### Photos
-
-- [ ] Add photo to a record.
-- [ ] Photo thumbnail appears.
-- [ ] Photo opens in lightbox.
-- [ ] Multiple photos can be swiped/viewed.
-
-### Export/import
-
-- [ ] Export project ZIP.
-- [ ] Confirm CSV files are present.
-- [ ] Confirm `.point` file is present.
-- [ ] Confirm photos are present.
-- [ ] Import project into a clean browser profile.
-- [ ] Confirm records, photos, and map points restore.
-
----
-
-## Known Limitations
-
-1. **Basemap tiles are not fully offline by default**
-   - The app can show records without background tiles.
-   - Background maps require network access unless tile caching is added.
-
-2. **MapLibre files must be local**
-   - `maplibre-gl.js` and `maplibre-gl.css` must be present beside `index.html`.
-
-3. **GNSS requires secure browser context**
-   - Location may not work from `file://`.
-
-4. **Browser storage limits vary**
-   - Large photo sets can still exceed browser quota.
-   - Export data regularly during fieldwork.
-
-5. **Compass behavior varies by device**
-   - Some phones require motion/orientation permission.
-   - Some browsers do not expose reliable heading data.
-
----
-
-## Versioning Notes
-
-When moving from V1m to a later version, usually update:
+Begins with:
 
 ```text
-index.html
-README.md
-sw.js
+Point: Open archaeology siteless survey App V1n
+Forager Archaeology Lab
 ```
 
-Update `manifest.webmanifest` only if app metadata, colors, icon paths, name, description, shortcuts, start URL, or scope change.
+Then records:
 
-Keep `jszip.min.js`, `maplibre-gl.js`, and `maplibre-gl.css` unchanged unless intentionally upgrading those dependencies.
+- Project name
+- Device identifier
+- Device make/model
+- UTC creation date
+
+### Native `.point` project file
+
+The `.point` file is a ZIP-based project bundle intended for transferring a project between devices. It includes project records, metadata, tracking points, and associated photos.
 
 ---
 
-## Credits
+## Project Import
 
-Point is developed for archaeological field survey workflows by the **Forager Archaeology Lab**.
+The home page includes an **import project** button.
 
-Website: <https://www.foragerarchaeology.org>
+Supported import types:
+
+- `.point` native project bundles
+- Point export `.zip` files containing a nested `.point` bundle
+
+Import behavior:
+
+- Adds the imported project to the project list
+- Merges records without duplicating existing record IDs
+- Merges tracking points
+- Restores photos when present in the bundle
+- Selects the imported project after import
+
+---
+
+## Survey Symbology
+
+The Survey page and Map page use matching object symbology:
+
+| Type | Shape | Color family |
+|---|---|---|
+| lithic | triangle | yellow |
+| ceramic | circle | orange |
+| faunal | horizontal rectangle | blue |
+| metal | vertical rectangle | white |
+| groundstone | horizontal oval | green |
+| tar | diamond | purple |
+| feature | pentagon | vermilion/orange-red |
+| other | question mark | blue |
+
+The palette is intended to be high-contrast and relatively colorblind-friendly for outdoor field screens.
+
+---
+
+## Relocation Tool
+
+The Relocation page uses `WMPcompass.png` as the pointer graphic. The pointer rotates toward the target bearing. The `N` label rotates with the compass orientation while `AHEAD` remains fixed at the top of the tool.
+
+Relocation displays:
+
+- Target record ID
+- Object type
+- Target GNSS error
+- Current GNSS error
+- Distance to target
+- Bearing to target
+- Heading status
+
+---
+
+## Development Notes
+
+When modifying Point V1n:
+
+- Preserve existing `localStorage` keys unless intentionally migrating data.
+- Preserve IndexedDB photo schema unless a migration is implemented.
+- Keep MapLibre files in `mapLibre/` unless paths are updated everywhere.
+- Update service worker cache paths after adding or moving files.
+- Bump the service worker cache name after any cached asset changes.
+- Test on a real mobile device with location access.
+- Test after installing as a PWA.
+- Test in airplane mode before field deployment.
+
+---
+
+## Troubleshooting
+
+### Map does not load
+
+Check that these files exist exactly at:
+
+```text
+mapLibre/maplibre-gl.mjs
+mapLibre/maplibre-gl.css
+```
+
+Also check the browser console for ES module import errors.
+
+### Map engine unavailable toast appears
+
+Likely causes:
+
+- `maplibre-gl.mjs` is missing
+- file path capitalization does not match exactly
+- GitHub Pages did not deploy the file
+- service worker is serving stale cached files
+- additional MapLibre module chunks are missing
+
+Try:
+
+1. Confirm file names and capitalization.
+2. Hard refresh the browser.
+3. Unregister the old service worker.
+4. Bump the service worker cache name.
+5. Reinstall/reload the PWA.
+
+### App works online but not offline
+
+Check `sw.js` and confirm all required files are included in the cache list.
+
+### New MapLibre version fails
+
+Copy all required files from the MapLibre release `dist/` folder, not only `maplibre-gl.mjs` and `maplibre-gl.css`, if that release includes additional chunks.
+
+---
+
+## Field Use Recommendation
+
+Before fieldwork:
+
+1. Open the app online.
+2. Allow location access.
+3. Confirm GNSS is working.
+4. Open the map page.
+5. Pan/zoom over the expected field area if relying on cached online tiles.
+6. Create a test record.
+7. Attach more than one photo to the test record.
+8. Export the test project.
+9. Turn on airplane mode.
+10. Reopen the app and verify survey, records, map, and export behavior.
+
+---
+
+## License and Attribution
+
+Point V1n uses MapLibre GL JS for web mapping. Follow the MapLibre GL JS license and attribution requirements for the specific version included in `mapLibre/`.
+
+Basemap attribution should be preserved for any online map tiles used by the app.
+
+---
+
+## Maintainer Notes
+
+For reproducible field deployments, record the exact MapLibre GL JS version used in each Point release. For example:
+
+```text
+Point V1n tested with MapLibre GL JS v[insert version here]
+```
+
+Replace `[insert version here]` with the specific MapLibre version you download and deploy.
