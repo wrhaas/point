@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1l PWA</title>
+<title>Point V1m PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -11,15 +11,18 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Point">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="maplibre-gl.css" />
 <style>
 :root{--bg:#11100d;--panel:#1d1913;--text:#f7ecd3;--muted:#b9aa8c;--line:rgba(247,236,211,.16);--ochre:#e5a84a;--green:#39d98a;--yellow:#ffd166;--red:#ff5b57;--radius:22px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0%,rgba(229,168,74,.18),transparent 32%),linear-gradient(160deg,#090806,var(--bg));color:var(--text);font-family:var(--sans)}
-.shell{width:min(480px,100%);margin:0 auto;min-height:100vh;padding:16px;padding-bottom:100px;position:relative}
+.shell{width:min(480px,100%);margin:0 auto;min-height:100vh;padding:16px;padding-bottom:110px;position:relative}
 .page{display:none;animation:rise .16s ease-out}
 .page.active{display:block}
 #surveyPage{padding-bottom:24px}
 #detailPage{padding-bottom:24px}
+#reviewPage{padding-bottom:120px}
+#mapPage.page.active{display:flex;flex-direction:column;height:calc(100vh - 32px);padding-bottom:0}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;position:relative}
 .brand-block{display:flex;align-items:center;gap:12px;min-width:0}
@@ -46,6 +49,8 @@ button{cursor:pointer;text-transform:lowercase}
 .nav-menu-btn:active{background:#352a1b}
 .button-row{display:flex;gap:10px;align-items:center}
 .button-row>*{flex:1}
+.home-btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.home-btn-grid .button{width:100%;margin:0;min-height:50px;display:flex;align-items:center;justify-content:center}
 .survey-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .type-btn{min-height:86px;border:1px solid rgba(229,168,74,.55);border-radius:23px;background:linear-gradient(145deg,#8f622e,#784e20);color:#fff7e6;font-size:18px;font-weight:950;text-transform:lowercase;box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px}
 .type-btn:active{transform:scale(.98)}
@@ -95,6 +100,27 @@ button{cursor:pointer;text-transform:lowercase}
 .relocate-distance{text-align:center;font-size:44px;font-weight:950;letter-spacing:-.06em}
 .relocate-bearing{text-align:center;color:var(--muted);font-family:var(--mono);font-size:13px}
 
+/* Map Screen Styling */
+#mapContainerWrapper{flex:1;position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:360px;background:#0d0b08}
+#mapView{width:100%;height:100%}
+.map-controls-overlay{position:absolute;top:12px;right:12px;z-index:10;display:flex;flex-direction:column;gap:8px}
+.map-ctrl-btn{background:#1d1913;color:var(--ochre);border:1px solid rgba(229,168,74,.5);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:900;font-family:var(--sans);box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.map-ctrl-btn:active{background:#352a1b}
+.map-status-pill{position:absolute;bottom:12px;left:12px;z-index:10;background:rgba(13,11,8,.85);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-family:var(--mono);font-size:11px;color:var(--text);backdrop-filter:blur(4px);pointer-events:none}
+.map-marker-pin{cursor:pointer;transform:translate(-50%, -50%);transition:transform .15s ease}
+.map-marker-pin:hover,.map-marker-pin:active{transform:translate(-50%, -50%) scale(1.35);z-index:20}
+.user-marker-pulse{width:16px;height:16px;border-radius:50%;background:#39d98a;border:2.5px solid #ffffff;box-shadow:0 0 0 rgba(57,217,138,.6);animation:userPulse 1.8s infinite;transform:translate(-50%,-50%)}
+@keyframes userPulse{0%{box-shadow:0 0 0 0 rgba(57,217,138,.7)}70%{box-shadow:0 0 0 14px rgba(57,217,138,0)}100%{box-shadow:0 0 0 0 rgba(57,217,138,0)}}
+.maplibregl-popup-content{background:#1d1913!important;color:var(--text)!important;border:1px solid var(--ochre)!important;border-radius:14px!important;padding:12px 14px!important;font-family:var(--sans)!important;box-shadow:0 8px 24px rgba(0,0,0,.7)!important}
+.maplibregl-popup-anchor-top .maplibregl-popup-tip{border-bottom-color:#1d1913!important}
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip{border-top-color:#1d1913!important}
+.maplibregl-popup-anchor-left .maplibregl-popup-tip{border-right-color:#1d1913!important}
+.maplibregl-popup-anchor-right .maplibregl-popup-tip{border-left-color:#1d1913!important}
+.maplibregl-popup-close-button{color:var(--ochre)!important;font-size:18px!important;padding:4px 8px!important}
+.map-popup-title{font-size:15px;font-weight:900;margin-bottom:4px;color:var(--ochre)}
+.map-popup-meta{font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:8px}
+.map-popup-btn{background:#352a1b;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:900;font-size:12px;width:100%;text-align:center;cursor:pointer}
+
 /* Sticky Footers */
 .tracking-btn{width:100%;border:0;border-radius:18px;padding:16px;font-weight:950;font-size:18px;letter-spacing:.02em;text-transform:lowercase;transition:background .2s,opacity .2s}
 .tracking-on{background:var(--green);color:#06140c}
@@ -130,6 +156,7 @@ button{cursor:pointer;text-transform:lowercase}
 <div id="navDropdown" class="nav-dropdown">
   <button class="nav-dropdown-item" data-nav="home"><span>home</span> <span>⌂</span></button>
   <button class="nav-dropdown-item" data-nav="survey"><span>survey</span> <span>⊕</span></button>
+  <button class="nav-dropdown-item" data-nav="map"><span>map</span> <span>🗺</span></button>
   <button class="nav-dropdown-item" data-nav="review"><span>records</span> <span>☷</span></button>
   <button class="nav-dropdown-item" data-nav="relocate"><span>relocate</span> <span>↗</span></button>
   <button class="nav-dropdown-item" data-nav="settings"><span>settings</span> <span>⚙</span></button>
@@ -146,7 +173,7 @@ button{cursor:pointer;text-transform:lowercase}
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1l PWA</span>
+      <span id="versionBadge" class="pill neutral">V1m PWA</span>
       <button class="nav-menu-btn global-nav-toggle" aria-label="navigation menu">nav ▾</button>
     </div>
   </div>
@@ -157,10 +184,14 @@ button{cursor:pointer;text-transform:lowercase}
     <label for="usernameSelect">Username</label>
     <select id="usernameSelect"></select>
     <input id="newUsernameInput" placeholder="New username" style="display:none;margin-top:10px">
-    <button id="startSurveyBtn" class="button full" style="margin-top:18px">survey</button>
-    <button id="homeRecordsBtn" class="button nav-action-btn full" style="margin-top:10px">records</button>
-    <button id="homeImportBtn" class="button nav-action-btn full" style="margin-top:10px">import project</button>
-    <button id="homeSettingsBtn" class="button nav-action-btn full" style="margin-top:10px">settings</button>
+    
+    <div class="home-btn-grid">
+      <button id="startSurveyBtn" class="button">survey</button>
+      <button id="homeRecordsBtn" class="button nav-action-btn">records</button>
+      <button id="homeImportBtn" class="button nav-action-btn">import project</button>
+      <button id="homeSettingsBtn" class="button nav-action-btn">settings</button>
+    </div>
+    
     <p class="helper" style="margin-top:14px">Select a project and username. These values are attached to every saved point and tracking record.</p>
     <footer class="lab-footer">
       <a href="https://www.foragerarchaeology.org" target="_blank" rel="noopener noreferrer" class="lab-logo-link">
@@ -190,56 +221,48 @@ button{cursor:pointer;text-transform:lowercase}
   <div class="survey-grid">
     <button class="type-btn" data-type="lithic">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="15" fill="#1b1204" opacity="0.45"/>
         <polygon points="16,4 28,28 4,28" fill="#F0E442" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/>
       </svg>
       <span class="type-btn-label">lithic</span>
     </button>
     <button class="type-btn" data-type="ceramic">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="15" fill="#1b1204" opacity="0.45"/>
         <circle cx="16" cy="16" r="12" fill="#E69F00" stroke="#1b1204" stroke-width="1.8"/>
       </svg>
       <span class="type-btn-label">ceramic</span>
     </button>
     <button class="type-btn" data-type="faunal">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="15" fill="#1b1204" opacity="0.45"/>
         <rect x="4" y="10" width="24" height="12" rx="2.5" fill="#56B4E9" stroke="#1b1204" stroke-width="1.8"/>
       </svg>
       <span class="type-btn-label">faunal</span>
     </button>
     <button class="type-btn" data-type="metal">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="15" fill="#1b1204" opacity="0.45"/>
         <rect x="10" y="4" width="12" height="24" rx="2.5" fill="#FFFFFF" stroke="#1b1204" stroke-width="1.8"/>
       </svg>
       <span class="type-btn-label">metal</span>
     </button>
     <button class="type-btn" data-type="groundstone">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="15" fill="#1b1204" opacity="0.45"/>
         <ellipse cx="16" cy="16" rx="13" ry="8.5" fill="#009E73" stroke="#1b1204" stroke-width="1.8"/>
       </svg>
       <span class="type-btn-label">groundstone</span>
     </button>
     <button class="type-btn" data-type="TAR">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="15" fill="#1b1204" opacity="0.45"/>
         <polygon points="16,3 29,16 16,29 3,16" fill="#CC79A7" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/>
       </svg>
       <span class="type-btn-label">tar</span>
     </button>
     <button class="type-btn" data-type="feature">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="15" fill="#1b1204" opacity="0.45"/>
         <polygon points="16,4 28,12 23,27 9,27 4,12" fill="#D55E00" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/>
       </svg>
       <span class="type-btn-label">feature</span>
     </button>
     <button class="type-btn" data-type="other">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="15" fill="#1b1204" opacity="0.45"/>
         <text x="16" y="24" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="23" fill="#0072B2" stroke="#1b1204" stroke-width="1">?</text>
       </svg>
       <span class="type-btn-label">other</span>
@@ -254,6 +277,31 @@ button{cursor:pointer;text-transform:lowercase}
     <button id="surveyExportDataBtn" class="button nav-action-btn">export data</button>
   </div>
   <div id="gnssReadout" class="status neutral">acquiring position...</div>
+</section>
+
+<!-- Full-Screen Map Page -->
+<section id="mapPage" class="page">
+  <div class="topbar">
+    <div class="brand-block">
+      <img src="WMPcompass.png" alt="point logo" class="page-logo">
+      <div class="page-title-block">
+        <h1 style="font-size:38px">Map</h1>
+        <div class="subtitle" id="mapProjectLabel">Project Map</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="backFromMapBtn" class="button nav-action-btn">back</button>
+      <button class="nav-menu-btn global-nav-toggle" aria-label="navigation menu">nav ▾</button>
+    </div>
+  </div>
+  <div id="mapContainerWrapper">
+    <div id="mapView"></div>
+    <div class="map-controls-overlay">
+      <button id="mapBasemapToggleBtn" class="map-ctrl-btn">Satellite</button>
+      <button id="mapCenterUserBtn" class="map-ctrl-btn">Center ⌖</button>
+    </div>
+    <div id="mapStatusPill" class="map-status-pill">0 objects</div>
+  </div>
 </section>
 
 <!-- Records Review Page -->
@@ -392,7 +440,8 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
 </div>
 <div id="recordsStickyFooter" class="sticky-bottom-bar" style="display:none">
-  <div class="shell-inner">
+  <div class="shell-inner" style="display:flex;flex-direction:column;gap:8px">
+    <button id="recordsMapBtn" class="button nav-action-btn full">map</button>
     <button id="recordsExportDataBtn" class="button nav-action-btn full">export data</button>
   </div>
 </div>
@@ -435,8 +484,9 @@ button{cursor:pointer;text-transform:lowercase}
 <input id="photoInput" type="file" accept="image/*" capture="environment" style="display:none">
 <input id="projectFileInput" type="file" style="display:none">
 <script src="jszip.min.js"></script>
+<script src="maplibre-gl.js"></script>
 <script>
-/* Point V1l PWA application logic */
+/* Point V1m PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -471,9 +521,89 @@ let currentRecordPhotos = [];
 let currentPhotoIndex = 0;
 let touchStartX = 0, touchEndX = 0;
 
+/* MapLibre State & Basemap Definitions */
+let mapInstance = null;
+let mapCurrentStyle = "hiking"; // "hiking" | "satellite"
+let mapMarkers = [];
+let userLocationMarker = null;
+
+const BASEMAP_STYLES = {
+  hiking: {
+    version: 8,
+    sources: {
+      "opentopo": {
+        type: "raster",
+        tiles: [
+          "https://a.tile.opentopomap.org/{z}/{x}/{y}.png",
+          "https://b.tile.opentopomap.org/{z}/{x}/{y}.png",
+          "https://c.tile.opentopomap.org/{z}/{x}/{y}.png"
+        ],
+        tileSize: 256,
+        attribution: "Map data: &copy; OpenStreetMap contributors, SRTM | Map style: &copy; OpenTopoMap (CC-BY-SA)",
+        maxzoom: 17
+      }
+    },
+    layers: [
+      {
+        id: "background-offline",
+        type: "background",
+        paint: { "background-color": "#11100d" }
+      },
+      {
+        id: "opentopo-layer",
+        type: "raster",
+        source: "opentopo",
+        minzoom: 0,
+        maxzoom: 19
+      }
+    ]
+  },
+  satellite: {
+    version: 8,
+    sources: {
+      "esri-satellite": {
+        type: "raster",
+        tiles: [
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+        ],
+        tileSize: 256,
+        attribution: "Tiles &copy; Esri, Maxar, Earthstar Geographics, and GIS User Community",
+        maxzoom: 19
+      }
+    },
+    layers: [
+      {
+        id: "background-offline",
+        type: "background",
+        paint: { "background-color": "#11100d" }
+      },
+      {
+        id: "esri-satellite-layer",
+        type: "raster",
+        source: "esri-satellite",
+        minzoom: 0,
+        maxzoom: 20
+      }
+    ]
+  }
+};
+
+const SYMBOL_SVGS = {
+  lithic: `<svg width="24" height="24" viewBox="0 0 32 32"><polygon points="16,4 28,28 4,28" fill="#F0E442" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+  ceramic: `<svg width="24" height="24" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#E69F00" stroke="#1b1204" stroke-width="1.8"/></svg>`,
+  faunal: `<svg width="24" height="24" viewBox="0 0 32 32"><rect x="4" y="10" width="24" height="12" rx="2.5" fill="#56B4E9" stroke="#1b1204" stroke-width="1.8"/></svg>`,
+  metal: `<svg width="24" height="24" viewBox="0 0 32 32"><rect x="10" y="4" width="12" height="24" rx="2.5" fill="#FFFFFF" stroke="#1b1204" stroke-width="1.8"/></svg>`,
+  groundstone: `<svg width="24" height="24" viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="13" ry="8.5" fill="#009E73" stroke="#1b1204" stroke-width="1.8"/></svg>`,
+  TAR: `<svg width="24" height="24" viewBox="0 0 32 32"><polygon points="16,3 29,16 16,29 3,16" fill="#CC79A7" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+  tar: `<svg width="24" height="24" viewBox="0 0 32 32"><polygon points="16,3 29,16 16,29 3,16" fill="#CC79A7" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+  feature: `<svg width="24" height="24" viewBox="0 0 32 32"><polygon points="16,4 28,12 23,27 9,27 4,12" fill="#D55E00" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+  other: `<svg width="24" height="24" viewBox="0 0 32 32"><text x="16" y="24" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="23" fill="#0072B2" stroke="#1b1204" stroke-width="1">?</text></svg>`
+};
+
 const pages = {
   home: document.getElementById("homePage"),
   survey: document.getElementById("surveyPage"),
+  map: document.getElementById("mapPage"),
   review: document.getElementById("reviewPage"),
   detail: document.getElementById("detailPage"),
   relocate: document.getElementById("relocatePage"),
@@ -551,7 +681,7 @@ function buildProjectMetadataText(projName){
     deviceMakeModel:getDeviceMakeModel(),
     createdAtUTC:new Date().toISOString()
   };
-  return `Point: Open archaeology siteless survey App V1l\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
+  return `Point: Open archaeology siteless survey App V1m\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
 }
 
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
@@ -572,7 +702,7 @@ document.addEventListener("visibilitychange",()=>{
   }
 });
 
-/* Photo Persistence: IndexedDB (Version 2 with un-dotted key paths, auto-migration & onblocked handling) */
+/* Photo Persistence: IndexedDB (Version 2 with un-dotted key paths & auto-migration) */
 const DB_NAME="PointDB_v1",DB_VERSION=2,PHOTO_STORE="photos";let dbInstance=null,dbInitAttempted=false;
 function initDB(){
   if(dbInitAttempted && dbInstance) return Promise.resolve(true);
@@ -629,7 +759,7 @@ function fileToDataURL(file){
   });
 }
 
-/* Canvas photo compression to prevent storage/memory exhaustion */
+/* Canvas photo compression */
 function compressPhotoFile(file, maxDimension = 1600, quality = 0.85){
   return new Promise((resolve)=>{
     if(!file || !file.type.startsWith("image/")){
@@ -947,7 +1077,7 @@ async function buildNativePointZipBlob(){
   const manifest = {
     format: "point-zip-bundle",
     app: "Point",
-    version: "V1l",
+    version: "V1m",
     exportedAtUTC: new Date().toISOString(),
     project: currentProject,
     metadata: metadata,
@@ -1009,7 +1139,6 @@ async function importProjectFile(file){
     try{
       zipContainer = await JSZip.loadAsync(file);
     }catch(err){
-      // If not a direct zip, try parsing as JSON text fallback
       const text = await file.text();
       manifest = JSON.parse(text);
     }
@@ -1146,10 +1275,10 @@ function qualityLabel(e){if(e===null)return"Unavailable";if(e<=5)return"Good";if
 function fixIsFresh(p=latestPosition){return!!p&&(Date.now()-p.fixMs)<=MAX_FIX_AGE_MS}
 
 function buildPosition(lat,lon,alt,err,source,fixMs){const utm=latLonToUTM(lat,lon);return{latitude:lat,longitude:lon,ellipsoidHt:alt,GNSS_error_m:err,UTM_zone:utm.zone,UTM_east:utm.east,UTM_north:utm.north,positionSource:source,fixMs,time:new Date(fixMs).toISOString()}}
-function onRealPosition(pos){stopSimulatedGNSS();gnssMessage="";const c=pos.coords;latestPosition=buildPosition(c.latitude,c.longitude,num(c.altitude),num(c.accuracy),SRC_REAL,pos.timestamp);renderGNSS()}
+function onRealPosition(pos){stopSimulatedGNSS();gnssMessage="";const c=pos.coords;latestPosition=buildPosition(c.latitude,c.longitude,num(c.altitude),num(c.accuracy),SRC_REAL,pos.timestamp);renderGNSS();updateMapUserLocation()}
 function onGeoError(err){if(err.code===1){gnssMessage="Location permission denied. Allow location access for this site.";showToast("location permission denied",3000)}else if(err.code===2)gnssMessage="Position unavailable. Move to open sky.";else gnssMessage="GNSS timeout. Waiting for a new fix...";renderGNSS()}
 function startGNSS(){if(!window.isSecureContext)gnssMessage="Location requires HTTPS (or localhost). Host the file on a secure site.";if("geolocation"in navigator)navigator.geolocation.watchPosition(onRealPosition,onGeoError,{enableHighAccuracy:true,maximumAge:0,timeout:20000});else gnssMessage="Geolocation is not supported on this device.";if(DEMO_MODE)startSimulatedGNSS();renderGNSS()}
-function startSimulatedGNSS(){if(!DEMO_MODE||simTimer)return;let t=0;const tickCallback=()=>{t++;const lat=35.123456+Math.sin(t/18)*.00009,lon=-106.123456+Math.cos(t/21)*.00009;latestPosition=buildPosition(lat,lon,1584.2+Math.sin(t/10),3+Math.abs(Math.sin(t/7))*8,SRC_SIM,Date.now());renderGNSS()};tickCallback();simTimer=setInterval(tickCallback,1000)}
+function startSimulatedGNSS(){if(!DEMO_MODE||simTimer)return;let t=0;const tickCallback=()=>{t++;const lat=35.123456+Math.sin(t/18)*.00009,lon=-106.123456+Math.cos(t/21)*.00009;latestPosition=buildPosition(lat,lon,1584.2+Math.sin(t/10),3+Math.abs(Math.sin(t/7))*8,SRC_SIM,Date.now());renderGNSS();updateMapUserLocation()};tickCallback();simTimer=setInterval(tickCallback,1000)}
 function stopSimulatedGNSS(){if(simTimer){clearInterval(simTimer);simTimer=null}}
 
 function formatLatLonDegrees(lat, lon){
@@ -1366,6 +1495,9 @@ function savePoint(type,p){
   if(!saveRecords(records)){storageFull();return}
   if(navigator.vibrate)navigator.vibrate(80);
   showToast("point saved");
+  if(pages.map.classList.contains("active")){
+    refreshMapMarkers();
+  }
 }
 
 function recordMatchesSearch(r,q){
@@ -1581,6 +1713,124 @@ function updateRelocateDisplay(){
   el("relocateHeadingNote").innerHTML=msg;
 }
 
+/* MapLibre Engine Integration & Realtime Markers */
+function initMapLibre(){
+  if(typeof maplibregl === "undefined"){
+    showToast("Map engine unavailable. Check local maplibre-gl.js file.", 3500);
+    return;
+  }
+  if(mapInstance) return;
+
+  const initLng = latestPosition ? latestPosition.longitude : -91.40349;
+  const initLat = latestPosition ? latestPosition.latitude : 32.63635;
+  // Zoom ~15.2 at latitude 35 spans roughly 1 square kilometer on mobile viewport
+  const initZoom = latestPosition ? 15.2 : 14;
+
+  try {
+    mapInstance = new maplibregl.Map({
+      container: "mapView",
+      style: BASEMAP_STYLES[mapCurrentStyle],
+      center: [initLng, initLat],
+      zoom: initZoom,
+      attributionControl: false
+    });
+
+    mapInstance.addControl(new maplibregl.NavigationControl({showCompass:true, showZoom:true}), "bottom-right");
+    mapInstance.addControl(new maplibregl.AttributionControl({compact:true}), "bottom-left");
+
+    mapInstance.on("load", ()=>{
+      refreshMapMarkers();
+      updateMapUserLocation();
+    });
+  } catch(e) {
+    console.error("MapLibre initialization failed:", e);
+    showToast("Map rendering error. Offline background active.", 3500);
+  }
+}
+
+function toggleMapBasemap(){
+  if(typeof maplibregl === "undefined"){
+    showToast("Map engine unavailable. Check local maplibre-gl.js file.", 3500);
+    return;
+  }
+  if(!mapInstance) return;
+  mapCurrentStyle = mapCurrentStyle === "hiking" ? "satellite" : "hiking";
+  el("mapBasemapToggleBtn").textContent = mapCurrentStyle === "hiking" ? "Satellite" : "Hiking";
+  mapInstance.setStyle(BASEMAP_STYLES[mapCurrentStyle]);
+  mapInstance.once("style.load", ()=>{
+    refreshMapMarkers();
+    updateMapUserLocation();
+  });
+}
+
+function centerMapOnUser(){
+  if(typeof maplibregl === "undefined"){
+    showToast("Map engine unavailable. Check local maplibre-gl.js file.", 3500);
+    return;
+  }
+  if(!latestPosition){
+    showToast("Position not acquired yet", 2500);
+    return;
+  }
+  if(!mapInstance) return;
+  mapInstance.flyTo({
+    center: [latestPosition.longitude, latestPosition.latitude],
+    zoom: 15.2,
+    essential: true
+  });
+}
+
+function updateMapUserLocation(){
+  if(!mapInstance || typeof maplibregl === "undefined" || !latestPosition) return;
+  const lngLat = [latestPosition.longitude, latestPosition.latitude];
+  if(!userLocationMarker){
+    const elPulse = document.createElement("div");
+    elPulse.className = "user-marker-pulse";
+    elPulse.title = "Current User Location";
+    userLocationMarker = new maplibregl.Marker({element: elPulse})
+      .setLngLat(lngLat)
+      .addTo(mapInstance);
+  } else {
+    userLocationMarker.setLngLat(lngLat);
+  }
+}
+
+function refreshMapMarkers(){
+  if(!mapInstance || typeof maplibregl === "undefined") return;
+  mapMarkers.forEach(m => m.remove());
+  mapMarkers = [];
+
+  const projRecords = getRecords().filter(r => r.project === currentProject);
+  el("mapStatusPill").textContent = `${projRecords.length} record${projRecords.length===1?"":"s"}`;
+  el("mapProjectLabel").textContent = `Project: ${currentProject || "miscellaneous"}`;
+
+  projRecords.forEach(r => {
+    const lat = num(r.latitude);
+    const lon = num(r.longitude);
+    if(lat === null || lon === null) return;
+
+    const markerEl = document.createElement("div");
+    markerEl.className = "map-marker-pin";
+    const typeKey = (r.type || "other").toLowerCase();
+    markerEl.innerHTML = SYMBOL_SVGS[typeKey] || SYMBOL_SVGS.other;
+
+    const popupHTML = `
+      <div class="map-popup-title">${escapeHTML(r.type || "Artifact")}</div>
+      <div class="map-popup-meta">ID: ${escapeHTML(r["record.id"])}</div>
+      <div class="map-popup-meta">${escapeHTML(r["date.time"] || "")}</div>
+      <button class="map-popup-btn" onclick="openDetail('${escapeHTML(r["record.id"])}')">view record</button>
+    `;
+    const popup = new maplibregl.Popup({offset: 12, closeButton: true}).setHTML(popupHTML);
+
+    const marker = new maplibregl.Marker({element: markerEl})
+      .setLngLat([lon, lat])
+      .setPopup(popup)
+      .addTo(mapInstance);
+
+    mapMarkers.push(marker);
+  });
+}
+
 function showPage(n){
   closeNavMenu();
   closeLightbox();
@@ -1593,6 +1843,14 @@ function showPage(n){
   if(n==="review")renderReview();
   if(n==="settings")renderSettings();
   if(n==="relocate")setupRelocateView(relocateTargetRecord);
+  if(n==="map"){
+    if(!mapInstance) initMapLibre();
+    else {
+      refreshMapMarkers();
+      updateMapUserLocation();
+      setTimeout(()=>{ if(mapInstance) mapInstance.resize(); }, 150);
+    }
+  }
 }
 
 function renderSurvey(){
@@ -1628,6 +1886,9 @@ function bindEvents(){
         if(!readIdentityFromHomeIfVisible())return;
         enableHeading().catch(()=>{});
         showPage("survey");
+      }else if(target==="map"){
+        if(!readIdentityFromHomeIfVisible())return;
+        showPage("map");
       }else if(target==="review"){
         if(!readIdentityFromHomeIfVisible())return;
         showPage("review");
@@ -1694,6 +1955,12 @@ function bindEvents(){
   el("surveyExportDataBtn").addEventListener("click",exportProjectDataZip);
 
   el("backHomeFromReviewBtn").addEventListener("click",()=>showPage("survey"));
+  el("backFromMapBtn").addEventListener("click",()=>showPage("survey"));
+  el("recordsMapBtn").addEventListener("click",()=>showPage("map"));
+
+  el("mapBasemapToggleBtn").addEventListener("click", toggleMapBasemap);
+  el("mapCenterUserBtn").addEventListener("click", centerMapOnUser);
+
   el("backToRecordsBtn").addEventListener("click",()=>showPage("review"));
   el("backToDetailFromRelocateBtn").addEventListener("click",()=>{
     if(selectedRecord){
@@ -1784,7 +2051,7 @@ async function init(){
   bindEvents();
   renderTrackingButton();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1l PWA demo";
+    el("versionBadge").textContent="V1m PWA demo";
     startDemoHeading();
   }
   startGNSS();

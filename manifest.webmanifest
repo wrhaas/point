@@ -1,17 +1,23 @@
 {
-  "name": "Point",
+  "name": "Point V1m",
   "short_name": "Point",
-  "description": "Point: Open archaeology siteless survey App V1l by Forager Archaeology Lab.",
-  "id": "./",
+  "description": "Offline-capable archaeology siteless survey app for recording GNSS points, photos, tracking data, project exports, and map-based record review.",
+  "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui", "browser"],
-  "orientation": "portrait-primary",
+  "display_override": [
+    "standalone",
+    "fullscreen",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait",
   "background_color": "#11100d",
   "theme_color": "#11100d",
   "categories": [
     "education",
+    "navigation",
     "productivity",
     "utilities"
   ],
@@ -39,9 +45,35 @@
   ],
   "shortcuts": [
     {
-      "name": "Open Point",
-      "short_name": "Open",
-      "description": "Open Point survey app.",
+      "name": "Survey",
+      "short_name": "Survey",
+      "description": "Open Point and begin survey recording.",
+      "url": "./index.html",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Records",
+      "short_name": "Records",
+      "description": "Open Point to review project records.",
+      "url": "./index.html",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Map",
+      "short_name": "Map",
+      "description": "Open Point to view recorded survey objects on the project map.",
       "url": "./index.html",
       "icons": [
         {
