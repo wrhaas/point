@@ -1,9 +1,13 @@
-/* Point V1k PWA Service Worker
- * Offline app-shell cache for index.html, manifest, local JSZip dependency,
- * projectile-point branding assets, FAL logo, and PWA icons.
+/* Point V1l PWA Service Worker
+ * App: Point: Open archaeology siteless survey App
+ * Lab: Forager Archaeology Lab
+ * Purpose: Offline app-shell caching for index.html, manifest, local JSZip dependency,
+ * branding images, and PWA icons.
  */
 
-const CACHE_NAME = "point-v1k-pwa-cache-v1";
+const POINT_VERSION = "V1l";
+const CACHE_NAME = "point-v1l-app-shell";
+const RUNTIME_CACHE = "point-v1l-runtime";
 
 const APP_SHELL = [
   "./",
@@ -30,49 +34,71 @@ self.addEventListener("activate", event => {
     caches.keys().then(keys => {
       return Promise.all(
         keys
-          .filter(key => key !== CACHE_NAME)
+          .filter(key => key !== CACHE_NAME && key !== RUNTIME_CACHE)
           .map(key => caches.delete(key))
       );
     }).then(() => self.clients.claim())
   );
 });
 
+async function networkFirst(request) {
+  try {
+    const fresh = await fetch(request);
+    const cache = await caches.open(RUNTIME_CACHE);
+    cache.put(request, fresh.clone());
+    return fresh;
+  } catch (err) {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    return caches.match("./index.html");
+  }
+}
+
+async function cacheFirst(request) {
+  const cached = await caches.match(request);
+  if (cached) return cached;
+
+  const response = await fetch(request);
+  if (response && response.ok) {
+    const cache = await caches.open(RUNTIME_CACHE);
+    cache.put(request, response.clone());
+  }
+  return response;
+}
+
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
+  const request = event.request;
 
-  const requestURL = new URL(event.request.url);
+  if (request.method !== "GET") return;
 
-  // Only handle same-origin requests for this PWA shell.
-  if (requestURL.origin !== self.location.origin) return;
+  const url = new URL(request.url);
 
-  // Navigation requests: network first, cached index fallback.
-  if (event.request.mode === "navigate") {
-    event.respondWith(
-      fetch(event.request)
-        .then(response => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
-          return response;
-        })
-        .catch(() => caches.match("./index.html"))
-    );
+  // Only handle same-origin app assets. This avoids interfering with external links.
+  if (url.origin !== self.location.origin) return;
+
+  // Navigation requests should prefer the network, then fall back to cached index.html.
+  if (request.mode === "navigate") {
+    event.respondWith(networkFirst(request));
     return;
   }
 
-  // App shell/static assets: cache first, then network fallback.
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-
-      return fetch(event.request).then(response => {
-        if (!response || response.status !== 200 || response.type !== "basic") {
-          return response;
-        }
-
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
-        return response;
-      });
-    })
-  );
+  // App shell and static assets should load cache-first for offline reliability.
+  if (
+    url.pathname.endsWith("/") ||
+    url.pathname.endsWith("/index.html") ||
+    url.pathname.endsWith("/manifest.webmanifest") ||
+    url.pathname.endsWith("/jszip.min.js") ||
+    url.pathname.endsWith("/WMPcompass.png") ||
+    url.pathname.endsWith("/fal_logo.png") ||
+    url.pathname.includes("/icons/") ||
+    url.pathname.endsWith(".png") ||
+    url.pathname.endsWith(".webp") ||
+    url.pathname.endsWith(".jpg") ||
+    url.pathname.endsWith(".jpeg") ||
+    url.pathname.endsWith(".svg") ||
+    url.pathname.endsWith(".css") ||
+    url.pathname.endsWith(".js")
+  ) {
+    event.respondWith(cacheFirst(request));
+  }
 });

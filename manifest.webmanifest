@@ -1,18 +1,26 @@
 {
-  "name": "Point",
+  "name": "Point: Open archaeology siteless survey",
   "short_name": "Point",
-  "description": "Open archaeology siteless survey PWA for recording geolocated field observations, photos, and relocation targets.",
+  "description": "A mobile-first offline-capable archaeology siteless survey app from Forager Archaeology Lab.",
+  "id": "./?app=point-v1l",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
   "orientation": "portrait",
   "background_color": "#11100d",
   "theme_color": "#11100d",
   "categories": [
+    "education",
     "productivity",
-    "utilities",
-    "education"
+    "utilities"
   ],
+  "lang": "en-US",
+  "dir": "ltr",
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -37,7 +45,7 @@
     {
       "name": "Survey",
       "short_name": "Survey",
-      "description": "Open the Point survey screen.",
+      "description": "Open Point and begin recording survey observations.",
       "url": "./index.html#survey",
       "icons": [
         {
@@ -49,9 +57,22 @@
     },
     {
       "name": "Review Records",
-      "short_name": "Review",
-      "description": "Review saved Point records.",
+      "short_name": "Records",
+      "description": "Open Point and review saved observation records.",
       "url": "./index.html#review",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Import Project",
+      "short_name": "Import",
+      "description": "Open Point and import a native .point project file.",
+      "url": "./index.html#import",
       "icons": [
         {
           "src": "icons/icon-192.png",
@@ -63,7 +84,7 @@
     {
       "name": "Relocate",
       "short_name": "Relocate",
-      "description": "Open the relocation compass.",
+      "description": "Open Point relocation guidance.",
       "url": "./index.html#relocate",
       "icons": [
         {

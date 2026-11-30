@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1k PWA</title>
+<title>Point V1l PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -47,8 +47,11 @@ button{cursor:pointer;text-transform:lowercase}
 .button-row{display:flex;gap:10px;align-items:center}
 .button-row>*{flex:1}
 .survey-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.type-btn{min-height:84px;border:1px solid rgba(229,168,74,.55);border-radius:23px;background:linear-gradient(145deg,#8f622e,#784e20);color:#fff7e6;font-size:20px;font-weight:950;text-transform:lowercase;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.type-btn{min-height:84px;border:1px solid rgba(229,168,74,.55);border-radius:23px;background:linear-gradient(145deg,#8f622e,#784e20);color:#fff7e6;font-size:18px;font-weight:950;text-transform:lowercase;box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px}
 .type-btn:active{transform:scale(.98)}
+.type-btn-icon{display:flex;align-items:center;justify-content:center;width:32px;height:32px}
+.type-btn-icon svg{width:28px;height:28px;display:block}
+.type-btn-label{line-height:1}
 .status{margin-top:14px;padding:14px;border-radius:18px;background:#0d0b08;border:1px solid var(--line);font-family:var(--mono);font-size:12px;line-height:1.55}
 .good{color:var(--green)}
 .moderate{color:var(--yellow)}
@@ -117,7 +120,7 @@ button{cursor:pointer;text-transform:lowercase}
 .nav-dropdown-backdrop{position:fixed;inset:0;background:transparent;z-index:105;display:none}
 .nav-dropdown-backdrop.open{display:block}
 
-@media(max-width:380px){h1{font-size:40px}.type-btn{min-height:74px;font-size:18px}.page-logo{width:32px;height:50px}.tracking-disabled{font-size:13px}}
+@media(max-width:380px){h1{font-size:40px}.type-btn{min-height:74px;font-size:16px}.page-logo{width:32px;height:50px}.tracking-disabled{font-size:13px}}
 </style>
 </head>
 <body>
@@ -144,7 +147,7 @@ button{cursor:pointer;text-transform:lowercase}
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1k PWA</span>
+      <span id="versionBadge" class="pill neutral">V1l PWA</span>
       <button class="nav-menu-btn global-nav-toggle" aria-label="navigation menu">nav ▾</button>
     </div>
   </div>
@@ -157,6 +160,7 @@ button{cursor:pointer;text-transform:lowercase}
     <input id="newUsernameInput" placeholder="New username" style="display:none;margin-top:10px">
     <button id="startSurveyBtn" class="button full" style="margin-top:18px">survey</button>
     <button id="homeRecordsBtn" class="button nav-action-btn full" style="margin-top:10px">records</button>
+    <button id="homeImportProjectBtn" class="button nav-action-btn full" style="margin-top:10px">import project</button>
     <button id="homeSettingsBtn" class="button nav-action-btn full" style="margin-top:10px">settings</button>
     <p class="helper" style="margin-top:14px">Select a project and username. These values are attached to every saved point and tracking record.</p>
     <footer class="lab-footer">
@@ -176,7 +180,7 @@ button{cursor:pointer;text-transform:lowercase}
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
         <h1>Survey</h1>
-        <div class="subtitle" id="surveyContext">Survey — User</div>
+        <div class="subtitle" id="surveyContext">Project — User</div>
       </div>
     </div>
     <div class="topbar-actions">
@@ -185,14 +189,57 @@ button{cursor:pointer;text-transform:lowercase}
     </div>
   </div>
   <div class="survey-grid">
-    <button class="type-btn" data-type="lithic">lithic</button>
-    <button class="type-btn" data-type="ceramic">ceramic</button>
-    <button class="type-btn" data-type="faunal">faunal</button>
-    <button class="type-btn" data-type="metal">metal</button>
-    <button class="type-btn" data-type="groundstone">groundstone</button>
-    <button class="type-btn" data-type="TAR">tar</button>
-    <button class="type-btn" data-type="feature">feature</button>
-    <button class="type-btn" data-type="other">other</button>
+    <button class="type-btn" data-type="lithic">
+      <div class="type-btn-icon">
+        <svg viewBox="0 0 24 24"><polygon points="12,3 21,20 3,20" fill="#FFC107" stroke="#000" stroke-width="1.5"/></svg>
+      </div>
+      <span class="type-btn-label">lithic</span>
+    </button>
+    <button class="type-btn" data-type="ceramic">
+      <div class="type-btn-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#FF7043" stroke="#000" stroke-width="1.5"/></svg>
+      </div>
+      <span class="type-btn-label">ceramic</span>
+    </button>
+    <button class="type-btn" data-type="faunal">
+      <div class="type-btn-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="1.5" fill="#29B6F6" stroke="#000" stroke-width="1.5"/></svg>
+      </div>
+      <span class="type-btn-label">faunal</span>
+    </button>
+    <button class="type-btn" data-type="metal">
+      <div class="type-btn-icon">
+        <svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="1.5" fill="#B0BEC5" stroke="#000" stroke-width="1.5"/></svg>
+      </div>
+      <span class="type-btn-label">metal</span>
+    </button>
+    <button class="type-btn" data-type="groundstone">
+      <div class="type-btn-icon">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="6" fill="#26A69A" stroke="#000" stroke-width="1.5"/></svg>
+      </div>
+      <span class="type-btn-label">groundstone</span>
+    </button>
+    <button class="type-btn" data-type="TAR">
+      <div class="type-btn-icon">
+        <svg viewBox="0 0 24 24"><polygon points="12,3 21,12 12,21 3,12" fill="#AB47BC" stroke="#000" stroke-width="1.5"/></svg>
+      </div>
+      <span class="type-btn-label">tar</span>
+    </button>
+    <button class="type-btn" data-type="feature">
+      <div class="type-btn-icon">
+        <svg viewBox="0 0 24 24"><polygon points="12,3 21,9.5 17.5,20 6.5,20 3,9.5" fill="#66BB6A" stroke="#000" stroke-width="1.5"/></svg>
+      </div>
+      <span class="type-btn-label">feature</span>
+    </button>
+    <button class="type-btn" data-type="other">
+      <div class="type-btn-icon">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" fill="#221A12" stroke="#FF5252" stroke-width="1.5"/>
+          <text x="12" y="17" text-anchor="middle" font-size="15" font-weight="950" fill="#FF5252" font-family="sans-serif">?</text>
+        </svg>
+      </div>
+      <span class="type-btn-label">other</span>
+    </button>
   </div>
   <div class="button-row" style="margin-top:14px">
     <button id="reviewBtn" class="button nav-action-btn">records</button>
@@ -382,9 +429,10 @@ button{cursor:pointer;text-transform:lowercase}
 </div>
 
 <input id="photoInput" type="file" accept="image/*" capture="environment" style="display:none">
+<input id="importFileInput" type="file" accept=".point,.zip,application/json,application/zip" style="display:none">
 <script src="jszip.min.js"></script>
 <script>
-/* Point V1k PWA application logic */
+/* Point V1l PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -499,7 +547,7 @@ function buildProjectMetadataText(projName){
     deviceMakeModel:getDeviceMakeModel(),
     createdAtUTC:new Date().toISOString()
   };
-  return `Project Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
+  return `Point: Open archaeology siteless survey App V1l\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
 }
 
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
@@ -617,7 +665,9 @@ async function dbSavePhoto(p){
       try{ clean.preview = await fileToDataURL(clean.blob); }catch(err){}
     }
     delete clean.blob;
-    mem.push(clean);
+    const existingIdx = mem.findIndex(x=>String(x["photo.id"])===String(clean["photo.id"]));
+    if(existingIdx >= 0) mem[existingIdx] = clean;
+    else mem.push(clean);
     saveFallbackPhotos(mem);
   }
 }
@@ -666,6 +716,48 @@ async function buildProjectPhotosCSV(){
   return[h.join(","),...rows.map(p=>h.map(f=>csvText(p[f])).join(","))].join("\n");
 }
 
+/* Native Project File & ZIP Export */
+async function buildNativeProjectObject(){
+  const metaStore=getJSON(STORAGE.projectMeta,{});
+  const projectMeta=metaStore[currentProject]||{
+    projectName:currentProject,
+    deviceId:getDeviceId(),
+    deviceMakeModel:getDeviceMakeModel(),
+    createdAtUTC:new Date().toISOString()
+  };
+  const projRecords = getRecords().filter(r=>r.project===currentProject);
+  const projTracks = getTrackPoints().filter(p=>p.project===currentProject);
+  const ids = new Set(projRecords.map(r=>String(r["record.id"])));
+  const allPhotos = await dbGetPhotos();
+  const projPhotos = allPhotos.filter(p=>ids.has(String(p["record.id"])));
+
+  const serializablePhotos = await Promise.all(projPhotos.map(async p=>{
+    let previewData = p.preview;
+    if(!previewData && p.blob instanceof Blob){
+      try{ previewData = await fileToDataURL(p.blob); }catch(e){}
+    }
+    return {
+      "photo.id": p["photo.id"],
+      "record.id": p["record.id"],
+      "photo.file": p["photo.file"],
+      "date.time": p["date.time"],
+      notes: p.notes||"",
+      preview: previewData||""
+    };
+  }));
+
+  return {
+    pointVersion: "V1l",
+    format: "point-project-package",
+    exportDateUTC: new Date().toISOString(),
+    project: currentProject,
+    metadata: projectMeta,
+    records: projRecords,
+    trackPoints: projTracks,
+    photos: serializablePhotos
+  };
+}
+
 async function exportProjectDataZip(){
   if(!readIdentityFromHomeIfVisible())return;
   if(typeof JSZip==="undefined"){showToast("ZIP library unavailable.");return}
@@ -674,6 +766,11 @@ async function exportProjectDataZip(){
   zip.file("photos.csv",await buildProjectPhotosCSV());
   zip.file("tracking.csv",buildProjectTrackingCSV());
   zip.file("projectMetadata.txt",buildProjectMetadataText(currentProject));
+
+  // Also include the native format exchange file inside the zip and offer standalone export
+  const nativeObj = await buildNativeProjectObject();
+  zip.file(`${safeFilename(currentProject)}.point`, JSON.stringify(nativeObj, null, 2));
+
   const folder=zip.folder("photos");
   photos.forEach(p=>{const b=photoBlob(p);if(!b)return;const fn=String(p["photo.file"]||"").replace(/^photos\//,"").trim();if(fn)folder.file(fn,b)});
   const blob=await zip.generateAsync({type:"blob"}),url=URL.createObjectURL(blob),link=document.createElement("a");
@@ -682,13 +779,116 @@ async function exportProjectDataZip(){
   showToast("project data exported");
 }
 
+/* Native Project File Import */
+async function importProjectData(file){
+  if(!file)return;
+  try{
+    let projectPackage = null;
+    if(file.name.endsWith(".point") || file.name.endsWith(".json") || file.type==="application/json"){
+      const text = await file.text();
+      projectPackage = JSON.parse(text);
+    }else if(file.name.endsWith(".zip") || file.type==="application/zip"){
+      if(typeof JSZip==="undefined"){showToast("ZIP library required for import.");return;}
+      const zip = new JSZip();
+      const zipContent = await zip.loadAsync(file);
+      const pointFileKey = Object.keys(zipContent.files).find(k=>k.endsWith(".point"));
+      if(pointFileKey){
+        const text = await zipContent.files[pointFileKey].async("text");
+        projectPackage = JSON.parse(text);
+      }else{
+        showToast("No .point package found inside ZIP.",3000);
+        return;
+      }
+    }else{
+      try{
+        const text = await file.text();
+        projectPackage = JSON.parse(text);
+      }catch(e){
+        showToast("Unsupported import file format.",3000);
+        return;
+      }
+    }
+
+    if(!projectPackage || !projectPackage.project || !Array.isArray(projectPackage.records)){
+      showToast("Invalid project file structure.",3000);
+      return;
+    }
+
+    const impProj = String(projectPackage.project).trim();
+    // 1. Add project name to project list if not exists
+    const projects = getJSON(STORAGE.projects, ["miscellaneous"]);
+    if(!projects.includes(impProj)){
+      projects.push(impProj);
+      setJSON(STORAGE.projects, projects);
+    }
+
+    // 2. Merge Project Metadata
+    if(projectPackage.metadata){
+      const metaStore = getJSON(STORAGE.projectMeta, {});
+      metaStore[impProj] = projectPackage.metadata;
+      setJSON(STORAGE.projectMeta, metaStore);
+    }
+
+    // 3. Merge Records (replace by record.id or append)
+    const existingRecords = getRecords();
+    const recordMap = new Map();
+    existingRecords.forEach(r => recordMap.set(String(r["record.id"]), r));
+    (projectPackage.records||[]).forEach(r => recordMap.set(String(r["record.id"]), r));
+    saveRecords(Array.from(recordMap.values()));
+
+    // 4. Merge Tracking Points
+    if(Array.isArray(projectPackage.trackPoints)){
+      const existingTrack = getTrackPoints();
+      const trackSet = new Set(existingTrack.map(t => `${t.project}_${t["time.utc"]}`));
+      projectPackage.trackPoints.forEach(tp => {
+        const key = `${tp.project}_${tp["time.utc"]}`;
+        if(!trackSet.has(key)){
+          existingTrack.push(tp);
+          trackSet.add(key);
+        }
+      });
+      setJSON(STORAGE.track, existingTrack);
+    }
+
+    // 5. Restore Photos to IndexedDB & fallback
+    if(Array.isArray(projectPackage.photos)){
+      for(const p of projectPackage.photos){
+        let blob = null;
+        if(p.preview && p.preview.startsWith("data:")){
+          blob = dataURLToBlob(p.preview);
+        }
+        await dbSavePhoto({
+          "photo.id": p["photo.id"],
+          "record.id": p["record.id"],
+          "photo.file": p["photo.file"],
+          "date.time": p["date.time"],
+          notes: p.notes||"",
+          preview: p.preview||"",
+          blob: blob
+        });
+      }
+    }
+
+    // Select the imported project and refresh UI
+    currentProject = impProj;
+    const settings = getSettings();
+    settings.project = impProj;
+    saveSettings(settings);
+    renderOpening();
+    showToast(`Project '${impProj}' imported successfully!`, 3000);
+  }catch(err){
+    console.error("Import error:", err);
+    showToast("Failed to import project file.", 3500);
+  }
+}
+
 function latLonToUTM(lat,lon){const a=6378137,f=1/298.257223563,k0=.9996,e=Math.sqrt(f*(2-f)),zn=Math.floor((lon+180)/6)+1,lo=(zn-1)*6-180+3,lr=degToRad(lat),lor=degToRad(lon),lor0=degToRad(lo),eps=e*e/(1-e*e),N=a/Math.sqrt(1-e*e*Math.sin(lr)**2),T=Math.tan(lr)**2,C=eps*Math.cos(lr)**2,A=Math.cos(lr)*(lor-lor0),M=a*((1-e*e/4-3*e**4/64-5*e**6/256)*lr-(3*e*e/8+3*e**4/32+45*e**6/1024)*Math.sin(2*lr)+(15*e**4/256+45*e**6/1024)*Math.sin(4*lr)-(35*e**6/3072)*Math.sin(6*lr));const east=k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T**2+72*C-58*eps)*A**5/120)+500000;let north=k0*(M+N*Math.tan(lr)*(A**2/2+(5-T+9*C+4*C**2)*A**4/24+(61-58*T+T**2+600*C-330*eps)*A**6/720));const hemi=lat>=0?"N":"S";if(lat<0)north+=10000000;return{zone:`${zn}${hemi}`,east,north}}
 function haversineDistanceMeters(a,b,c,d){const R=6371000,p1=degToRad(a),p2=degToRad(c),dp=degToRad(c-a),dl=degToRad(d-b),x=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
 function bearingDegrees(a,b,c,d){const p1=degToRad(a),p2=degToRad(c),dl=degToRad(d-b),y=Math.sin(dl)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);return normalizeDegrees(radToDeg(Math.atan2(y,x)))}
 function metersToDisplay(m){return getSettings().units==="feet"?m*3.28084:m}
 function unitLabel(){return getSettings().units==="feet"?"ft":"m"}
-function fmtDist(v){const n=num(v);return n===null?"NA":`${metersToDisplay(n).toFixed(1)} ${unitLabel()}`}
-function formatRelocateErrorUnits(v){const n=num(v);return n===null?"unavailable":`${metersToDisplay(n).toFixed(1)} ${unitLabel()}`}
+function fmtDist(v){const n=num(v);return n===null?"NA":`${metersToDisplay(n).toFixed(1)}${unitLabel()}`}
+function formatRelocateErrorUnits(v){const n=num(v);return n===null?"unavailable":`${metersToDisplay(n).toFixed(1)}${unitLabel()}`}
 function qualityClass(e){if(e===null)return"neutral";if(e<=5)return"good";if(e<=10)return"moderate";return"poor"}
 function qualityLabel(e){if(e===null)return"Unavailable";if(e<=5)return"Good";if(e<=10)return"Moderate";return"Poor"}
 function fixIsFresh(p=latestPosition){return!!p&&(Date.now()-p.fixMs)<=MAX_FIX_AGE_MS}
@@ -705,7 +905,7 @@ function formatLatLonDegrees(lat, lon){
   const lonHemi = lon >= 0 ? "E" : "W";
   const absLat = Math.abs(lat).toFixed(6);
   const absLon = Math.abs(lon).toFixed(6);
-  return `${latHemi} ${absLat}°, ${lonHemi} ${absLon}°`;
+  return `${latHemi}${absLat}°, ${lonHemi}${absLon}°`;
 }
 
 function renderGNSS(){
@@ -716,7 +916,7 @@ function renderGNSS(){
   el("qualityPill").textContent=`${qualityLabel(p.GNSS_error_m)}${demo?" / Demo":""}${fresh?"":" / Stale"}`;
   
   let coordinateLine="";
-  const errPart=p.GNSS_error_m===null?"":` +/- ${metersToDisplay(p.GNSS_error_m).toFixed(1)} ${units}`;
+  const errPart=p.GNSS_error_m===null?"":` +/- ${metersToDisplay(p.GNSS_error_m).toFixed(1)}${units}`;
   
   if(settings.positionFormat==="polar"){
     const latLonText = formatLatLonDegrees(p.latitude, p.longitude);
@@ -724,7 +924,7 @@ function renderGNSS(){
   }else{
     const eVal=Math.round(p.UTM_east);
     const nVal=Math.round(p.UTM_north);
-    coordinateLine=`UTM ${p.UTM_zone}: <span class="utm-prominent">E ${eVal} ${units}, N ${nVal} ${units}</span>${errPart}`;
+    coordinateLine=`UTM ${p.UTM_zone}: <span class="utm-prominent">E${eVal}${units}, N${nVal}${units}</span>${errPart}`;
   }
 
   if(ro){
@@ -1047,7 +1247,8 @@ async function addPhotoFile(file){
   if(!selectedRecord||!file)return;
   try{
     const all=await dbGetPhotos();
-    const u=uniqueDateTimeId(new Set(all.map(p=>String(p["photo.id"]))));
+    const existingIds = new Set(all.map(p=>String(p["photo.id"])));
+    const u=uniqueDateTimeId(existingIds);
     const recordPhotos=all.filter(p=>String(p["record.id"])===String(selectedRecord["record.id"]));
     const seq=recordPhotos.length+1;
     const rawExt=file.name&&file.name.includes(".")?file.name.split(".").pop():((file.type||"image/jpeg").split("/")[1]||"jpg");
@@ -1146,7 +1347,7 @@ function showPage(n){
 }
 
 function renderSurvey(){
-  el("surveyContext").textContent=`Survey — ${currentUsername||"—"}`;
+  el("surveyContext").textContent=`${currentProject||"Project"} — ${currentUsername||"—"}`;
   renderTrackingButton();
   renderGNSS();
 }
@@ -1202,6 +1403,17 @@ function bindEvents(){
   el("homeRecordsBtn").addEventListener("click",()=>{
     if(!readIdentityFromHome())return;
     showPage("review");
+  });
+
+  el("homeImportProjectBtn").addEventListener("click",()=>{
+    el("importFileInput").click();
+  });
+
+  el("importFileInput").addEventListener("change",async e=>{
+    if(e.target.files && e.target.files[0]){
+      await importProjectData(e.target.files[0]);
+    }
+    e.target.value = "";
   });
 
   el("homeSettingsBtn").addEventListener("click",()=>{
@@ -1315,7 +1527,7 @@ async function init(){
   bindEvents();
   renderTrackingButton();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1k PWA demo";
+    el("versionBadge").textContent="V1l PWA demo";
     startDemoHeading();
   }
   startGNSS();
