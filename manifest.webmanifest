@@ -1,66 +1,20 @@
 {
-  "name": "Point V1n",
+  "id": "./",
+  "name": "Point — Open Archaeology Siteless Survey",
   "short_name": "Point",
-  "description": "Open archaeology siteless survey app for offline-first field recording.",
-  "id": "./?app=point-v1n",
+  "description": "Record archaeological survey observations, photos, and tracks, review project maps, and relocate recorded observations. Point V1o by the Forager Archaeology Lab.",
+  "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#14110d",
-  "theme_color": "#2a2118",
-  "categories": [
-    "productivity",
-    "utilities",
-    "education",
-    "navigation"
-  ],
+  "background_color": "#11100d",
+  "theme_color": "#11100d",
   "icons": [
     {
       "src": "icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Open Survey",
-      "short_name": "Survey",
-      "description": "Open Point and begin field survey recording.",
-      "url": "./index.html#survey",
-      "icons": [
-        {
-          "src": "icons/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "Review Records",
-      "short_name": "Records",
-      "description": "Open Point record review.",
-      "url": "./index.html#records",
-      "icons": [
-        {
-          "src": "icons/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
     }
   ]
 }
