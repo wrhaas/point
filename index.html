@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1o PWA</title>
+<title>Point V1p PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -15,7 +15,7 @@
 <style>
 :root{--bg:#11100d;--panel:#1d1913;--text:#f7ecd3;--muted:#b9aa8c;--line:rgba(247,236,211,.16);--ochre:#e5a84a;--green:#39d98a;--yellow:#ffd166;--red:#ff5b57;--radius:22px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0%,rgba(229,168,74,.18),transparent 32%),linear-gradient(160deg,#090806,var(--bg));color:var(--text);font-family:var(--sans)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0%,rgba(229,168,74,.18),transparent 32%),linear-gradient(160deg,#090806,var(--bg));color:var(--text);font-family:var(--sans);overscroll-behavior-y:none}
 .shell{width:min(480px,100%);margin:0 auto;min-height:100vh;padding:16px;padding-bottom:120px;position:relative}
 .page{display:none;animation:rise .16s ease-out}
 .page.active{display:block}
@@ -95,7 +95,7 @@ button{cursor:pointer;text-transform:lowercase}
 .compass-ring{width:220px;height:220px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,rgba(229,168,74,.18),rgba(0,0,0,.72) 62%),repeating-conic-gradient(rgba(255,255,255,.16) 0deg,rgba(255,255,255,.16) 2deg,transparent 2deg,transparent 15deg);border:2px solid rgba(229,168,74,.55);overflow:visible}
 .ahead-indicator{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:900;font-size:11px;color:var(--ochre);letter-spacing:1px;pointer-events:none;z-index:4}
 .compass-north-dial{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:3;transition:transform .18s ease-out}
-.dial-north-label{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:950;font-size:14px;color:var(--ochre);text-shadow:0 0 6px rgba(0,0,0,.9)}
+.dial-north-label{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:950;font-size:13px;color:var(--ochre);text-shadow:0 0 6px rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;line-height:1}
 .compass-needle-group{width:100%;height:100%;position:absolute;top:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:50% 50%;transition:transform .18s ease-out;pointer-events:none;z-index:2}
 .compass-arrow.point-pointer{width:92px;height:auto;display:block;transition:filter .18s ease-out;filter:drop-shadow(0 0 14px rgba(229,168,74,.28));user-select:none;pointer-events:none}
 .relocate-distance{text-align:center;font-size:44px;font-weight:950;letter-spacing:-.06em}
@@ -139,20 +139,19 @@ button{cursor:pointer;text-transform:lowercase}
 .lab-link:hover{text-decoration:underline}
 
 /* Global Bottom Navigation Bar */
-.bottom-nav-bar{position:fixed;bottom:0;left:0;right:0;height:64px;background:#14110c;border-top:1px solid rgba(229,168,74,.35);z-index:95;display:flex;justify-content:center;box-shadow:0 -4px 20px rgba(0,0,0,.65);backdrop-filter:blur(10px)}
-.bottom-nav-inner{width:min(480px,100%);display:flex;align-items:stretch;justify-content:space-around;padding:0 4px}
-.bottom-nav-btn{background:transparent;border:0;color:#c2b498;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1;cursor:pointer;padding:6px 2px;transition:color .15s,background .15s;border-radius:12px;margin:4px 1px}
+.bottom-nav-bar{position:fixed;bottom:0;left:0;right:0;height:64px;background:#14110c;border-top:1px solid rgba(229,168,74,.35);z-index:95;display:flex;justify-content:center}
+.bottom-nav-inner{width:min(480px,100%);display:flex;height:100%;align-items:stretch}
+.bottom-nav-btn{flex:1;background:transparent;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 0;cursor:pointer;transition:color .15s,background .15s;text-transform:lowercase;user-select:none;-webkit-tap-highlight-color:transparent}
 .bottom-nav-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.bottom-nav-btn span{font-size:10px;font-weight:850;letter-spacing:.02em;text-transform:lowercase;display:none}
-.bottom-nav-btn:hover{color:var(--ochre)}
-.bottom-nav-btn:active{transform:scale(.94)}
-.bottom-nav-btn.active{color:var(--ochre);background:rgba(229,168,74,.12)}
+.bottom-nav-btn span{font-size:10px;font-weight:800;letter-spacing:.02em}
+.bottom-nav-btn.active{color:var(--ochre);background:rgba(229,168,74,.08)}
+.bottom-nav-btn:active{color:#fff;background:rgba(229,168,74,.15)}
 
 @media(max-width:380px){h1{font-size:40px}.type-btn{min-height:74px;font-size:16px}.page-logo{width:32px;height:50px}.tracking-disabled{font-size:13px}}
 </style>
 </head>
 <body>
-<div class="shell">
+<div class="shell" id="appShell">
 
 <!-- Home Page -->
 <section id="homePage" class="page active">
@@ -165,7 +164,7 @@ button{cursor:pointer;text-transform:lowercase}
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1o PWA</span>
+      <span id="versionBadge" class="pill neutral">V1p PWA</span>
     </div>
   </div>
   <div class="card">
@@ -178,13 +177,11 @@ button{cursor:pointer;text-transform:lowercase}
     
     <div class="home-btn-grid">
       <button id="startSurveyBtn" class="button span-2">survey</button>
-      <button id="homeRecordsBtn" class="button nav-action-btn">records</button>
-      <button id="homeMapBtn" class="button nav-action-btn">map</button>
       <button id="homeExportBtn" class="button nav-action-btn">export data</button>
       <button id="homeImportBtn" class="button nav-action-btn">import project</button>
     </div>
     
-    <p class="helper" style="margin-top:14px">Select a project and username. These values are attached to every saved point and tracking record.</p>
+    <p class="helper" style="margin-top:16px;line-height:1.5">Select a project and username to start your survey. Be sure to export your survey data regularly to avoid data loss.</p>
     <footer class="lab-footer">
       <a href="https://www.foragerarchaeology.org" target="_blank" rel="noopener noreferrer" class="lab-logo-link">
         <img src="fal_logo.png" alt="forager archaeology lab logo" class="lab-logo">
@@ -280,9 +277,7 @@ button{cursor:pointer;text-transform:lowercase}
         <div class="subtitle" id="mapProjectLabel">Project Map</div>
       </div>
     </div>
-    <div class="topbar-actions">
-      <button id="backFromMapBtn" class="button nav-action-btn">back</button>
-    </div>
+    <div class="topbar-actions"></div>
   </div>
   <div id="mapContainerWrapper">
     <div id="mapView"></div>
@@ -304,9 +299,7 @@ button{cursor:pointer;text-transform:lowercase}
         <div class="subtitle" id="reviewProjectLabel">Project</div>
       </div>
     </div>
-    <div class="topbar-actions">
-      <button id="backHomeFromReviewBtn" class="button nav-action-btn">back</button>
-    </div>
+    <div class="topbar-actions"></div>
   </div>
   <div class="card">
     <label for="recordSearchInput">Search</label>
@@ -365,13 +358,21 @@ button{cursor:pointer;text-transform:lowercase}
   <div class="card">
     <div class="field-row"><span>Record ID</span><span id="relocateRecordId">—</span></div>
     <div class="field-row"><span>Type</span><span id="relocateType">—</span></div>
+    <div class="field-row"><span>Notes</span><span id="relocateNotes">—</span></div>
     <div class="field-row"><span>Target GNSS error</span><span id="relocateTargetError">—</span></div>
     <div class="field-row"><span>Current GNSS error</span><span id="relocateCurrentError">—</span></div>
     <div class="compass-wrap">
       <div class="compass-ring">
         <div class="ahead-indicator">AHEAD</div>
         <div id="compassNorthDial" class="compass-north-dial">
-          <div class="dial-north-label">N</div>
+          <div id="compassTrueNorthMarker" class="dial-north-label">
+            <span style="font-size:11px;letter-spacing:1px;font-weight:950;color:var(--ochre)">TN</span>
+            <span style="font-size:14px;color:var(--ochre)">▲</span>
+          </div>
+          <div id="compassMagNorthMarker" class="dial-north-label" style="display:none;">
+            <span style="font-size:11px;letter-spacing:1px;font-weight:950;color:#56B4E9">MN</span>
+            <span style="font-size:14px;color:#56B4E9">▲</span>
+          </div>
         </div>
         <div id="compassNeedleGroup" class="compass-needle-group">
           <img id="compassArrow" class="compass-arrow point-pointer" src="WMPcompass.png" alt="projectile point relocation pointer">
@@ -386,8 +387,10 @@ button{cursor:pointer;text-transform:lowercase}
     <div style="margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);">
       <div class="field-row"><span>App open latitude</span><span id="relocateInitLat">acquiring...</span></div>
       <div class="field-row"><span>App open longitude</span><span id="relocateInitLon">acquiring...</span></div>
+      <div class="field-row"><span>App open GNSS error</span><span id="relocateInitError">acquiring...</span></div>
       <div class="field-row"><span>Declination</span><span id="relocateDeclinationVal">calculating...</span></div>
-      <div id="relocateDeclinationMsg" class="helper" style="margin-top:6px;font-size:11px;font-family:var(--mono);"></div>
+      <div id="relocateDeclinationSource" class="field-row"><span>Declination source</span><span id="relocateDeclinationSourceVal">—</span></div>
+      <div id="relocateDeclinationMsg" class="helper" style="margin-top:6px;font-size:11px;font-family:var(--mono);color:var(--red);"></div>
     </div>
   </div>
 </section>
@@ -431,7 +434,6 @@ button{cursor:pointer;text-transform:lowercase}
 </div>
 <div id="recordsStickyFooter" class="sticky-bottom-bar" style="display:none">
   <div class="shell-inner" style="display:flex;flex-direction:column;gap:8px">
-    <button id="recordsMapBtn" class="button nav-action-btn full">map</button>
     <button id="recordsExportDataBtn" class="button nav-action-btn full">export data</button>
   </div>
 </div>
@@ -533,7 +535,7 @@ button{cursor:pointer;text-transform:lowercase}
   }
 </script>
 <script>
-/* Point V1o PWA application logic */
+/* Point V1p PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -552,6 +554,7 @@ const MAX_FIX_AGE_MS = 10000, TRACK_INTERVAL_MS = 5000, LOW_ACCURACY_M = 5;
 const DEFAULT_RELOCATE_TARGET = {
   "record.id": "Poverty Point",
   type: "forager mound site, 3500 BP",
+  notes: "Type site of Poverty Point culture, ~3500 BP",
   latitude: 32.63635086180879,
   longitude: -91.40349117418926,
   "error.m": "NA",
@@ -568,10 +571,12 @@ let wakeLock = null;
 let currentRecordPhotos = [];
 let currentPhotoIndex = 0;
 let touchStartX = 0, touchEndX = 0;
+let globalTouchStartX = 0, globalTouchStartY = 0, globalTouchEndX = 0, globalTouchEndY = 0;
 
 /* Startup Position & Geomagnetic Declination State */
 let startupPosition = null;
 let startupDeclination = null;
+let startupDeclinationSource = "";
 let startupDeclinationMsg = "";
 let declinationCalculationStarted = false;
 
@@ -657,13 +662,53 @@ const SYMBOL_SVGS = {
 const pages = {
   home: document.getElementById("homePage"),
   survey: document.getElementById("surveyPage"),
-  map: document.getElementById("mapPage"),
   review: document.getElementById("reviewPage"),
+  map: document.getElementById("mapPage"),
   detail: document.getElementById("detailPage"),
   relocate: document.getElementById("relocatePage"),
   settings: document.getElementById("settingsPage")
 };
 const el = id => document.getElementById(id);
+
+const PAGE_ORDER = ["home", "survey", "review", "map", "relocate", "settings"];
+
+function getCurrentActivePageKey(){
+  for(const k of PAGE_ORDER){
+    if(pages[k] && pages[k].classList.contains("active")) return k;
+  }
+  if(pages.detail && pages.detail.classList.contains("active")) return "detail";
+  return "home";
+}
+
+function navigateRelativePage(direction){
+  const cur = getCurrentActivePageKey();
+  if(cur === "detail"){
+    if(direction === "right") showPage("review");
+    return;
+  }
+  const idx = PAGE_ORDER.indexOf(cur);
+  if(idx === -1) return;
+  if(direction === "left"){
+    if(idx < PAGE_ORDER.length - 1){
+      const nextKey = PAGE_ORDER[idx + 1];
+      if(nextKey === "survey" || nextKey === "review" || nextKey === "map" || nextKey === "relocate"){
+        if(!readIdentityFromHomeIfVisible()) return;
+      }
+      if(nextKey === "survey" || nextKey === "relocate"){
+        enableHeading().catch(()=>{});
+      }
+      showPage(nextKey);
+    }
+  } else if(direction === "right"){
+    if(idx > 0){
+      const prevKey = PAGE_ORDER[idx - 1];
+      if(prevKey === "survey" || prevKey === "relocate"){
+        enableHeading().catch(()=>{});
+      }
+      showPage(prevKey);
+    }
+  }
+}
 
 function isMiscellaneousProject(p = currentProject){
   return String(p || "").trim().toLowerCase() === "miscellaneous";
@@ -709,7 +754,7 @@ function onRealPosition(pos){
   latestPosition=buildPosition(c.latitude,c.longitude,num(c.altitude),num(c.accuracy),SRC_REAL,pos.timestamp);
   
   if(!startupPosition){
-    startupPosition = { latitude: c.latitude, longitude: c.longitude };
+    startupPosition = { latitude: c.latitude, longitude: c.longitude, GNSS_error_m: num(c.accuracy) };
     fetchStartupDeclination(c.latitude, c.longitude);
   }
   
@@ -726,9 +771,10 @@ function startSimulatedGNSS(){
   const tickCallback=()=>{
     t++;
     const lat=35.123456+Math.sin(t/18)*.00009,lon=-106.123456+Math.cos(t/21)*.00009;
-    latestPosition=buildPosition(lat,lon,1584.2+Math.sin(t/10),3+Math.abs(Math.sin(t/7))*8,SRC_SIM,Date.now());
+    const err=3+Math.abs(Math.sin(t/7))*8;
+    latestPosition=buildPosition(lat,lon,1584.2+Math.sin(t/10),err,SRC_SIM,Date.now());
     if(!startupPosition){
-      startupPosition = { latitude: lat, longitude: lon };
+      startupPosition = { latitude: lat, longitude: lon, GNSS_error_m: err };
       fetchStartupDeclination(lat, lon);
     }
     renderGNSS();
@@ -767,7 +813,8 @@ async function fetchStartupDeclination(lat, lon){
     if(decVal !== null && Number.isFinite(decVal)){
       startupDeclination = decVal;
       setJSON(STORAGE.lastDeclination, decVal);
-      startupDeclinationMsg = `NOAA WMM Model: ${decVal >= 0 ? "+" : ""}${decVal.toFixed(2)}°`;
+      startupDeclinationSource = "NOAA WMM Model";
+      startupDeclinationMsg = "";
     } else {
       throw new Error("Invalid declination data payload");
     }
@@ -776,43 +823,42 @@ async function fetchStartupDeclination(lat, lon){
     const cached = getJSON(STORAGE.lastDeclination, null);
     if(cached !== null && Number.isFinite(Number(cached))){
       startupDeclination = Number(cached);
-      startupDeclinationMsg = `(Using cached declination: ${startupDeclination >= 0 ? "+" : ""}${startupDeclination.toFixed(2)}°)`;
+      startupDeclinationSource = "Last cached calculation";
+      startupDeclinationMsg = "";
     } else {
       startupDeclination = null;
+      startupDeclinationSource = "NA";
       startupDeclinationMsg = "declination could not be determined.";
     }
   }
   updateRelocateStartupDisplay();
+  updateRelocateDisplay();
 }
 
 function updateRelocateStartupDisplay(){
   const latEl = el("relocateInitLat");
   const lonEl = el("relocateInitLon");
+  const errEl = el("relocateInitError");
   const decValEl = el("relocateDeclinationVal");
+  const decSrcEl = el("relocateDeclinationSourceVal");
   const decMsgEl = el("relocateDeclinationMsg");
 
   if(startupPosition){
     if(latEl) latEl.textContent = `${startupPosition.latitude.toFixed(6)}°`;
     if(lonEl) lonEl.textContent = `${startupPosition.longitude.toFixed(6)}°`;
-  } else {
-    if(latEl) latEl.textContent = "acquiring position...";
-    if(lonEl) lonEl.textContent = "acquiring position...";
+    if(errEl) errEl.textContent = formatRelocateErrorUnits(startupPosition.GNSS_error_m);
   }
 
   if(startupDeclination !== null){
-    const dStr = `${startupDeclination >= 0 ? "+" : ""}${startupDeclination.toFixed(2)}° (${startupDeclination >= 0 ? "E" : "W"})`;
-    if(decValEl) decValEl.textContent = dStr;
-  } else if(!startupPosition){
-    if(decValEl) decValEl.textContent = "waiting for position...";
-  } else if(startupDeclinationMsg === "declination could not be determined."){
+    const d = startupDeclination;
+    const dir = d >= 0 ? "E" : "W";
+    if(decValEl) decValEl.textContent = `${Math.abs(d).toFixed(2)}° ${dir} (${d >= 0 ? "+" : ""}${d.toFixed(2)}°)`;
+    if(decSrcEl) decSrcEl.textContent = startupDeclinationSource || "NOAA WMM Model";
+    if(decMsgEl) decMsgEl.textContent = "";
+  } else if(declinationCalculationStarted){
     if(decValEl) decValEl.textContent = "NA";
-  } else {
-    if(decValEl) decValEl.textContent = "calculating...";
-  }
-
-  if(decMsgEl){
-    decMsgEl.textContent = startupDeclinationMsg;
-    decMsgEl.style.color = startupDeclinationMsg === "declination could not be determined." ? "var(--red)" : "var(--muted)";
+    if(decSrcEl) decSrcEl.textContent = startupDeclinationSource || "NA";
+    if(decMsgEl) decMsgEl.textContent = startupDeclinationMsg || "declination could not be determined.";
   }
 }
 
@@ -857,7 +903,7 @@ function renderGNSS(){
 
   if(ro){
     ro.className=`status ${cls}`;
-    ro.innerHTML=`${coordinateLine}<br>ellipsoidHt: ${fmtDist(p.ellipsoidHt)}${gnssMessage?"<br>"+escapeHTML(gnssMessage):""}`;
+    ro.innerHTML=`${coordinateLine}<br>elevation: ${fmtDist(p.ellipsoidHt)} (ellipsoid height)${gnssMessage?"<br>"+escapeHTML(gnssMessage):""}`;
   }
   updateRelocateDisplay();
 }
@@ -915,7 +961,7 @@ function buildProjectMetadataText(projName){
     deviceMakeModel:getDeviceMakeModel(),
     createdAtUTC:new Date().toISOString()
   };
-  return `Point: Open archaeology siteless survey App V1o\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
+  return `Point: Open archaeology siteless survey App V1p\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
 }
 
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
@@ -1339,7 +1385,7 @@ async function buildNativePointZipBlob(){
   const manifest = {
     format: "point-zip-bundle",
     app: "Point",
-    version: "V1o",
+    version: "V1p",
     exportedAtUTC: new Date().toISOString(),
     project: currentProject,
     metadata: metadata,
@@ -1593,7 +1639,7 @@ async function renderDetail(){
     <div class="field-row"><span>Latitude</span><span>${Number(r.latitude).toFixed(6)}</span></div>
     <div class="field-row"><span>Longitude</span><span>${Number(r.longitude).toFixed(6)}</span></div>
     <div class="field-row"><span>UTM</span><span>${escapeHTML(r["UTM.zone"])} ${Number(r["UTM.east"]).toFixed(1)} E / ${Number(r["UTM.north"]).toFixed(1)} N</span></div>
-    <div class="field-row"><span>ellipsoidHt</span><span>${m(recordField(r,"ellipsoidHt"))}</span></div>
+    <div class="field-row"><span>elevation</span><span>${m(recordField(r,"ellipsoidHt"))} (ellipsoid height)</span></div>
     <div class="field-row"><span>error.m</span><span>${m(recordField(r,"error.m"))}</span></div>
     <div class="field-row"><span>positionSource</span><span>${escapeHTML(recordField(r,"positionSource"))}</span></div>
     <label for="detailNotes">Notes</label>
@@ -1725,6 +1771,7 @@ function setupRelocateView(target){
   relocateTargetRecord=target||{...DEFAULT_RELOCATE_TARGET};
   el("relocateRecordId").textContent=relocateTargetRecord["record.id"]||"—";
   el("relocateType").textContent=relocateTargetRecord.type||"—";
+  el("relocateNotes").textContent=relocateTargetRecord.notes||"—";
   el("relocateTargetError").textContent=formatRelocateErrorUnits(targetError(relocateTargetRecord));
   updateRelocateDisplay();
   updateRelocateStartupDisplay();
@@ -1779,7 +1826,21 @@ function updateRelocateDisplay(){
   if(!relocateTargetRecord)setupRelocateView(DEFAULT_RELOCATE_TARGET);
   el("relocateRecordId").textContent = relocateTargetRecord["record.id"] || "—";
   el("relocateType").textContent = relocateTargetRecord.type || "—";
+  el("relocateNotes").textContent = relocateTargetRecord.notes || "—";
   el("relocateTargetError").textContent = formatRelocateErrorUnits(targetError(relocateTargetRecord));
+
+  // Magnetic North Marker positioning on dial relative to True North (0deg dial position)
+  const magMarker = el("compassMagNorthMarker");
+  if(magMarker){
+    if(startupDeclination !== null && Number.isFinite(startupDeclination)){
+      magMarker.style.display = "flex";
+      // Magnetic North is offset from True North by -declination on the compass circle
+      const magOffset = -startupDeclination;
+      magMarker.style.transform = `translateX(-50%) rotate(${magOffset}deg) translateY(-85px) rotate(${-magOffset}deg)`;
+    } else {
+      magMarker.style.display = "none";
+    }
+  }
 
   if(!latestPosition)return;
   const t=relocateTargetRecord,p=latestPosition,tLat=Number(t.latitude),tLon=Number(t.longitude);
@@ -2005,16 +2066,6 @@ function bindEvents(){
     showPage("survey");
   });
 
-  el("homeRecordsBtn").addEventListener("click",()=>{
-    if(!readIdentityFromHome())return;
-    showPage("review");
-  });
-
-  el("homeMapBtn").addEventListener("click",()=>{
-    if(!readIdentityFromHome())return;
-    showPage("map");
-  });
-
   el("homeExportBtn").addEventListener("click",exportProjectDataZip);
 
   el("homeImportBtn").addEventListener("click",()=>{
@@ -2057,10 +2108,6 @@ function bindEvents(){
   el("surveyHomeBtn").addEventListener("click",()=>showPage("home"));
   el("surveyExportDataBtn").addEventListener("click",exportProjectDataZip);
 
-  el("backHomeFromReviewBtn").addEventListener("click",()=>showPage("survey"));
-  el("backFromMapBtn").addEventListener("click",()=>showPage("survey"));
-  el("recordsMapBtn").addEventListener("click",()=>showPage("map"));
-
   el("mapBasemapToggleBtn").addEventListener("click", toggleMapBasemap);
   el("mapCenterUserBtn").addEventListener("click", centerMapOnUser);
 
@@ -2102,16 +2149,54 @@ function bindEvents(){
   }, {passive:true});
   stage.addEventListener("touchend", e => {
     touchEndX = e.changedTouches[0].screenX;
-    handleSwipe();
+    handleLightboxSwipe();
   }, {passive:true});
 
-  function handleSwipe(){
+  function handleLightboxSwipe(){
     const diff = touchEndX - touchStartX;
     if(Math.abs(diff) > 40){
       if(diff < 0) lightboxNext();
       else lightboxPrev();
     }
   }
+
+  /* Global Page Swipe Gesture Bindings */
+  window.addEventListener("touchstart", e => {
+    if(e.touches && e.touches.length === 1){
+      globalTouchStartX = e.touches[0].clientX;
+      globalTouchStartY = e.touches[0].clientY;
+      globalTouchEndX = globalTouchStartX;
+      globalTouchEndY = globalTouchStartY;
+    }
+  }, {passive:true});
+
+  window.addEventListener("touchmove", e => {
+    if(e.touches && e.touches.length === 1){
+      globalTouchEndX = e.touches[0].clientX;
+      globalTouchEndY = e.touches[0].clientY;
+    }
+  }, {passive:true});
+
+  window.addEventListener("touchend", e => {
+    // Ignore swipe events inside active modals or interactive map view
+    if(el("lightboxModal").classList.contains("active") || el("deleteRecordModal").classList.contains("active") || el("lowAccuracyModal").classList.contains("active")) return;
+    
+    // Check if touch target is inside map container (allow map panning without changing pages)
+    if(e.target && e.target.closest("#mapContainerWrapper")) return;
+
+    const diffX = globalTouchEndX - globalTouchStartX;
+    const diffY = globalTouchEndY - globalTouchStartY;
+
+    if(Math.abs(diffX) > 60 && Math.abs(diffX) > 1.4 * Math.abs(diffY)){
+      if(diffX < 0){
+        // Swiped Left -> Move forward in page order
+        navigateRelativePage("left");
+      } else {
+        // Swiped Right -> Move backward in page order
+        navigateRelativePage("right");
+      }
+    }
+  }, {passive:true});
 
   el("recordSearchInput").addEventListener("input",renderReview);
   el("recordTypeFilter").addEventListener("change",renderReview);
@@ -2308,7 +2393,7 @@ async function init(){
   bindEvents();
   renderTrackingButton();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1o PWA demo";
+    el("versionBadge").textContent="V1p PWA demo";
     startDemoHeading();
   }
   startGNSS();

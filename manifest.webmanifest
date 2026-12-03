@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Point — Open Archaeology Siteless Survey",
+  "name": "Point — Open archaeology siteless survey",
   "short_name": "Point",
-  "description": "Record archaeological survey observations, photos, and tracks, review project maps, and relocate recorded observations. Point V1o by the Forager Archaeology Lab.",
+  "description": "Point V1p: archaeological siteless survey recording, project maps, photographs, and relocation tools.",
   "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
@@ -11,10 +11,22 @@
   "theme_color": "#11100d",
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "./icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
