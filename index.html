@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1p PWA</title>
+<title>Point V1q PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -30,7 +30,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0%,rgba(
 .page-title-block{min-width:0}
 h1{margin:0;font-size:44px;line-height:.9;letter-spacing:-.08em;font-weight:950}
 h2,h3{margin-top:0}
-.subtitle{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+.subtitle{color:var(--muted);font-size:12px;text-transform:lowercase;letter-spacing:.04em;margin-top:4px;font-family:var(--mono);word-break:break-all}
 .topbar-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .card,.record-card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015)),var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
 .record-card{cursor:pointer}
@@ -64,15 +64,16 @@ button{cursor:pointer;text-transform:lowercase}
 .neutral{color:var(--muted)}
 .utm-prominent{font-size:17px;font-weight:900;letter-spacing:.02em;display:inline-block;margin:2px 0;color:inherit}
 .pill{display:inline-flex;border-radius:999px;padding:6px 10px;font-family:var(--mono);font-size:11px;border:1px solid var(--line);background:#0d0b08;white-space:nowrap}
-.field-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed rgba(247,236,211,.12);font-size:13px}
+.field-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid rgba(247,236,211,.08);font-size:14px}
+.field-row:last-child{border-bottom:0}
 .field-row span:first-child{color:var(--muted)}
-.field-row span:last-child{text-align:right;font-family:var(--mono)}
-.helper{color:var(--muted);font-size:13px;line-height:1.45}
-.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}
-.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:var(--ochre);color:#15100a;font-weight:950;border-radius:999px;padding:12px 18px;opacity:0;pointer-events:none;transition:.2s;z-index:120;max-width:92vw;text-align:center}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;padding:18px;place-items:center}
-.modal.active{display:grid}
+.field-row span:last-child{font-family:var(--mono);text-align:right}
+.helper{font-size:12px;color:var(--muted);line-height:1.45}
+.empty{text-align:center;padding:28px 12px;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#201a12;border:1px solid var(--ochre);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:110}
+.toast.show{opacity:1}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal.active{display:flex}
 .modal-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px}
 .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
 .photo-thumb{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:#0d0b08;display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:11px;text-align:center;cursor:pointer;transition:border-color .15s}
@@ -95,7 +96,9 @@ button{cursor:pointer;text-transform:lowercase}
 .compass-ring{width:220px;height:220px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,rgba(229,168,74,.18),rgba(0,0,0,.72) 62%),repeating-conic-gradient(rgba(255,255,255,.16) 0deg,rgba(255,255,255,.16) 2deg,transparent 2deg,transparent 15deg);border:2px solid rgba(229,168,74,.55);overflow:visible}
 .ahead-indicator{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:900;font-size:11px;color:var(--ochre);letter-spacing:1px;pointer-events:none;z-index:4}
 .compass-north-dial{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:3;transition:transform .18s ease-out}
-.dial-north-label{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:950;font-size:13px;color:var(--ochre);text-shadow:0 0 6px rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;line-height:1}
+.dial-tn-label{position:absolute;top:20px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:950;font-size:12px;color:var(--ochre);text-shadow:0 0 6px rgba(0,0,0,.9);line-height:1}
+.dial-mn-track{position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.dial-mn-label{position:absolute;top:44px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:950;font-size:11px;color:#56B4E9;text-shadow:0 0 6px rgba(0,0,0,.9);line-height:1}
 .compass-needle-group{width:100%;height:100%;position:absolute;top:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:50% 50%;transition:transform .18s ease-out;pointer-events:none;z-index:2}
 .compass-arrow.point-pointer{width:92px;height:auto;display:block;transition:filter .18s ease-out;filter:drop-shadow(0 0 14px rgba(229,168,74,.28));user-select:none;pointer-events:none}
 .relocate-distance{text-align:center;font-size:44px;font-weight:950;letter-spacing:-.06em}
@@ -112,13 +115,9 @@ button{cursor:pointer;text-transform:lowercase}
 .map-marker-pin:hover,.map-marker-pin:active{transform:translate(-50%, -50%) scale(1.35);z-index:20}
 .user-marker-pulse{width:16px;height:16px;border-radius:50%;background:#39d98a;border:2.5px solid #ffffff;box-shadow:0 0 0 rgba(57,217,138,.6);animation:userPulse 1.8s infinite;transform:translate(-50%,-50%)}
 @keyframes userPulse{0%{box-shadow:0 0 0 0 rgba(57,217,138,.7)}70%{box-shadow:0 0 0 14px rgba(57,217,138,0)}100%{box-shadow:0 0 0 0 rgba(57,217,138,0)}}
-.maplibregl-popup-content{background:#1d1913!important;color:var(--text)!important;border:1px solid var(--ochre)!important;border-radius:14px!important;padding:12px 14px!important;font-family:var(--sans)!important;box-shadow:0 8px 24px rgba(0,0,0,.7)!important}
-.maplibregl-popup-anchor-top .maplibregl-popup-tip{border-bottom-color:#1d1913!important}
-.maplibregl-popup-anchor-bottom .maplibregl-popup-tip{border-top-color:#1d1913!important}
-.maplibregl-popup-anchor-left .maplibregl-popup-tip{border-right-color:#1d1913!important}
-.maplibregl-popup-anchor-right .maplibregl-popup-tip{border-left-color:#1d1913!important}
-.maplibregl-popup-close-button{color:var(--ochre)!important;font-size:18px!important;padding:4px 8px!important}
-.map-popup-title{font-size:15px;font-weight:900;margin-bottom:4px;color:var(--ochre)}
+.maplibregl-popup-content{background:#1d1913 !important;color:var(--text) !important;border:1px solid var(--line) !important;border-radius:16px !important;padding:12px 14px !important;box-shadow:0 8px 24px rgba(0,0,0,.8) !important}
+.maplibregl-popup-tip{border-top-color:#1d1913 !important}
+.map-popup-title{font-weight:950;font-size:15px;text-transform:lowercase;color:var(--ochre);margin-bottom:4px}
 .map-popup-meta{font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:8px}
 .map-popup-btn{background:#352a1b;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:900;font-size:12px;width:100%;text-align:center;cursor:pointer}
 
@@ -164,7 +163,7 @@ button{cursor:pointer;text-transform:lowercase}
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1p PWA</span>
+      <span id="versionBadge" class="pill neutral">V1q PWA</span>
     </div>
   </div>
   <div class="card">
@@ -174,17 +173,16 @@ button{cursor:pointer;text-transform:lowercase}
     <label for="usernameSelect">Username</label>
     <select id="usernameSelect"></select>
     <input id="newUsernameInput" placeholder="New username" style="display:none;margin-top:10px">
-    
     <div class="home-btn-grid">
-      <button id="startSurveyBtn" class="button span-2">survey</button>
+      <button id="startSurveyBtn" class="button">survey</button>
+      <button id="homeDeleteProjectBtn" class="button danger-btn">delete project</button>
       <button id="homeExportBtn" class="button nav-action-btn">export data</button>
       <button id="homeImportBtn" class="button nav-action-btn">import project</button>
     </div>
-    
-    <p class="helper" style="margin-top:16px;line-height:1.5">Select a project and username to start your survey. Be sure to export your survey data regularly to avoid data loss.</p>
+    <p class="helper" style="margin-top:14px">Select a project and username to start your survey. Be sure to export your survey data regularly to avoid data loss.</p>
     <footer class="lab-footer">
       <a href="https://www.foragerarchaeology.org" target="_blank" rel="noopener noreferrer" class="lab-logo-link">
-        <img src="fal_logo.png" alt="forager archaeology lab logo" class="lab-logo">
+        <img src="fal_logo.png" alt="Forager Archaeology Lab Logo" class="lab-logo">
       </a>
       <div class="lab-name">Forager Archaeology Lab</div>
       <a href="https://www.foragerarchaeology.org" target="_blank" rel="noopener noreferrer" class="lab-link">www.foragerarchaeology.org</a>
@@ -199,7 +197,7 @@ button{cursor:pointer;text-transform:lowercase}
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
         <h1>Survey</h1>
-        <div class="subtitle" id="surveyContext">Survey</div>
+        <div class="subtitle global-page-subtitle" id="surveySubtitle">project:— user:—</div>
       </div>
     </div>
     <div class="topbar-actions">
@@ -258,10 +256,6 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
   <div class="button-row" style="margin-top:14px">
     <button id="reviewBtn" class="button nav-action-btn">records</button>
-    <button id="settingsBtn" class="button nav-action-btn">settings</button>
-  </div>
-  <div class="button-row" style="margin-top:10px">
-    <button id="surveyHomeBtn" class="button nav-action-btn">home</button>
     <button id="surveyExportDataBtn" class="button nav-action-btn">export data</button>
   </div>
   <div id="gnssReadout" class="status neutral">acquiring position...</div>
@@ -274,7 +268,7 @@ button{cursor:pointer;text-transform:lowercase}
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
         <h1 style="font-size:38px">Map</h1>
-        <div class="subtitle" id="mapProjectLabel">Project Map</div>
+        <div class="subtitle global-page-subtitle" id="mapSubtitle">project:— user:—</div>
       </div>
     </div>
     <div class="topbar-actions"></div>
@@ -296,7 +290,7 @@ button{cursor:pointer;text-transform:lowercase}
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
         <h1 style="font-size:38px">Records</h1>
-        <div class="subtitle" id="reviewProjectLabel">Project</div>
+        <div class="subtitle global-page-subtitle" id="reviewSubtitle">project:— user:—</div>
       </div>
     </div>
     <div class="topbar-actions"></div>
@@ -316,7 +310,7 @@ button{cursor:pointer;text-transform:lowercase}
       <option value="feature">feature</option>
       <option value="other">other</option>
     </select>
-    <label for="recordDateFilter">Date (UTC)</label>
+    <label for="recordDateFilter">Date (Local)</label>
     <input id="recordDateFilter" type="date">
     <button id="clearRecordFiltersBtn" class="button nav-action-btn full" style="margin-top:10px">clear filters</button>
     <div id="recordResultCount" class="helper" style="margin-top:12px">Showing 0 records</div>
@@ -331,7 +325,7 @@ button{cursor:pointer;text-transform:lowercase}
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
         <h1 style="font-size:34px">Record</h1>
-        <div class="subtitle">Detail / photos</div>
+        <div class="subtitle global-page-subtitle" id="detailSubtitle">project:— user:—</div>
       </div>
     </div>
     <div class="topbar-actions">
@@ -348,7 +342,7 @@ button{cursor:pointer;text-transform:lowercase}
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
         <h1 style="font-size:36px">Relocate</h1>
-        <div class="subtitle">Live return bearing</div>
+        <div class="subtitle global-page-subtitle" id="relocateSubtitle">project:— user:—</div>
       </div>
     </div>
     <div class="topbar-actions">
@@ -365,13 +359,9 @@ button{cursor:pointer;text-transform:lowercase}
       <div class="compass-ring">
         <div class="ahead-indicator">AHEAD</div>
         <div id="compassNorthDial" class="compass-north-dial">
-          <div id="compassTrueNorthMarker" class="dial-north-label">
-            <span style="font-size:11px;letter-spacing:1px;font-weight:950;color:var(--ochre)">TN</span>
-            <span style="font-size:14px;color:var(--ochre)">▲</span>
-          </div>
-          <div id="compassMagNorthMarker" class="dial-north-label" style="display:none;">
-            <span style="font-size:11px;letter-spacing:1px;font-weight:950;color:#56B4E9">MN</span>
-            <span style="font-size:14px;color:#56B4E9">▲</span>
+          <div id="compassTrueNorthMarker" class="dial-tn-label">TN</div>
+          <div id="compassMagNorthTrack" class="dial-mn-track" style="display:none;">
+            <div id="compassMagNorthMarker" class="dial-mn-label">MN</div>
           </div>
         </div>
         <div id="compassNeedleGroup" class="compass-needle-group">
@@ -390,7 +380,7 @@ button{cursor:pointer;text-transform:lowercase}
       <div class="field-row"><span>App open GNSS error</span><span id="relocateInitError">acquiring...</span></div>
       <div class="field-row"><span>Declination</span><span id="relocateDeclinationVal">calculating...</span></div>
       <div id="relocateDeclinationSource" class="field-row"><span>Declination source</span><span id="relocateDeclinationSourceVal">—</span></div>
-      <div id="relocateDeclinationMsg" class="helper" style="margin-top:6px;font-size:11px;font-family:var(--mono);color:var(--red);"></div>
+      <div id="relocateDeclinationMsg" class="helper" style="margin-top:6px;font-size:11px;font-family:var(--mono);color:var(--red)"></div>
     </div>
   </div>
 </section>
@@ -402,38 +392,38 @@ button{cursor:pointer;text-transform:lowercase}
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
         <h1 style="font-size:38px">Settings</h1>
-        <div class="subtitle">Session and display</div>
+        <div class="subtitle global-page-subtitle" id="settingsSubtitle">project:— user:—</div>
       </div>
     </div>
+    <div class="topbar-actions"></div>
   </div>
   <div class="card">
-    <div class="field-row"><span>Project</span><span id="settingsProjectDisplay">—</span></div>
-    <div class="field-row"><span>Username</span><span id="settingsUsernameDisplay">—</span></div>
-    <label for="positionFormatSelect">Position format</label>
+    <div class="field-row"><span>Active Project</span><span id="settingsProjectDisplay">—</span></div>
+    <div class="field-row"><span>Active Username</span><span id="settingsUsernameDisplay">—</span></div>
+    <label for="positionFormatSelect">Position Format</label>
     <select id="positionFormatSelect">
-      <option value="utm">UTM coordinates</option>
-      <option value="polar">Polar grid</option>
+      <option value="utm">UTM grid</option>
+      <option value="polar">Polar grid (lat, lon)</option>
     </select>
-    <label for="unitsSelect">Position units</label>
+    <label for="unitsSelect">Display Units</label>
     <select id="unitsSelect">
-      <option value="meters">meters</option>
-      <option value="feet">feet</option>
+      <option value="meters">Meters</option>
+      <option value="feet">Feet</option>
     </select>
-    <div class="field-row" style="margin-top:12px"><span>Spatial datum</span><span>WGS84</span></div>
-    <div class="field-row"><span>ellipsoidHt reference</span><span>WGS84 ellipsoid (device-reported)</span></div>
-    <button id="saveSettingsBtn" class="button nav-action-btn full" style="margin-top:16px">save settings</button>
+    <button id="saveSettingsBtn" class="button nav-action-btn full" style="margin-top:18px">save settings</button>
   </div>
 </section>
-</div>
 
-<!-- Sticky Bottom Bars -->
+</div><!-- /shell -->
+
+<!-- Sticky Survey Bottom Bar -->
 <div id="surveyStickyFooter" class="sticky-bottom-bar" style="display:none">
   <div class="shell-inner">
     <button id="trackingToggleBtn" class="tracking-btn tracking-off">tracking off</button>
   </div>
 </div>
-<div id="recordsStickyFooter" class="sticky-bottom-bar" style="display:none">
-  <div class="shell-inner" style="display:flex;flex-direction:column;gap:8px">
+<div id="reviewStickyFooter" class="sticky-bottom-bar" style="display:none">
+  <div class="shell-inner">
     <button id="recordsExportDataBtn" class="button nav-action-btn full">export data</button>
   </div>
 </div>
@@ -504,6 +494,18 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
 </div>
 
+<!-- Delete Project Modal -->
+<div id="deleteProjectModal" class="modal">
+  <div class="modal-card">
+    <h2 style="color:var(--red);margin-bottom:8px">Delete Project</h2>
+    <p id="deleteProjectModalMsg">Are you sure you want to delete this project? All associated records, track points, and photos will be permanently deleted.</p>
+    <div class="button-row" style="margin-top:16px">
+      <button id="cancelDeleteProjectBtn" class="button nav-action-btn">cancel</button>
+      <button id="confirmDeleteProjectBtn" class="button danger-btn">delete project</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast">point saved</div>
 <div id="lowAccuracyModal" class="modal">
   <div class="modal-card">
@@ -535,7 +537,7 @@ button{cursor:pointer;text-transform:lowercase}
   }
 </script>
 <script>
-/* Point V1p PWA application logic */
+/* Point V1q PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -545,7 +547,8 @@ const STORAGE = {
   deviceId: "point.device_id.v4",
   projectMeta: "point.project_metadata.v4",
   photosFallback: "point.photos_fallback.v4",
-  lastDeclination: "point.last_declination.v4"
+  lastDeclination: "point.last_declination.v4",
+  lastDeclinationDate: "point.last_declination_date.v4"
 };
 const SRC_REAL = "browser geolocation", SRC_SIM = "simulated demo position";
 const DEMO_MODE = new URLSearchParams(location.search).has("demo");
@@ -577,6 +580,7 @@ let globalTouchStartX = 0, globalTouchStartY = 0, globalTouchEndX = 0, globalTou
 let startupPosition = null;
 let startupDeclination = null;
 let startupDeclinationSource = "";
+let startupDeclinationDateLocal = "";
 let startupDeclinationMsg = "";
 let declinationCalculationStarted = false;
 
@@ -672,6 +676,16 @@ const el = id => document.getElementById(id);
 
 const PAGE_ORDER = ["home", "survey", "review", "map", "relocate", "settings"];
 
+function updateGlobalSubtitles(){
+  const p = currentProject || "—";
+  const u = currentUsername || "—";
+  const text = `project:${p} user:${u}`;
+  ["surveySubtitle", "mapSubtitle", "reviewSubtitle", "detailSubtitle", "relocateSubtitle", "settingsSubtitle"].forEach(id=>{
+    const item = el(id);
+    if(item) item.textContent = text;
+  });
+}
+
 function getCurrentActivePageKey(){
   for(const k of PAGE_ORDER){
     if(pages[k] && pages[k].classList.contains("active")) return k;
@@ -733,183 +747,536 @@ function metersToDisplay(m){return getSettings().units==="feet"?(m===null?null:m
 function formatRelocateErrorUnits(e){const d=metersToDisplay(e);return d===null?"Unavailable":`${d.toFixed(1)} ${unitLabel()}`}
 function fmtDist(m){const v=metersToDisplay(m);return v===null?"NA":`${v.toFixed(1)} ${unitLabel()}`}
 
-function showToast(msg,dur=2000){
-  const t=el("toast");if(!t)return;
-  t.textContent=msg;t.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>t.classList.remove("show"),dur);
+function haversineDistanceMeters(lat1,lon1,lat2,lon2){
+  const R=6371000,dLat=degToRad(lat2-lat1),dLon=degToRad(lon2-lon1);
+  const a=Math.sin(dLat/2)**2+Math.cos(degToRad(lat1))*Math.cos(degToRad(lat2))*Math.sin(dLon/2)**2;
+  return 2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
 }
 
-function qualityLabel(e){if(e===null)return"No GNSS";if(e<=5)return"High";if(e<=10)return"Moderate";return"Low"}
-function qualityClass(e){if(e===null)return"neutral";if(e<=5)return"good";if(e<=10)return"moderate";return"poor"}
-function accuracyTierLabel(e){if(e===null)return"Unavailable";if(e<=5)return"Good";if(e<=10)return"Moderate";return"Poor"}
-function fixIsFresh(p=latestPosition){return!!p&&(Date.now()-p.fixMs)<=MAX_FIX_AGE_MS}
+function latLonToUTM(lat,lon){
+  const a=6378137,f=1/298.257223563,k0=0.9996,zone=Math.floor((lon+180)/6)+1,lon0=(zone-1)*6-180+3;
+  const eSq=f*(2-f),ePrimeSq=eSq/(1-eSq);
+  const latR=degToRad(lat),lonR=degToRad(lon),lon0R=degToRad(lon0);
+  const N=a/Math.sqrt(1-eSq*Math.sin(latR)**2),T=Math.tan(latR)**2,C=ePrimeSq*Math.cos(latR)**2,A=Math.cos(latR)*(lonR-lon0R);
+  const M=a*((1-eSq/4-3*eSq**2/64-5*eSq**3/256)*latR-(3*eSq/8+3*eSq**2/32+45*eSq**3/1024)*Math.sin(2*latR)+(15*eSq**2/256+45*eSq**3/1024)*Math.sin(4*latR)-(35*eSq**3/3072)*Math.sin(6*latR));
+  const x=k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T**2+72*C-58*ePrimeSq)*A**5/120)+500000;
+  let y=k0*(M+N*Math.tan(latR)*(A**2/2+(5-T+9*C+4*C**2)*A**4/24+(61-58*T+T**2+600*C-330*ePrimeSq)*A**6/720));
+  if(lat<0)y+=10000000;
+  return{zone,east:Math.round(x),north:Math.round(y)};
+}
 
-function buildPosition(lat,lon,alt,err,source,fixMs){const utm=latLonToUTM(lat,lon);return{latitude:lat,longitude:lon,ellipsoidHt:alt,GNSS_error_m:err,UTM_zone:utm.zone,UTM_east:utm.east,UTM_north:utm.north,positionSource:source,fixMs,time:new Date(fixMs).toISOString()}}
+function formatISOLocal(dateObj = new Date()){
+  const pad = (n, l=2) => String(n).padStart(l, "0");
+  const year = dateObj.getFullYear();
+  const month = pad(dateObj.getMonth() + 1);
+  const day = pad(dateObj.getDate());
+  const hours = pad(dateObj.getHours());
+  const minutes = pad(dateObj.getMinutes());
+  const seconds = pad(dateObj.getSeconds());
+  const offsetMin = -dateObj.getTimezoneOffset();
+  const sign = offsetMin >= 0 ? "+" : "-";
+  const offH = pad(Math.floor(Math.abs(offsetMin) / 60));
+  const offM = pad(Math.abs(offsetMin) % 60);
+  return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}${sign}${offH}:${offM}`;
+}
 
-function onRealPosition(pos){
-  stopSimulatedGNSS();
-  gnssMessage="";
-  const c=pos.coords;
-  latestPosition=buildPosition(c.latitude,c.longitude,num(c.altitude),num(c.accuracy),SRC_REAL,pos.timestamp);
+function formatLocalDateOnly(dateObj = new Date()){
+  const pad = (n, l=2) => String(n).padStart(l, "0");
+  return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}`;
+}
+
+function showPage(n){
+  Object.values(pages).forEach(p=>p&&p.classList.remove("active"));
+  if(pages[n])pages[n].classList.add("active");
+  document.querySelectorAll(".bottom-nav-btn").forEach(btn=>{
+    btn.classList.toggle("active", btn.dataset.nav === n);
+  });
   
-  if(!startupPosition){
-    startupPosition = { latitude: c.latitude, longitude: c.longitude, GNSS_error_m: num(c.accuracy) };
-    fetchStartupDeclination(c.latitude, c.longitude);
+  updateGlobalSubtitles();
+
+  el("surveyStickyFooter").style.display = n==="survey" ? "flex" : "none";
+  el("reviewStickyFooter").style.display = n==="review" ? "flex" : "none";
+  el("detailStickyFooter").style.display = n==="detail" ? "flex" : "none";
+  
+  if(n==="survey")renderSurvey();
+  if(n==="review")renderReview();
+  if(n==="settings")renderSettings();
+  if(n==="relocate")setupRelocateView(relocateTargetRecord);
+  if(n==="map"){
+    if(!mapInstance) initMapLibre();
+    else {
+      refreshMapMarkers();
+      updateMapUserLocation();
+      setTimeout(()=>{ if(mapInstance) mapInstance.resize(); }, 150);
+    }
   }
-  
+}
+
+function renderSurvey(){
+  updateGlobalSubtitles();
+  renderTrackingButton();
   renderGNSS();
-  updateMapUserLocation();
 }
 
-function onGeoError(err){if(err.code===1){gnssMessage="Location permission denied. Allow location access for this site.";showToast("location permission denied",3000)}else if(err.code===2)gnssMessage="Position unavailable. Move to open sky.";else gnssMessage="GNSS timeout. Waiting for a new fix...";renderGNSS()}
-function startGNSS(){if(!window.isSecureContext)gnssMessage="Location requires HTTPS (or localhost). Host the file on a secure site.";if("geolocation"in navigator)navigator.geolocation.watchPosition(onRealPosition,onGeoError,{enableHighAccuracy:true,maximumAge:0,timeout:20000});else gnssMessage="Geolocation is not supported on this device.";if(DEMO_MODE)startSimulatedGNSS();renderGNSS()}
+function bindEvents(){
+  bindNewOption("projectSelect","newProjectInput");
+  bindNewOption("usernameSelect","newUsernameInput");
 
-function startSimulatedGNSS(){
-  if(!DEMO_MODE||simTimer)return;
-  let t=0;
-  const tickCallback=()=>{
-    t++;
-    const lat=35.123456+Math.sin(t/18)*.00009,lon=-106.123456+Math.cos(t/21)*.00009;
-    const err=3+Math.abs(Math.sin(t/7))*8;
-    latestPosition=buildPosition(lat,lon,1584.2+Math.sin(t/10),err,SRC_SIM,Date.now());
-    if(!startupPosition){
-      startupPosition = { latitude: lat, longitude: lon, GNSS_error_m: err };
-      fetchStartupDeclination(lat, lon);
+  // Bottom Navigation Bar Action Bindings
+  document.querySelectorAll(".bottom-nav-btn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const target=btn.dataset.nav;
+      if(target==="home"){
+        showPage("home");
+      }else if(target==="survey"){
+        if(!readIdentityFromHomeIfVisible())return;
+        enableHeading().catch(()=>{});
+        showPage("survey");
+      }else if(target==="review"){
+        if(!readIdentityFromHomeIfVisible())return;
+        showPage("review");
+      }else if(target==="map"){
+        if(!readIdentityFromHomeIfVisible())return;
+        showPage("map");
+      }else if(target==="relocate"){
+        enableHeading().catch(()=>{});
+        if(!relocateTargetRecord) setupRelocateView(DEFAULT_RELOCATE_TARGET);
+        showPage("relocate");
+      }else if(target==="settings"){
+        showPage("settings");
+      }
+    });
+  });
+
+  el("startSurveyBtn").addEventListener("click",()=>{
+    if(!readIdentityFromHome())return;
+    enableHeading().catch(()=>{});
+    if(!isMiscellaneousProject()){
+      trackingActive=true;
+      showToast("tracking started");
     }
-    renderGNSS();
-    updateMapUserLocation();
-  };
-  tickCallback();
-  simTimer=setInterval(tickCallback,1000);
-}
+    showPage("survey");
+  });
 
-function stopSimulatedGNSS(){if(simTimer){clearInterval(simTimer);simTimer=null}}
+  el("homeDeleteProjectBtn").addEventListener("click",promptDeleteCurrentProject);
 
-/* NOAA Geomagnetic Declination Calculator Integration */
-async function fetchStartupDeclination(lat, lon){
-  if(declinationCalculationStarted) return;
-  declinationCalculationStarted = true;
-  updateRelocateStartupDisplay();
+  el("homeExportBtn").addEventListener("click",exportProjectDataZip);
 
-  const url = `https://www.ngdc.noaa.gov/geomag-web/calculators/calculateDeclination?lat1=${lat.toFixed(5)}&lon1=${lon.toFixed(5)}&resultFormat=json&key=zNEw7`;
-  
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 7000);
-    const resp = await fetch(url, { signal: controller.signal });
-    clearTimeout(timeoutId);
+  el("homeImportBtn").addEventListener("click",()=>{
+    el("projectFileInput").click();
+  });
 
-    if(!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const data = await resp.json();
+  el("projectFileInput").addEventListener("change",async e=>{
+    const file = e.target.files && e.target.files[0];
+    try{
+      if(file){
+        await importProjectFile(file);
+      }
+    }finally{
+      e.target.value = "";
+    }
+  });
+
+  document.querySelectorAll(".type-btn").forEach(b=>b.addEventListener("click",()=>beginRecord(b.dataset.type)));
+
+  el("cancelLowAccuracyBtn").addEventListener("click",()=>{
+    pendingType=null;pendingPosition=null;
+    el("lowAccuracyModal").classList.remove("active");
+  });
+
+  el("confirmLowAccuracyBtn").addEventListener("click",()=>{
+    const t=pendingType,p=pendingPosition;
+    pendingType=null;pendingPosition=null;
+    el("lowAccuracyModal").classList.remove("active");
+    if(t&&p)savePoint(t,p);
+  });
+
+  // Delete Record modal bindings
+  el("cancelDeleteRecordBtn").addEventListener("click",()=>{
+    el("deleteRecordModal").classList.remove("active");
+  });
+  el("confirmDeleteRecordBtn").addEventListener("click",confirmDeleteRecord);
+
+  // Delete Project modal bindings
+  el("cancelDeleteProjectBtn").addEventListener("click",()=>{
+    el("deleteProjectModal").classList.remove("active");
+  });
+  el("confirmDeleteProjectBtn").addEventListener("click",confirmDeleteProject);
+
+  el("reviewBtn").addEventListener("click",()=>showPage("review"));
+  el("surveyExportDataBtn").addEventListener("click",exportProjectDataZip);
+
+  el("mapBasemapToggleBtn").addEventListener("click", toggleMapBasemap);
+  el("mapCenterUserBtn").addEventListener("click", centerMapOnUser);
+
+  el("backToRecordsBtn").addEventListener("click",()=>showPage("review"));
+  el("backToDetailFromRelocateBtn").addEventListener("click",()=>{
+    if(selectedRecord){
+      showPage("detail");
+    }else{
+      showPage("review");
+    }
+  });
+
+  el("recordsExportDataBtn").addEventListener("click",exportProjectDataZip);
+  el("trackingToggleBtn").addEventListener("click",()=>{
+    if(isMiscellaneousProject()){
+      showToast("tracking disabled for miscellaneous project",2500);
+      return;
+    }
+    trackingActive=!trackingActive;
+    renderTrackingButton();
+    showToast(trackingActive?"tracking":"tracking off");
+  });
+
+  el("detailStickyAddPhotoBtn").addEventListener("click",()=>el("photoInput").click());
+  el("detailStickyRelocateBtn").addEventListener("click",()=>{
+    if(!selectedRecord)return;
+    enableHeading().catch(()=>{});
+    openRelocate(selectedRecord["record.id"]);
+  });
+
+  /* Lightbox event bindings */
+  el("lightboxCloseBtn").addEventListener("click", closeLightbox);
+  el("lightboxPrevBtn").addEventListener("click", lightboxPrev);
+  el("lightboxNextBtn").addEventListener("click", lightboxNext);
+
+  const stage = el("lightboxStage");
+  stage.addEventListener("touchstart", e => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, {passive:true});
+  stage.addEventListener("touchend", e => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleLightboxSwipe();
+  }, {passive:true});
+
+  function handleLightboxSwipe(){
+    const diff = touchEndX - touchStartX;
+    if(Math.abs(diff) > 40){
+      if(diff < 0) lightboxNext();
+      else lightboxPrev();
+    }
+  }
+
+  /* Global Page Swipe Gesture Bindings */
+  window.addEventListener("touchstart", e => {
+    if(e.touches && e.touches.length === 1){
+      globalTouchStartX = e.touches[0].clientX;
+      globalTouchStartY = e.touches[0].clientY;
+      globalTouchEndX = globalTouchStartX;
+      globalTouchEndY = globalTouchStartY;
+    }
+  }, {passive:true});
+
+  window.addEventListener("touchmove", e => {
+    if(e.touches && e.touches.length === 1){
+      globalTouchEndX = e.touches[0].clientX;
+      globalTouchEndY = e.touches[0].clientY;
+    }
+  }, {passive:true});
+
+  window.addEventListener("touchend", e => {
+    // Ignore swipe events inside active modals or interactive map view
+    if(el("lightboxModal").classList.contains("active") || el("deleteRecordModal").classList.contains("active") || el("deleteProjectModal").classList.contains("active") || el("lowAccuracyModal").classList.contains("active")) return;
     
-    let decVal = null;
-    if(data && Array.isArray(data.result) && data.result.length > 0 && typeof data.result[0].declination === "number"){
-      decVal = data.result[0].declination;
-    } else if(data && typeof data.declination === "number"){
-      decVal = data.declination;
-    }
+    // Check if touch target is inside map container (allow map panning without changing pages)
+    if(e.target && e.target.closest("#mapContainerWrapper")) return;
 
-    if(decVal !== null && Number.isFinite(decVal)){
-      startupDeclination = decVal;
-      setJSON(STORAGE.lastDeclination, decVal);
-      startupDeclinationSource = "NOAA WMM Model";
-      startupDeclinationMsg = "";
-    } else {
-      throw new Error("Invalid declination data payload");
+    const diffX = globalTouchEndX - globalTouchStartX;
+    const diffY = globalTouchEndY - globalTouchStartY;
+
+    if(Math.abs(diffX) > 60 && Math.abs(diffX) > 1.4 * Math.abs(diffY)){
+      if(diffX < 0){
+        // Swiped Left -> Move forward in page order
+        navigateRelativePage("left");
+      } else {
+        // Swiped Right -> Move backward in page order
+        navigateRelativePage("right");
+      }
     }
-  } catch(err) {
-    console.warn("NOAA declination live calculation unavailable:", err);
-    const cached = getJSON(STORAGE.lastDeclination, null);
-    if(cached !== null && Number.isFinite(Number(cached))){
-      startupDeclination = Number(cached);
-      startupDeclinationSource = "Last cached calculation";
-      startupDeclinationMsg = "";
-    } else {
-      startupDeclination = null;
-      startupDeclinationSource = "NA";
-      startupDeclinationMsg = "declination could not be determined.";
+  }, {passive:true});
+
+  el("recordSearchInput").addEventListener("input",renderReview);
+  el("recordTypeFilter").addEventListener("change",renderReview);
+  el("recordDateFilter").addEventListener("change",renderReview);
+  el("clearRecordFiltersBtn").addEventListener("click",()=>{
+    el("recordSearchInput").value="";
+    el("recordTypeFilter").value="all";
+    el("recordDateFilter").value="";
+    renderReview();
+  });
+
+  el("saveSettingsBtn").addEventListener("click",()=>{
+    const s=getSettings();
+    s.positionFormat=el("positionFormatSelect").value||"utm";
+    s.units=el("unitsSelect").value||"meters";
+    s.project=currentProject;
+    s.username=currentUsername;
+    saveSettings(s);
+    showToast("settings saved");
+    renderSurvey();
+  });
+
+  el("photoInput").addEventListener("change",async e=>{
+    const file = e.target.files && e.target.files[0];
+    try {
+      if(file){
+        await addPhotoFile(file);
+      }
+    } finally {
+      e.target.value="";
     }
-  }
-  updateRelocateStartupDisplay();
-  updateRelocateDisplay();
+  });
+
+  window.addEventListener("point:maplibre-ready", ()=>{
+    if(pages.map && pages.map.classList.contains("active") && !mapInstance){
+      initMapLibre();
+    }
+  });
 }
 
-function updateRelocateStartupDisplay(){
-  const latEl = el("relocateInitLat");
-  const lonEl = el("relocateInitLon");
-  const errEl = el("relocateInitError");
-  const decValEl = el("relocateDeclinationVal");
-  const decSrcEl = el("relocateDeclinationSourceVal");
-  const decMsgEl = el("relocateDeclinationMsg");
-
-  if(startupPosition){
-    if(latEl) latEl.textContent = `${startupPosition.latitude.toFixed(6)}°`;
-    if(lonEl) lonEl.textContent = `${startupPosition.longitude.toFixed(6)}°`;
-    if(errEl) errEl.textContent = formatRelocateErrorUnits(startupPosition.GNSS_error_m);
+function promptDeleteCurrentProject(){
+  let projToDelete = el("projectSelect").value;
+  if(projToDelete === "__new__"){
+    projToDelete = el("newProjectInput").value.trim();
   }
-
-  if(startupDeclination !== null){
-    const d = startupDeclination;
-    const dir = d >= 0 ? "E" : "W";
-    if(decValEl) decValEl.textContent = `${Math.abs(d).toFixed(2)}° ${dir} (${d >= 0 ? "+" : ""}${d.toFixed(2)}°)`;
-    if(decSrcEl) decSrcEl.textContent = startupDeclinationSource || "NOAA WMM Model";
-    if(decMsgEl) decMsgEl.textContent = "";
-  } else if(declinationCalculationStarted){
-    if(decValEl) decValEl.textContent = "NA";
-    if(decSrcEl) decSrcEl.textContent = startupDeclinationSource || "NA";
-    if(decMsgEl) decMsgEl.textContent = startupDeclinationMsg || "declination could not be determined.";
-  }
-}
-
-function formatLatLonDegrees(lat, lon){
-  const latHemi = lat >= 0 ? "N" : "S";
-  const lonHemi = lon >= 0 ? "E" : "W";
-  const absLat = Math.abs(lat).toFixed(6);
-  const absLon = Math.abs(lon).toFixed(6);
-  return `${absLat}° ${latHemi}, ${absLon}° ${lonHemi}`;
-}
-
-function renderGNSS(){
-  const p=latestPosition,qp=el("qualityPill"),ro=el("gnssReadout");
-  const fresh=fixIsFresh(p);
-  const err=p?p.GNSS_error_m:null;
-  const cls=fresh?qualityClass(err):"neutral";
-  const label=fresh?qualityLabel(err):"GNSS";
-
-  if(qp){qp.className=`pill ${cls}`;qp.textContent=label}
-
-  if(!p){
-    if(ro){ro.className="status neutral";ro.textContent=gnssMessage||"acquiring position..."}
-    updateRelocateDisplay();
+  if(!projToDelete){
+    showToast("No project selected to delete.");
     return;
   }
+  el("deleteProjectModalMsg").textContent = `Are you sure you want to delete project '${projToDelete}'? All associated records, track points, and photos will be permanently deleted.`;
+  el("deleteProjectModal").dataset.targetProject = projToDelete;
+  el("deleteProjectModal").classList.add("active");
+}
 
+async function confirmDeleteProject(){
+  const targetProj = el("deleteProjectModal").dataset.targetProject || currentProject;
+  el("deleteProjectModal").classList.remove("active");
+  if(!targetProj) return;
+
+  try {
+    // 1. Identify and delete records for this project
+    const allRecords = getRecords();
+    const recordsToDelete = allRecords.filter(r => r.project === targetProj);
+    const remainingRecords = allRecords.filter(r => r.project !== targetProj);
+    saveRecords(remainingRecords);
+
+    // 2. Delete all photos associated with records in this project
+    for(const r of recordsToDelete){
+      await dbDeletePhotosForRecord(String(r["record.id"]));
+    }
+
+    // 3. Delete track points for this project
+    const remainingTracks = getTrackPoints().filter(t => t.project !== targetProj);
+    setJSON(STORAGE.track, remainingTracks);
+
+    // 4. Delete project metadata
+    const meta = getJSON(STORAGE.projectMeta, {});
+    delete meta[targetProj];
+    setJSON(STORAGE.projectMeta, meta);
+
+    // 5. Delete project from projects list
+    let projList = getJSON(STORAGE.projects, ["miscellaneous"]).filter(p => p !== targetProj);
+    if(!projList.includes("miscellaneous")) projList.unshift("miscellaneous");
+    setJSON(STORAGE.projects, projList);
+
+    // 6. Reset active project if it was deleted
+    if(currentProject === targetProj){
+      currentProject = projList[0] || "miscellaneous";
+      const s = getSettings();
+      s.project = currentProject;
+      saveSettings(s);
+    }
+
+    renderOpening();
+    updateGlobalSubtitles();
+    showToast(`Project '${targetProj}' deleted`);
+  } catch(err){
+    console.error("Project deletion error:", err);
+    showToast("Failed to delete project.", 3000);
+  }
+}
+
+function fillSelect(sel,vals,current,newLabel){
+  sel.innerHTML="";
+  vals.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;sel.appendChild(o)});
+  const n=document.createElement("option");
+  n.value="__new__";
+  n.textContent=newLabel;
+  sel.appendChild(n);
+  sel.value=vals.includes(current)?current:(vals[0]||"__new__");
+}
+
+function renderOpening(){
+  fillSelect(el("projectSelect"),getJSON(STORAGE.projects,["miscellaneous"]),currentProject,"New project...");
+  fillSelect(el("usernameSelect"),getJSON(STORAGE.usernames,[]),currentUsername,"New username...");
+  el("newProjectInput").style.display=el("projectSelect").value==="__new__"?"block":"none";
+  el("newUsernameInput").style.display=el("usernameSelect").value==="__new__"?"block":"none";
+}
+
+function renderSettings(){
   const s=getSettings();
-  const isPolar=s.positionFormat==="polar";
-  const units=unitLabel();
-  const errDisp=metersToDisplay(p.GNSS_error_m);
-  const errPart=errDisp!==null?` &plusmn;${errDisp.toFixed(1)}${units}`:"";
+  el("settingsProjectDisplay").textContent=currentProject||s.project||"—";
+  el("settingsUsernameDisplay").textContent=currentUsername||s.username||"—";
+  el("positionFormatSelect").value=s.positionFormat||"utm";
+  el("unitsSelect").value=s.units||"meters";
+  updateGlobalSubtitles();
+}
 
-  let coordinateLine="";
-  if(isPolar){
-    const latLonText=formatLatLonDegrees(p.latitude,p.longitude);
-    coordinateLine=`Polar: <span class="utm-prominent">${latLonText}</span>${errPart}`;
-  }else{
-    const eVal=Math.round(p.UTM_east);
-    const nVal=Math.round(p.UTM_north);
-    coordinateLine=`UTM ${p.UTM_zone}: <span class="utm-prominent">E${eVal}${units}, N${nVal}${units}</span>${errPart}`;
-  }
+function maybeAddValue(k,v){
+  const c=String(v||"").trim();if(!c)return null;
+  const list=getJSON(k,[]),ex=list.find(i=>i.toLowerCase()===c.toLowerCase());
+  if(ex)return ex;
+  list.push(c);setJSON(k,list);
+  if(k===STORAGE.projects)ensureProjectMetadata(c);
+  return c;
+}
 
-  if(ro){
-    ro.className=`status ${cls}`;
-    ro.innerHTML=`${coordinateLine}<br>elevation: ${fmtDist(p.ellipsoidHt)} (ellipsoid height)${gnssMessage?"<br>"+escapeHTML(gnssMessage):""}`;
+function readIdentityFromHome(){
+  let p=el("projectSelect").value,u=el("usernameSelect").value;
+  if(p==="__new__")p=maybeAddValue(STORAGE.projects,el("newProjectInput").value);
+  if(u==="__new__")u=maybeAddValue(STORAGE.usernames,el("newUsernameInput").value);
+  if(!p||!u){showToast("Select project and username.");return false}
+  currentProject=p;currentUsername=u;
+  ensureProjectMetadata(p);
+  const s=getSettings();s.project=p;s.username=u;saveSettings(s);
+  renderOpening();
+  updateGlobalSubtitles();
+  renderTrackingButton();
+  return true;
+}
+
+function readIdentityFromHomeIfVisible(){return pages.home.classList.contains("active")?readIdentityFromHome():true}
+function bindNewOption(s,i){el(s).addEventListener("change",()=>{el(i).style.display=el(s).value==="__new__"?"block":"none"})}
+
+function pointBlockReason(p,checkAge){
+  if(!p)return"GNSS is still acquiring.";
+  if(p.positionSource!==SRC_REAL)return"demo position — point not saved";
+  if(checkAge&&!fixIsFresh(p))return"GNSS fix is stale — point not saved";
+  return null;
+}
+
+function beginRecord(type){
+  const p=latestPosition,why=pointBlockReason(p,true);
+  if(why){showToast(why,2500);return}
+  const snapshot={...p,tapDate:new Date()};
+  if(p.GNSS_error_m!==null&&p.GNSS_error_m>LOW_ACCURACY_M){
+    pendingType=type;pendingPosition=snapshot;
+    el("lowAccuracyModal").classList.add("active");return;
   }
-  updateRelocateDisplay();
+  savePoint(type,snapshot);
+}
+
+function savePoint(type,p){
+  const why=pointBlockReason(p,false);
+  if(why){showToast(why,2500);return}
+  const records=getRecords(),ids=new Set(records.map(r=>String(r["record.id"])));
+  const recDate = p.tapDate || new Date();
+  const {id,date}=uniqueDateTimeId(ids,recDate);
+  records.push({
+    "record.id":id,
+    project:currentProject,
+    username:currentUsername,
+    type:type,
+    latitude:p.latitude,
+    longitude:p.longitude,
+    "UTM.zone":p.UTM_zone,
+    "UTM.east":p.UTM_east,
+    "UTM.north":p.UTM_north,
+    ellipsoidHt:p.ellipsoidHt??"NA",
+    "error.m":p.GNSS_error_m??"NA",
+    positionSource:p.positionSource,
+    "date.time":date.toISOString(),
+    "date.time.local":formatISOLocal(date),
+    notes:""
+  });
+  if(!saveRecords(records)){storageFull();return}
+
+  showToast("point saved");
+  renderReview();
+}
+
+function storageFull(){showToast("Local storage full.",3500)}
+
+function makeDateTimeId(d){const p=(n,l=2)=>String(n).padStart(l,"0");return[d.getUTCFullYear(),p(d.getUTCMonth()+1),p(d.getUTCDate()),p(d.getUTCHours()),p(d.getUTCMinutes()),p(d.getUTCSeconds()),p(d.getUTCMilliseconds(),3)].join("")}
+function uniqueDateTimeId(ids,start=new Date()){let d=new Date(start.getTime()),id=makeDateTimeId(d);while(ids.has(id)){d=new Date(d.getTime()+1);id=makeDateTimeId(d)}return{id,date:d}}
+
+function getJSON(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
+function setJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function getRecords(){return getJSON(STORAGE.records,[])}
+function saveRecords(v){return setJSON(STORAGE.records,v)}
+function getTrackPoints(){return getJSON(STORAGE.track,[])}
+function getSettings(){return getJSON(STORAGE.settings,{project:"",username:"",positionFormat:"utm",units:"meters"})}
+function saveSettings(s){return setJSON(STORAGE.settings,s)}
+
+function ensureDefaults(){
+  const p=getJSON(STORAGE.projects,[]);
+  if(!p.includes("miscellaneous")){p.unshift("miscellaneous");setJSON(STORAGE.projects,p)}
+  ensureProjectMetadata("miscellaneous");
+  const s=getSettings();
+  if(!s.project)s.project="miscellaneous";
+  if(!s.positionFormat)s.positionFormat="utm";
+  if(!s.units)s.units="meters";
+  saveSettings(s);
+  currentProject=s.project;
+  currentUsername=s.username||"";
+}
+
+/* Device Identification & Metadata Generation */
+function getDeviceId(){
+  let id=localStorage.getItem(STORAGE.deviceId);
+  if(!id){
+    if(typeof crypto!=="undefined"&&crypto.randomUUID){
+      id=crypto.randomUUID();
+    }else{
+      id="dev_"+Math.random().toString(36).substring(2,15)+Date.now().toString(36);
+    }
+    localStorage.setItem(STORAGE.deviceId,id);
+  }
+  return id;
+}
+
+function getDeviceMakeModel(){
+  const ua=navigator.userAgent||"";
+  if(/iPhone/i.test(ua))return"Apple iPhone";
+  if(/iPad/i.test(ua))return"Apple iPad";
+  if(/Android/i.test(ua)){
+    const m=ua.match(/Android[^;]+;\s*([^;)]+)/);
+    return m?`Android (${m[1].trim()})`:"Android Device";
+  }
+  if(/Macintosh/i.test(ua))return"Apple Mac";
+  if(/Windows/i.test(ua))return"Windows PC";
+  if(/Linux/i.test(ua))return"Linux Device";
+  return"Generic Device";
+}
+
+async function init(){
+  await initDB();
+  ensureDefaults();
+  setupRelocateView(DEFAULT_RELOCATE_TARGET);
+  renderOpening();
+  bindEvents();
+  renderTrackingButton();
+  updateGlobalSubtitles();
+  if(DEMO_MODE){
+    el("versionBadge").textContent="V1q PWA demo";
+    startDemoHeading();
+  }
+  startGNSS();
+  setInterval(logTrackPoint,TRACK_INTERVAL_MS);
+  setInterval(()=>{if(pages.survey.classList.contains("active"))renderGNSS()},1000);
+}
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js")
+      .then(r=>console.log("Point service worker registered:",r.scope))
+      .catch(e=>console.warn("Point service worker registration failed:",e));
+  });
 }
 
 function logTrackPoint(){
-  if(isMiscellaneousProject()||!trackingActive||!latestPosition||!fixIsFresh())return;
+  if(!trackingActive||!latestPosition||isMiscellaneousProject()||!fixIsFresh())return;
   const p=latestPosition,pts=getTrackPoints();
   pts.push({project:currentProject,username:currentUsername,"time.utc":new Date().toISOString(),latitude:p.latitude,longitude:p.longitude,ellipsoidHt:p.ellipsoidHt??"NA","error.m":p.GNSS_error_m??"NA",positionSource:p.positionSource});
   if(!setJSON(STORAGE.track,pts)){trackingActive=false;releaseWakeLock();renderTrackingButton();storageFull()}
@@ -961,7 +1328,7 @@ function buildProjectMetadataText(projName){
     deviceMakeModel:getDeviceMakeModel(),
     createdAtUTC:new Date().toISOString()
   };
-  return `Point: Open archaeology siteless survey App V1p\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
+  return `Point: Open archaeology siteless survey App V1q\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
 }
 
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
@@ -1089,70 +1456,122 @@ async function migrateFallbackPhotosToIDB(){
   try{
     const tx=dbInstance.transaction(PHOTO_STORE,"readwrite");
     const store=tx.objectStore(PHOTO_STORE);
-    fallback.forEach(p=>{
-      const pid=String(p.photoId||p["photo.id"]||"");
-      const rid=String(p.recordId||p["record.id"]||"");
-      if(!pid) return;
-      const b=photoBlob(p);
-      store.put({
-        photoId:pid,
-        recordId:rid,
-        "photo.id":pid,
-        "record.id":rid,
-        "photo.file":p["photo.file"]||p.photoFile||"",
-        "date.time":p["date.time"]||p.dateTime||new Date().toISOString(),
-        notes:p.notes||"",
-        blob:b,
-        preview:p.preview||""
-      });
-    });
+    for(const item of fallback){
+      const normalized = {
+        photoId: String(item.photoId || item["photo.id"]),
+        recordId: String(item.recordId || item["record.id"]),
+        "photo.id": String(item["photo.id"] || item.photoId),
+        "record.id": String(item["record.id"] || item.recordId),
+        "photo.file": item["photo.file"] || item.photoFile || "",
+        "date.time": item["date.time"] || item.dateTime || new Date().toISOString(),
+        notes: item.notes || ""
+      };
+      if(item.dataURL){
+        normalized.blob = dataURLToBlob(item.dataURL);
+      }
+      store.put(normalized);
+    }
     tx.oncomplete=()=>{
       localStorage.removeItem(STORAGE.photosFallback);
     };
-  }catch(e){
-    console.warn("Photo migration exception:",e);
+  }catch(err){
+    console.warn("Fallback migration error:", err);
   }
 }
 
-async function dbGetPhotos(){
-  const mem=getFallbackPhotos();
+function dataURLToBlob(dataURL){
+  try{
+    const parts = dataURL.split(",");
+    const mime = parts[0].match(/:(.*?);/)[1];
+    const bstr = atob(parts[1]);
+    let n = bstr.length;
+    const u8arr = new Uint8Array(n);
+    while(n--){ u8arr[n] = bstr.charCodeAt(n); }
+    return new Blob([u8arr], {type:mime});
+  }catch(e){
+    return null;
+  }
+}
+
+async function dbSavePhoto(photoMeta, blobOrFile){
   if(!dbInstance){
     await initDB();
   }
+  const recId = String(photoMeta.recordId || photoMeta["record.id"]);
+  const pId = String(photoMeta.photoId || photoMeta["photo.id"]);
+  const normalized = {
+    photoId: pId,
+    recordId: recId,
+    "photo.id": pId,
+    "record.id": recId,
+    "photo.file": photoMeta["photo.file"] || photoMeta.photoFile || "",
+    "date.time": photoMeta["date.time"] || photoMeta.dateTime || new Date().toISOString(),
+    notes: photoMeta.notes || "",
+    blob: blobOrFile
+  };
+
   if(!dbInstance){
-    return mem.map(p=>({
-      photoId:p.photoId||p["photo.id"],
-      recordId:p.recordId||p["record.id"],
-      "photo.id":p["photo.id"]||p.photoId,
-      "record.id":p["record.id"]||p.recordId,
-      "photo.file":p["photo.file"]||p.photoFile,
-      "date.time":p["date.time"]||p.dateTime,
-      notes:p.notes||"",
-      blob:p.blob,
-      preview:p.preview
-    }));
+    let dataURL = "";
+    if(blobOrFile instanceof Blob){
+      dataURL = await fileToDataURL(blobOrFile);
+    }
+    normalized.dataURL = dataURL;
+    delete normalized.blob;
+    const fallback = getFallbackPhotos();
+    fallback.push(normalized);
+    if(!saveFallbackPhotos(fallback)) storageFull();
+    return true;
   }
+
+  return new Promise((resolve,reject)=>{
+    try{
+      const tx = dbInstance.transaction(PHOTO_STORE,"readwrite");
+      const store = tx.objectStore(PHOTO_STORE);
+      store.put(normalized);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    }catch(err){
+      reject(err);
+    }
+  });
+}
+
+async function dbGetPhotos(){
+  if(!dbInstance){
+    await initDB();
+  }
+  const mem = getFallbackPhotos().map(p=>({
+    photoId: p.photoId || p["photo.id"],
+    recordId: String(p.recordId || p["record.id"]),
+    "photo.id": p["photo.id"] || p.photoId,
+    "record.id": String(p.recordId || p["record.id"]),
+    "photo.file": p["photo.file"] || p.photoFile,
+    "date.time": p["date.time"] || p.dateTime,
+    notes: p.notes || "",
+    blob: p.dataURL ? dataURLToBlob(p.dataURL) : null,
+    preview: p.dataURL || null
+  }));
+
+  if(!dbInstance) return mem;
+
   return new Promise(resolve=>{
     try{
       const tx=dbInstance.transaction(PHOTO_STORE,"readonly");
-      const req=tx.objectStore(PHOTO_STORE).getAll();
+      const store=tx.objectStore(PHOTO_STORE);
+      const req=store.getAll();
       req.onsuccess=()=>{
-        const idbPhotos = req.result || [];
+        const list = (req.result||[]).map(p=>({
+          photoId: String(p.photoId||p["photo.id"]),
+          recordId: String(p.recordId||p["record.id"]),
+          "photo.id": String(p["photo.id"]||p.photoId),
+          "record.id": String(p["record.id"]||p.recordId),
+          "photo.file": p["photo.file"]||p.photoFile,
+          "date.time": p["date.time"]||p.dateTime,
+          notes: p.notes||"",
+          blob: p.blob
+        }));
         const map = new Map();
-        idbPhotos.forEach(p=>{
-          const pid = String(p.photoId||p["photo.id"]);
-          map.set(pid,{
-            photoId:pid,
-            recordId:String(p.recordId||p["record.id"]),
-            "photo.id":pid,
-            "record.id":String(p.recordId||p["record.id"]),
-            "photo.file":p["photo.file"]||p.photoFile,
-            "date.time":p["date.time"]||p.dateTime,
-            notes:p.notes||"",
-            blob:p.blob,
-            preview:p.preview
-          });
-        });
+        list.forEach(p=>map.set(p.photoId, p));
         mem.forEach(p=>{
           const pid = String(p.photoId||p["photo.id"]);
           if(!map.has(pid)){
@@ -1212,399 +1631,306 @@ async function getPhotosForRecord(recordId){
           "photo.file":p["photo.file"]||p.photoFile,
           "date.time":p["date.time"]||p.dateTime,
           notes:p.notes||"",
-          blob:p.blob,
-          preview:p.preview
+          blob:p.blob
         }));
         resolve(list);
       };
       req.onerror=()=>resolve([]);
-    }catch(e){
+    }catch(err){
       resolve([]);
     }
   });
 }
 
-async function dbSavePhoto(photoObj, fileBlob){
+async function dbDeletePhotosForRecord(recordId){
+  const ridStr = String(recordId);
+  // Remove from fallback memory store
+  const fallback = getFallbackPhotos().filter(p=>String(p.recordId||p["record.id"])!==ridStr);
+  saveFallbackPhotos(fallback);
+
   if(!dbInstance){
     await initDB();
   }
-  const pid = String(photoObj.photoId || photoObj["photo.id"]);
-  const rid = String(photoObj.recordId || photoObj["record.id"]);
-  const fn = String(photoObj["photo.file"] || photoObj.photoFile);
-  const dt = String(photoObj["date.time"] || photoObj.dateTime || new Date().toISOString());
-  const notes = String(photoObj.notes || "");
+  if(!dbInstance) return true;
 
-  let idbSaved = false;
-  if(dbInstance){
+  return new Promise(resolve=>{
     try{
-      await new Promise((resolve,reject)=>{
-        const tx=dbInstance.transaction(PHOTO_STORE,"readwrite");
-        const store=tx.objectStore(PHOTO_STORE);
-        const itemToSave = {
-          photoId: pid,
-          recordId: rid,
-          "photo.id": pid,
-          "record.id": rid,
-          "photo.file": fn,
-          "date.time": dt,
-          notes: notes,
-          blob: fileBlob
-        };
-        store.put(itemToSave);
-        tx.oncomplete=()=>resolve();
-        tx.onerror=()=>reject(tx.error);
-        tx.onabort=()=>reject(tx.error);
-      });
-      idbSaved = true;
+      const tx = dbInstance.transaction(PHOTO_STORE,"readwrite");
+      const store = tx.objectStore(PHOTO_STORE);
+      const idx = store.index("byRecord");
+      const req = idx.getAllKeys(IDBKeyRange.only(ridStr));
+      req.onsuccess = () => {
+        const keys = req.result || [];
+        keys.forEach(k => store.delete(k));
+      };
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
     }catch(e){
-      console.warn("IndexedDB put failed, falling back to localStorage", e);
+      resolve(false);
     }
-  }
-  if(!idbSaved){
-    const mem=getFallbackPhotos();
-    let previewData="";
-    if(fileBlob instanceof Blob){
-      try{ previewData = await fileToDataURL(fileBlob); }catch(err){}
-    }else if(photoObj.preview){
-      previewData = photoObj.preview;
-    }
-    mem.push({
-      photoId: pid,
-      recordId: rid,
-      "photo.id": pid,
-      "record.id": rid,
-      "photo.file": fn,
-      "date.time": dt,
-      notes: notes,
-      preview: previewData
-    });
-    if(!saveFallbackPhotos(mem)){
-      throw new Error("Local storage quota exceeded for fallback photo");
-    }
-  }
-}
-
-async function dbDeletePhotosForRecord(recordId){
-  const ridStr = String(recordId);
-  if(dbInstance){
-    try{
-      await new Promise((resolve,reject)=>{
-        const tx=dbInstance.transaction(PHOTO_STORE,"readwrite");
-        const store=tx.objectStore(PHOTO_STORE);
-        const idx=store.index("byRecord");
-        const req=idx.openCursor(IDBKeyRange.only(ridStr));
-        req.onsuccess=e=>{
-          const cursor=e.target.result;
-          if(cursor){
-            cursor.delete();
-            cursor.continue();
-          }else{
-            resolve();
-          }
-        };
-        req.onerror=()=>reject(req.error);
-      });
-    }catch(e){
-      console.warn("IDB photo deletion error:", e);
-    }
-  }
-  const mem=getFallbackPhotos().filter(p=>String(p.recordId||p["record.id"])!==ridStr);
-  saveFallbackPhotos(mem);
+  });
 }
 
 function photoBlob(p){
-  if(p.blob instanceof Blob)return p.blob;
-  if(p.preview)return dataURLToBlob(p.preview);
+  if(p.blob instanceof Blob) return p.blob;
+  if(p.dataURL) return dataURLToBlob(p.dataURL);
+  if(p.preview && typeof p.preview === "string" && p.preview.startsWith("data:")) return dataURLToBlob(p.preview);
   return null;
 }
+
 function photoSrc(p){
-  if(p.blob instanceof Blob){
-    const u=URL.createObjectURL(p.blob);
+  const b = photoBlob(p);
+  if(b){
+    const u = URL.createObjectURL(b);
     thumbURLs.push(u);
     return u;
   }
-  return p.preview||"";
-}
-function dataURLToBlob(d){
-  const p=String(d||"").split(","),m=p[0].match(/:(.*?);/),mime=m?m[1]:"application/octet-stream",bin=atob(p[1]||""),arr=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
-  return new Blob([arr],{type:mime});
+  if(p.preview) return p.preview;
+  return "WMPcompass.png";
 }
 
-const METER_FIELDS=new Set(["UTM.east","UTM.north","ellipsoidHt","error.m"]),DEGREE_FIELDS=new Set(["latitude","longitude"]);
-function csvText(v){return`"${String(v??"").replace(/"/g,'""')}"`}
-function csvMeters(v){const n=num(v);return n===null?"NA":n.toFixed(2)}
-function csvDegrees(v){const n=num(v);return n===null?"NA":String(n)}
-function csvCell(f,v){if(METER_FIELDS.has(f))return csvMeters(v);if(DEGREE_FIELDS.has(f))return csvDegrees(v);return csvText(v)}
-function recordField(r,f){if(f==="ellipsoidHt")return r.ellipsoidHt??r.elevation;if(f==="error.m")return r["error.m"]??r["GNSS.error.m"];if(f==="positionSource")return r.positionSource??"unknown";return r[f]}
-function trackField(p,f){if(f==="ellipsoidHt")return p.ellipsoidHt??p.elevation;if(f==="error.m")return p["error.m"]??p["accuracy.m"]??p["GNSS.error.m"];if(f==="positionSource")return p.positionSource??"unknown";return p[f]}
-
-function buildProjectRecordsCSV(){
-  const h=["record.id","project","username","type","latitude","longitude","UTM.zone","UTM.east","UTM.north","ellipsoidHt","error.m","positionSource","date.time","notes"];
-  const rows=getRecords().filter(r=>r.project===currentProject);
-  return[h.join(","),...rows.map(r=>h.map(f=>csvCell(f,recordField(r,f))).join(","))].join("\n");
-}
-function buildProjectTrackingCSV(){
-  const h=["time.utc","latitude","longitude","ellipsoidHt","error.m","positionSource"];
-  const rows=getTrackPoints().filter(p=>p.project===currentProject);
-  return[h.join(","),...rows.map(p=>h.map(f=>csvCell(f,trackField(p,f))).join(","))].join("\n");
-}
-async function buildProjectPhotosCSV(){
-  const ids=new Set(getRecords().filter(r=>r.project===currentProject).map(r=>String(r["record.id"])));
-  const h=["photo.id","record.id","photo.file","date.time","notes"];
-  const rows=(await dbGetPhotos()).filter(p=>ids.has(String(p["record.id"])));
-  return[h.join(","),...rows.map(p=>h.map(f=>csvText(p[f])).join(","))].join("\n");
+function showToast(msg,dur=2000){
+  const t=el("toast");if(!t)return;
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove("show"),dur);
 }
 
-/* High-efficiency ZIP-based .point package builder */
-async function buildNativePointZipBlob(){
-  ensureProjectMetadata(currentProject);
-  const metaStore=getJSON(STORAGE.projectMeta,{});
-  const metadata = metaStore[currentProject] || {
-    projectName: currentProject,
-    deviceId: getDeviceId(),
-    deviceMakeModel: getDeviceMakeModel(),
-    createdAtUTC: new Date().toISOString()
-  };
-  const projRecords = getRecords().filter(r=>r.project===currentProject);
-  const recIds = new Set(projRecords.map(r=>String(r["record.id"])));
-  const projTracks = getTrackPoints().filter(p=>p.project===currentProject);
-  const allPhotos = await dbGetPhotos();
-  const projPhotos = allPhotos.filter(p=>recIds.has(String(p["record.id"])));
+function qualityLabel(e){if(e===null)return"No GNSS";if(e<=5)return"High";if(e<=10)return"Moderate";return"Low"}
+function qualityClass(e){if(e===null)return"neutral";if(e<=5)return"good";if(e<=10)return"moderate";return"poor"}
+function accuracyTierLabel(e){if(e===null)return"Unavailable";if(e<=5)return"Good";if(e<=10)return"Moderate";return"Poor"}
+function fixIsFresh(p=latestPosition){return!!p&&(Date.now()-p.fixMs)<=MAX_FIX_AGE_MS}
 
-  const manifestPhotos = projPhotos.map(p=>({
-    photoId: String(p.photoId||p["photo.id"]),
-    recordId: String(p.recordId||p["record.id"]),
-    "photo.id": String(p["photo.id"]||p.photoId),
-    "record.id": String(p["record.id"]||p.recordId),
-    "photo.file": p["photo.file"]||p.photoFile,
-    "date.time": p["date.time"]||p.dateTime,
-    notes: p.notes||""
-  }));
+function buildPosition(lat,lon,alt,err,source,fixMs){const utm=latLonToUTM(lat,lon);return{latitude:lat,longitude:lon,ellipsoidHt:alt,GNSS_error_m:err,UTM_zone:utm.zone,UTM_east:utm.east,UTM_north:utm.north,positionSource:source,fixMs,time:new Date(fixMs).toISOString()}}
 
-  const manifest = {
-    format: "point-zip-bundle",
-    app: "Point",
-    version: "V1p",
-    exportedAtUTC: new Date().toISOString(),
-    project: currentProject,
-    metadata: metadata,
-    records: projRecords,
-    tracks: projTracks,
-    photos: manifestPhotos
-  };
-
-  const pointZip = new JSZip();
-  pointZip.file("project.json", JSON.stringify(manifest, null, 2));
-  const photoFolder = pointZip.folder("photos");
-  projPhotos.forEach(p=>{
-    const b = photoBlob(p);
-    if(!b) return;
-    const fn = String(p["photo.file"]||"").replace(/^photos\//,"").trim();
-    if(fn) photoFolder.file(fn, b);
-  });
-
-  return await pointZip.generateAsync({type:"blob"});
-}
-
-async function exportProjectDataZip(){
-  if(!readIdentityFromHomeIfVisible())return;
-  if(typeof JSZip==="undefined"){showToast("JSZip library required for export.");return}
-  const ids=new Set(getRecords().filter(r=>r.project===currentProject).map(r=>String(r["record.id"]))),photos=(await dbGetPhotos()).filter(p=>ids.has(String(p["record.id"]))),zip=new JSZip();
-  zip.file("records.csv",buildProjectRecordsCSV());
-  zip.file("photos.csv",await buildProjectPhotosCSV());
-  zip.file("tracking.csv",buildProjectTrackingCSV());
-  zip.file("projectMetadata.txt",buildProjectMetadataText(currentProject));
+function onRealPosition(pos){
+  stopSimulatedGNSS();
+  gnssMessage="";
+  const c=pos.coords;
+  latestPosition=buildPosition(c.latitude,c.longitude,num(c.altitude),num(c.accuracy),SRC_REAL,pos.timestamp);
   
-  // Package native ZIP-based .point archive inside the master ZIP bundle
-  const pointBlob = await buildNativePointZipBlob();
-  zip.file(`${safeFilename(currentProject)}.point`, pointBlob);
-
-  const folder=zip.folder("photos");
-  photos.forEach(p=>{const b=photoBlob(p);if(!b)return;const fn=String(p["photo.file"]||"").replace(/^photos\//,"").trim();if(fn)folder.file(fn,b)});
+  if(!startupPosition){
+    startupPosition = { latitude: c.latitude, longitude: c.longitude, GNSS_error_m: num(c.accuracy) };
+    fetchStartupDeclination(c.latitude, c.longitude);
+  }
   
-  const blob=await zip.generateAsync({type:"blob"});
-  const url=URL.createObjectURL(blob);
-  const link=document.createElement("a");
-  link.href=url;
-  link.download=`${safeFilename(currentProject)}_export.zip`;
-  link.click();
-  setTimeout(()=>URL.revokeObjectURL(url), 2000);
-  showToast("project data exported");
+  renderGNSS();
+  updateMapUserLocation();
 }
 
-/* Universal Native Project Import Handler */
-async function importProjectFile(file){
-  if(!file) return;
-  if(typeof JSZip === "undefined"){
-    showToast("Official JSZip library is required for import", 3500);
+function onGeoError(err){if(err.code===1){gnssMessage="Location permission denied. Allow location access for this site.";showToast("location permission denied",3000)}else if(err.code===2)gnssMessage="Position unavailable. Move to open sky.";else gnssMessage="GNSS timeout. Waiting for a new fix...";renderGNSS()}
+function startGNSS(){if(!window.isSecureContext)gnssMessage="Location requires HTTPS (or localhost). Host the file on a secure site.";if("geolocation"in navigator)navigator.geolocation.watchPosition(onRealPosition,onGeoError,{enableHighAccuracy:true,maximumAge:0,timeout:20000});else gnssMessage="Geolocation is not supported on this device.";if(DEMO_MODE)startSimulatedGNSS();renderGNSS()}
+
+function startSimulatedGNSS(){
+  if(!DEMO_MODE||simTimer)return;
+  let t=0;
+  const tickCallback=()=>{
+    t++;
+    const lat=35.123456+Math.sin(t/18)*.00009,lon=-106.123456+Math.cos(t/21)*.00009;
+    const err=3+Math.abs(Math.sin(t/7))*8;
+    latestPosition=buildPosition(lat,lon,1584.2+Math.sin(t/10),err,SRC_SIM,Date.now());
+    if(!startupPosition){
+      startupPosition = { latitude: lat, longitude: lon, GNSS_error_m: err };
+      fetchStartupDeclination(lat, lon);
+    }
+    renderGNSS();
+    updateMapUserLocation();
+  };
+  tickCallback();
+  simTimer=setInterval(tickCallback,1000);
+}
+
+function stopSimulatedGNSS(){if(simTimer){clearInterval(simTimer);simTimer=null}}
+
+/* NOAA Geomagnetic Declination Calculator Integration */
+async function fetchStartupDeclination(lat, lon){
+  if(declinationCalculationStarted) return;
+  declinationCalculationStarted = true;
+  updateRelocateStartupDisplay();
+
+  const url = `https://www.ngdc.noaa.gov/geomag-web/calculators/calculateDeclination?lat1=${lat.toFixed(5)}&lon1=${lon.toFixed(5)}&resultFormat=json&key=zNEw7`;
+  
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 7000);
+    const resp = await fetch(url, { signal: controller.signal });
+    clearTimeout(timeoutId);
+
+    if(!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    
+    let decVal = null;
+    if(data && Array.isArray(data.result) && data.result.length > 0 && typeof data.result[0].declination === "number"){
+      decVal = data.result[0].declination;
+    } else if(data && typeof data.declination === "number"){
+      decVal = data.declination;
+    }
+
+    if(decVal !== null && Number.isFinite(decVal)){
+      startupDeclination = decVal;
+      const localDate = formatLocalDateOnly(new Date());
+      startupDeclinationDateLocal = localDate;
+      setJSON(STORAGE.lastDeclination, decVal);
+      setJSON(STORAGE.lastDeclinationDate, localDate);
+      startupDeclinationSource = "NOAA WMM Model";
+      startupDeclinationMsg = "";
+    } else {
+      throw new Error("Invalid declination data payload");
+    }
+  } catch(err) {
+    console.warn("NOAA declination live calculation unavailable:", err);
+    const cached = getJSON(STORAGE.lastDeclination, null);
+    const cachedDate = getJSON(STORAGE.lastDeclinationDate, "");
+    if(cached !== null && Number.isFinite(Number(cached))){
+      startupDeclination = Number(cached);
+      startupDeclinationDateLocal = cachedDate || formatLocalDateOnly(new Date());
+      startupDeclinationSource = "Last cached calculation";
+      startupDeclinationMsg = "";
+    } else {
+      startupDeclination = null;
+      startupDeclinationDateLocal = "";
+      startupDeclinationSource = "NA";
+      startupDeclinationMsg = "declination could not be determined.";
+    }
+  }
+  updateRelocateStartupDisplay();
+  updateRelocateDisplay();
+}
+
+function updateRelocateStartupDisplay(){
+  const latEl = el("relocateInitLat");
+  const lonEl = el("relocateInitLon");
+  const errEl = el("relocateInitError");
+  const decValEl = el("relocateDeclinationVal");
+  const decSrcEl = el("relocateDeclinationSourceVal");
+  const decMsgEl = el("relocateDeclinationMsg");
+
+  if(startupPosition){
+    if(latEl) latEl.textContent = `${startupPosition.latitude.toFixed(6)}°`;
+    if(lonEl) lonEl.textContent = `${startupPosition.longitude.toFixed(6)}°`;
+    if(errEl) errEl.textContent = formatRelocateErrorUnits(startupPosition.GNSS_error_m);
+  }
+
+  if(startupDeclination !== null){
+    const d = startupDeclination;
+    const dir = d >= 0 ? "E" : "W";
+    if(decValEl) decValEl.textContent = `${Math.abs(d).toFixed(2)}° ${dir} (${d >= 0 ? "+" : ""}${d.toFixed(2)}°)`;
+    const dateQualifier = startupDeclinationDateLocal ? ` (${startupDeclinationDateLocal})` : "";
+    if(decSrcEl) decSrcEl.textContent = `${startupDeclinationSource || "NOAA WMM Model"}${dateQualifier}`;
+    if(decMsgEl) decMsgEl.textContent = "";
+  } else if(declinationCalculationStarted){
+    if(decValEl) decValEl.textContent = "NA";
+    if(decSrcEl) decSrcEl.textContent = startupDeclinationSource || "NA";
+    if(decMsgEl) decMsgEl.textContent = startupDeclinationMsg || "declination could not be determined.";
+  }
+}
+
+function formatLatLonDegrees(lat, lon){
+  const latHemi = lat >= 0 ? "N" : "S";
+  const lonHemi = lon >= 0 ? "E" : "W";
+  const absLat = Math.abs(lat).toFixed(6);
+  const absLon = Math.abs(lon).toFixed(6);
+  return `${absLat}° ${latHemi}, ${absLon}° ${lonHemi}`;
+}
+
+function renderGNSS(){
+  const p=latestPosition,qp=el("qualityPill"),ro=el("gnssReadout");
+  const fresh=fixIsFresh(p);
+  const err=p?p.GNSS_error_m:null;
+  const cls=fresh?qualityClass(err):"neutral";
+  const label=fresh?qualityLabel(err):"GNSS";
+
+  if(qp){qp.className=`pill ${cls}`;qp.textContent=label}
+
+  if(!p){
+    if(ro){ro.className="status neutral";ro.textContent=gnssMessage||"acquiring position..."}
+    updateRelocateDisplay();
     return;
   }
-  try{
-    let manifest = null;
-    let zipContainer = null;
 
-    try{
-      zipContainer = await JSZip.loadAsync(file);
-    }catch(err){
-      const text = await file.text();
-      manifest = JSON.parse(text);
-    }
+  const s=getSettings();
+  const isPolar=s.positionFormat==="polar";
+  const units=unitLabel();
+  const errDisp=metersToDisplay(err);
+  const errFmt=errDisp===null?"NA":`${errDisp.toFixed(1)} ${units}`;
+  const freshText=fresh?`${qualityLabel(err)} accuracy`:"stale fix";
 
-    if(zipContainer){
-      if(zipContainer.file("project.json")){
-        const text = await zipContainer.file("project.json").async("string");
-        manifest = JSON.parse(text);
-      } else {
-        const nestedPoint = Object.keys(zipContainer.files).find(k=>k.endsWith(".point"));
-        if(nestedPoint){
-          const nestedZipBlob = await zipContainer.file(nestedPoint).async("blob");
-          const nestedZip = await JSZip.loadAsync(nestedZipBlob);
-          const text = await nestedZip.file("project.json").async("string");
-          manifest = JSON.parse(text);
-          zipContainer = nestedZip;
-        } else {
-          showToast("No valid Point project manifest found in archive", 3500);
-          return;
-        }
-      }
-    }
+  let body="";
+  if(isPolar){
+    body=`<div class="utm-prominent">${formatLatLonDegrees(p.latitude,p.longitude)}</div>
+<div>elevation: ${fmtDist(p.ellipsoidHt)} (ellipsoid height)</div>
+<div>horizontal error: ${errFmt} (${freshText})</div>`;
+  }else{
+    body=`<div class="utm-prominent">UTM Zone ${p.UTM_zone} — ${p.UTM_east} m E, ${p.UTM_north} m N</div>
+<div>elevation: ${fmtDist(p.ellipsoidHt)} (ellipsoid height)</div>
+<div>horizontal error: ${errFmt} (${freshText})</div>`;
+  }
 
-    if(!manifest || !manifest.project){
-      showToast("Invalid project bundle", 3000);
-      return;
-    }
+  if(p.positionSource!==SRC_REAL)body+=`<div style="color:var(--yellow);margin-top:4px">(demo simulated position)</div>`;
+  else if(!fresh)body+=`<div style="color:var(--yellow);margin-top:4px">(GNSS fix is stale — move to open sky)</div>`;
 
-    const impProject = String(manifest.project).trim();
-    if(!impProject){
-      showToast("Project file has no project name", 3000);
-      return;
-    }
+  if(ro){ro.className=`status ${cls}`;ro.innerHTML=body}
+  updateRelocateDisplay();
+}
 
-    // Register project in project list
-    const projects = getJSON(STORAGE.projects, ["miscellaneous"]);
-    if(!projects.some(p=>p.toLowerCase()===impProject.toLowerCase())){
-      projects.push(impProject);
-      if(!setJSON(STORAGE.projects, projects)){
-        throw new Error("storage quota reached — could not register project");
-      }
-    }
+function recordField(r,k){return r[k]??r[k.replace(".","_")]??"NA"}
 
-    // Preserve local metadata if already existing, otherwise adopt incoming
-    const metaStore = getJSON(STORAGE.projectMeta, {});
-    if(!metaStore[impProject] && manifest.metadata){
-      metaStore[impProject] = manifest.metadata;
-      setJSON(STORAGE.projectMeta, metaStore);
-    } else {
-      ensureProjectMetadata(impProject);
-    }
-
-    // Merge records (deduplicate by record.id) with quota check
-    if(Array.isArray(manifest.records)){
-      const records = getRecords();
-      const existingIds = new Set(records.map(r=>String(r["record.id"])));
-      manifest.records.forEach(r=>{
-        if(!existingIds.has(String(r["record.id"]))){
-          records.push(r);
-          existingIds.add(String(r["record.id"]));
-        }
-      });
-      if(!saveRecords(records)){
-        throw new Error("storage quota reached — could not save records");
-      }
-    }
-
-    // Merge tracks with quota check
-    if(Array.isArray(manifest.tracks)){
-      const tracks = getTrackPoints();
-      const trackKeys = new Set(tracks.map(t=>`${t.project}_${t["time.utc"]}`));
-      manifest.tracks.forEach(t=>{
-        const k = `${t.project}_${t["time.utc"]}`;
-        if(!trackKeys.has(k)){
-          tracks.push(t);
-          trackKeys.add(k);
-        }
-      });
-      if(!setJSON(STORAGE.track, tracks)){
-        throw new Error("storage quota reached — could not save track points");
-      }
-    }
-
-    // Restore photos into IndexedDB
-    if(Array.isArray(manifest.photos)){
-      for(const p of manifest.photos){
-        const pid = String(p.photoId || p["photo.id"]);
-        const rid = String(p.recordId || p["record.id"]);
-        const fn = String(p["photo.file"] || p.photoFile || "");
-        const pureFn = fn.replace(/^photos\//,"").trim();
-        let blob = null;
-
-        if(zipContainer && pureFn && zipContainer.file(`photos/${pureFn}`)){
-          blob = await zipContainer.file(`photos/${pureFn}`).async("blob");
-        } else if(p.dataURL){
-          blob = dataURLToBlob(p.dataURL);
-        }
-
-        await dbSavePhoto({
-          photoId: pid,
-          recordId: rid,
-          "photo.id": pid,
-          "record.id": rid,
-          "photo.file": fn || `photos/${rid}_01.jpg`,
-          "date.time": p["date.time"]||p.dateTime||new Date().toISOString(),
-          notes: p.notes||""
-        }, blob);
-      }
-    }
-
-    // Switch active project to imported project
-    currentProject = impProject;
-    const s = getSettings();
-    s.project = impProject;
-    saveSettings(s);
-
-    renderOpening();
-    showToast(`Project '${impProject}' imported successfully!`, 3000);
-  }catch(err){
-    console.error("Project import failed:", err);
-    showToast("Import failed: " + (err.message||"invalid format"), 3500);
+function getRecordLocalDisplayTime(r){
+  if(r["date.time.local"]){
+    return String(r["date.time.local"]);
+  }
+  const utcStr = r["date.time"] || r.dateTime;
+  if(!utcStr) return "—";
+  try {
+    const d = new Date(utcStr);
+    if(isNaN(d.getTime())) return String(utcStr);
+    return formatISOLocal(d);
+  } catch(e){
+    return String(utcStr);
   }
 }
 
-function latLonToUTM(lat,lon){const a=6378137,f=1/298.257223563,k0=.9996,e=Math.sqrt(f*(2-f)),zn=Math.floor((lon+180)/6)+1,lo=(zn-1)*6-180+3,lr=degToRad(lat),lor=degToRad(lon),lor0=degToRad(lo),eps=e*e/(1-e*e),N=a/Math.sqrt(1-e*e*Math.sin(lr)**2),T=Math.tan(lr)**2,C=eps*Math.cos(lr)**2,A=Math.cos(lr)*(lor-lor0),M=a*((1-e*e/4-3*e**4/64-5*e**6/256)*lr-(3*e*e/8+3*e**4/32+45*e**6/1024)*Math.sin(2*lr)+(15*e**4/256+45*e**6/1024)*Math.sin(4*lr)-(35*e**6/3072)*Math.sin(6*lr));const east=k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T**2+72*C-58*eps)*A**5/120)+500000;let north=k0*(M+N*Math.tan(lr)*(A**2/2+(5-T+9*C+4*C**2)*A**4/24+(61-58*T+T**2+600*C-330*eps)*A**6/720));const hemi=lat>=0?"N":"S";if(lat<0)north+=10000000;return{zone:`${zn}${hemi}`,east,north}}
-function haversineDistanceMeters(a,b,c,d){const R=6371000,p1=degToRad(a),p2=degToRad(c),dp=degToRad(c-a),dl=degToRad(d-b),x=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
-
 function recordMatchesSearch(r,q){
-  const n=String(q||"").trim().toLowerCase();if(!n)return true;
-  return[r["record.id"],r.type,r.username,r["date.time"],r.notes,r.latitude,r.longitude,r["UTM.zone"],r["UTM.east"],r["UTM.north"],recordField(r,"error.m"),recordField(r,"positionSource")].some(v=>String(v??"").toLowerCase().includes(n));
+  if(!q)return true;
+  const n=q.toLowerCase();
+  const localTime = getRecordLocalDisplayTime(r);
+  return[r["record.id"],r.type,r.username,localTime,r.notes,r.latitude,r.longitude,r["UTM.zone"],r["UTM.east"],r["UTM.north"],recordField(r,"error.m"),recordField(r,"positionSource")].some(v=>String(v??"").toLowerCase().includes(n));
 }
 function recordMatchesType(r,t){return!t||t==="all"||r.type===t}
-function recordMatchesDate(r,d){return!d||String(r["date.time"]||"").slice(0,10)===d}
+function recordMatchesDate(r,d){
+  if(!d) return true;
+  const localTime = getRecordLocalDisplayTime(r);
+  return localTime.slice(0,10) === d;
+}
 function filteredProjectRecords(){
-  const s=el("recordSearchInput").value,t=el("recordTypeFilter").value,d=el("recordDateFilter").value,all=getRecords().filter(r=>r.project===currentProject).sort((a,b)=>String(b["date.time"]).localeCompare(String(a["date.time"])));
+  const s=el("recordSearchInput").value,t=el("recordTypeFilter").value,d=el("recordDateFilter").value;
+  const all=getRecords().filter(r=>r.project===currentProject).sort((a,b)=>String(b["date.time"]).localeCompare(String(a["date.time"])));
   return{projectRecords:all,filtered:all.filter(r=>recordMatchesSearch(r,s)&&recordMatchesType(r,t)&&recordMatchesDate(r,d))};
 }
 
 async function renderReview(){
-  el("reviewProjectLabel").textContent=`Project: ${currentProject||"—"}`;
+  updateGlobalSubtitles();
   const x=filteredProjectRecords();
   el("recordResultCount").textContent=`Showing ${x.filtered.length} of ${x.projectRecords.length} records`;
   if(!x.projectRecords.length){el("recordList").innerHTML=`<div class="empty">No records for this project yet. Tap survey to record points.</div>`;return}
   if(!x.filtered.length){el("recordList").innerHTML=`<div class="empty">No records match your search or filter.</div>`;return}
   const allPhotos = await dbGetPhotos();
-  const counts = new Map();
+  const photoCounts = {};
   allPhotos.forEach(p=>{
     const rid = String(p.recordId || p["record.id"]);
-    counts.set(rid, (counts.get(rid)||0) + 1);
+    photoCounts[rid] = (photoCounts[rid] || 0) + 1;
   });
 
   el("recordList").innerHTML=x.filtered.map(r=>{
-    const count = counts.get(String(r["record.id"])) || 0;
-    return `<article class="record-card" data-record-id="${escapeHTML(r["record.id"])}" tabindex="0">
-      <div class="field-row"><strong>${escapeHTML(r.type)}</strong><span>${escapeHTML(r["record.id"])}</span></div>
-      <div class="field-row"><span>User</span><span>${escapeHTML(r.username)}</span></div>
-      <div class="field-row"><span>Date/time (UTC)</span><span>${escapeHTML(r["date.time"])}</span></div>
-      <div class="field-row"><span>UTM</span><span>${escapeHTML(r["UTM.zone"])} ${Number(r["UTM.east"]).toFixed(1)} E / ${Number(r["UTM.north"]).toFixed(1)} N</span></div>
+    const count = photoCounts[String(r["record.id"])] || 0;
+    const localTime = getRecordLocalDisplayTime(r);
+    return `<article class="record-card" data-record-id="${escapeHTML(r["record.id"])}" tabindex="0" role="button">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong style="font-size:18px;text-transform:lowercase;color:var(--ochre)">${escapeHTML(r.type||"artifact")}</strong>
+        <span class="pill neutral">${escapeHTML(r["record.id"])}</span>
+      </div>
+      <div class="field-row"><span>Time (Local)</span><span>${escapeHTML(localTime)}</span></div>
+      <div class="field-row"><span>Position</span><span>${escapeHTML(r["UTM.zone"]?`UTM ${r["UTM.zone"]}: ${r["UTM.east"]}m E, ${r["UTM.north"]}m N`:`${r.latitude}, ${r.longitude}`)}</span></div>
       <div class="field-row"><span>Notes</span><span>${escapeHTML(r.notes||"—")}</span></div>
       <div class="field-row"><span>Photos</span><span>${count}</span></div>
       <p class="helper" style="margin:10px 0 0">Tap to review photos and details.</p>
@@ -1630,16 +1956,16 @@ async function renderDetail(){
   currentRecordPhotos = await getPhotosForRecord(r["record.id"]);
   
   const m=v=>{const n=num(v);return n===null?"NA":n.toFixed(1)+" m"};
+  const localTime = getRecordLocalDisplayTime(r);
+
   el("detailContent").innerHTML=`<div class="card">
-    <h2>${escapeHTML(r.type)}</h2>
     <div class="field-row"><span>Record ID</span><span>${escapeHTML(r["record.id"])}</span></div>
-    <div class="field-row"><span>Project</span><span>${escapeHTML(r.project)}</span></div>
-    <div class="field-row"><span>Username</span><span>${escapeHTML(r.username)}</span></div>
-    <div class="field-row"><span>Date/time</span><span>${escapeHTML(r["date.time"])}</span></div>
-    <div class="field-row"><span>Latitude</span><span>${Number(r.latitude).toFixed(6)}</span></div>
-    <div class="field-row"><span>Longitude</span><span>${Number(r.longitude).toFixed(6)}</span></div>
-    <div class="field-row"><span>UTM</span><span>${escapeHTML(r["UTM.zone"])} ${Number(r["UTM.east"]).toFixed(1)} E / ${Number(r["UTM.north"]).toFixed(1)} N</span></div>
-    <div class="field-row"><span>elevation</span><span>${m(recordField(r,"ellipsoidHt"))} (ellipsoid height)</span></div>
+    <div class="field-row"><span>Type</span><span>${escapeHTML(r.type||"—")}</span></div>
+    <div class="field-row"><span>Time (Local)</span><span>${escapeHTML(localTime)}</span></div>
+    <div class="field-row"><span>Latitude</span><span>${escapeHTML(r.latitude)}</span></div>
+    <div class="field-row"><span>Longitude</span><span>${escapeHTML(r.longitude)}</span></div>
+    <div class="field-row"><span>UTM</span><span>Zone ${escapeHTML(r["UTM.zone"])}, ${escapeHTML(r["UTM.east"])} m E, ${escapeHTML(r["UTM.north"])} m N</span></div>
+    <div class="field-row"><span>Elevation</span><span>${m(recordField(r,"ellipsoidHt"))} (ellipsoid height)</span></div>
     <div class="field-row"><span>error.m</span><span>${m(recordField(r,"error.m"))}</span></div>
     <div class="field-row"><span>positionSource</span><span>${escapeHTML(recordField(r,"positionSource"))}</span></div>
     <label for="detailNotes">Notes</label>
@@ -1819,28 +2145,27 @@ function setNorthAngle(target){
   northAngle += ((((target - northAngle + 540) % 360) + 360) % 360) - 180;
   const dial = el("compassNorthDial");
   if(dial) dial.style.transform = `rotate(${northAngle}deg)`;
+
+  const mnTrack = el("compassMagNorthTrack");
+  if(mnTrack){
+    if(startupDeclination !== null && Number.isFinite(startupDeclination)){
+      mnTrack.style.display = "block";
+      // Offset MN track by -declination relative to TN dial
+      mnTrack.style.transform = `rotate(${-startupDeclination}deg)`;
+    } else {
+      mnTrack.style.display = "none";
+    }
+  }
 }
 
 function updateRelocateDisplay(){
-  if(!pages.relocate.classList.contains("active"))return;
-  if(!relocateTargetRecord)setupRelocateView(DEFAULT_RELOCATE_TARGET);
+  if(!pages.relocate || !pages.relocate.classList.contains("active"))return;
+  if(!relocateTargetRecord)relocateTargetRecord={...DEFAULT_RELOCATE_TARGET};
+
   el("relocateRecordId").textContent = relocateTargetRecord["record.id"] || "—";
   el("relocateType").textContent = relocateTargetRecord.type || "—";
   el("relocateNotes").textContent = relocateTargetRecord.notes || "—";
   el("relocateTargetError").textContent = formatRelocateErrorUnits(targetError(relocateTargetRecord));
-
-  // Magnetic North Marker positioning on dial relative to True North (0deg dial position)
-  const magMarker = el("compassMagNorthMarker");
-  if(magMarker){
-    if(startupDeclination !== null && Number.isFinite(startupDeclination)){
-      magMarker.style.display = "flex";
-      // Magnetic North is offset from True North by -declination on the compass circle
-      const magOffset = -startupDeclination;
-      magMarker.style.transform = `translateX(-50%) rotate(${magOffset}deg) translateY(-85px) rotate(${-magOffset}deg)`;
-    } else {
-      magMarker.style.display = "none";
-    }
-  }
 
   if(!latestPosition)return;
   const t=relocateTargetRecord,p=latestPosition,tLat=Number(t.latitude),tLon=Number(t.longitude);
@@ -1963,7 +2288,7 @@ function refreshMapMarkers(){
 
   const projRecords = getRecords().filter(r => r.project === currentProject);
   el("mapStatusPill").textContent = `${projRecords.length} record${projRecords.length===1?"":"s"}`;
-  el("mapProjectLabel").textContent = `Project: ${currentProject || "miscellaneous"}`;
+  updateGlobalSubtitles();
 
   projRecords.forEach(r => {
     const lat = num(r.latitude);
@@ -1978,10 +2303,12 @@ function refreshMapMarkers(){
     const popupHTML = `
       <div class="map-popup-title">${escapeHTML(r.type || "Artifact")}</div>
       <div class="map-popup-meta">ID: ${escapeHTML(r["record.id"])}</div>
-      <div class="map-popup-meta">${escapeHTML(r["date.time"] || "")}</div>
-      <button class="map-popup-btn" onclick="openDetail('${escapeHTML(r["record.id"])}')">view record</button>
+      <div class="map-popup-meta">Time: ${escapeHTML(getRecordLocalDisplayTime(r))}</div>
+      <button class="map-popup-btn" onclick="window.openDetailFromMap('${escapeHTML(r["record.id"])}')">view record</button>
     `;
-    const popup = new maplibregl.Popup({offset: 12, closeButton: true}).setHTML(popupHTML);
+
+    const popup = new maplibregl.Popup({offset: 14, closeButton: false})
+      .setHTML(popupHTML);
 
     const marker = new maplibregl.Marker({element: markerEl})
       .setLngLat([lon, lat])
@@ -1992,424 +2319,240 @@ function refreshMapMarkers(){
   });
 }
 
-function showPage(n){
-  closeLightbox();
-  Object.values(pages).forEach(p=>p.classList.remove("active"));
-  pages[n].classList.add("active");
-  
-  // Update bottom navigation bar active button
-  document.querySelectorAll(".bottom-nav-btn").forEach(btn=>{
-    btn.classList.toggle("active", btn.dataset.nav === n);
+window.openDetailFromMap = function(recordId){
+  openDetail(recordId);
+};
+
+/* CSV Builder Utilities */
+function csvText(v){if(v===null||v===undefined)return"";let s=String(v);return/[",\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s}
+function buildProjectRecordsCSV(){
+  const h=["record.id","project","username","type","latitude","longitude","UTM.zone","UTM.east","UTM.north","ellipsoidHt","error.m","positionSource","date.time","date.time.local","notes"];
+  const rows=getRecords().filter(r=>r.project===currentProject);
+  return[h.join(","),...rows.map(r=>h.map(f=>{
+    if(f === "date.time.local") return csvText(getRecordLocalDisplayTime(r));
+    return csvText(recordField(r,f));
+  }).join(","))].join("\n");
+}
+function buildProjectTrackingCSV(){
+  const h=["time.utc","latitude","longitude","ellipsoidHt","error.m","positionSource"];
+  const rows=getTrackPoints().filter(p=>p.project===currentProject);
+  return[h.join(","),...rows.map(p=>h.map(f=>csvText(recordField(p,f))).join(","))].join("\n");
+}
+async function buildProjectPhotosCSV(){
+  const ids=new Set(getRecords().filter(r=>r.project===currentProject).map(r=>String(r["record.id"])));
+  const h=["photo.id","record.id","photo.file","date.time","notes"];
+  const rows=(await dbGetPhotos()).filter(p=>ids.has(String(p["record.id"])));
+  return[h.join(","),...rows.map(p=>h.map(f=>csvText(p[f])).join(","))].join("\n");
+}
+
+/* High-efficiency ZIP-based .point package builder */
+async function buildNativePointZipBlob(){
+  ensureProjectMetadata(currentProject);
+  const metaStore=getJSON(STORAGE.projectMeta,{});
+  const metadata = metaStore[currentProject] || {
+    projectName: currentProject,
+    deviceId: getDeviceId(),
+    deviceMakeModel: getDeviceMakeModel(),
+    createdAtUTC: new Date().toISOString()
+  };
+  const projRecords = getRecords().filter(r=>r.project===currentProject);
+  const recIds = new Set(projRecords.map(r=>String(r["record.id"])));
+  const projTracks = getTrackPoints().filter(p=>p.project===currentProject);
+  const allPhotos = await dbGetPhotos();
+  const projPhotos = allPhotos.filter(p=>recIds.has(String(p["record.id"])));
+
+  const manifestPhotos = projPhotos.map(p=>({
+    photoId: String(p.photoId||p["photo.id"]),
+    recordId: String(p.recordId||p["record.id"]),
+    "photo.id": String(p["photo.id"]||p.photoId),
+    "record.id": String(p["record.id"]||p.recordId),
+    "photo.file": p["photo.file"]||p.photoFile,
+    "date.time": p["date.time"]||p.dateTime,
+    notes: p.notes||""
+  }));
+
+  const manifest = {
+    format: "point-zip-bundle",
+    app: "Point",
+    version: "V1q",
+    exportedAtUTC: new Date().toISOString(),
+    project: currentProject,
+    metadata: metadata,
+    records: projRecords,
+    tracks: projTracks,
+    photos: manifestPhotos
+  };
+
+  const pointZip = new JSZip();
+  pointZip.file("project.json", JSON.stringify(manifest, null, 2));
+  const photoFolder = pointZip.folder("photos");
+  projPhotos.forEach(p=>{
+    const b = photoBlob(p);
+    if(!b) return;
+    const fn = String(p["photo.file"]||"").replace(/^photos\//,"").trim();
+    if(fn) photoFolder.file(fn, b);
   });
 
-  el("surveyStickyFooter").style.display = n==="survey" ? "flex" : "none";
-  el("recordsStickyFooter").style.display = n==="review" ? "flex" : "none";
-  el("detailStickyFooter").style.display = n==="detail" ? "flex" : "none";
+  return await pointZip.generateAsync({type:"blob"});
+}
+
+async function exportProjectDataZip(){
+  if(!readIdentityFromHomeIfVisible())return;
+  if(typeof JSZip==="undefined"){showToast("JSZip library required for export.");return}
+  const ids=new Set(getRecords().filter(r=>r.project===currentProject).map(r=>String(r["record.id"]))),photos=(await dbGetPhotos()).filter(p=>ids.has(String(p["record.id"]))),zip=new JSZip();
+  zip.file("records.csv",buildProjectRecordsCSV());
+  zip.file("photos.csv",await buildProjectPhotosCSV());
+  zip.file("tracking.csv",buildProjectTrackingCSV());
+  zip.file("projectMetadata.txt",buildProjectMetadataText(currentProject));
   
-  if(n==="survey")renderSurvey();
-  if(n==="review")renderReview();
-  if(n==="settings")renderSettings();
-  if(n==="relocate")setupRelocateView(relocateTargetRecord);
-  if(n==="map"){
-    if(!mapInstance) initMapLibre();
-    else {
-      refreshMapMarkers();
-      updateMapUserLocation();
-      setTimeout(()=>{ if(mapInstance) mapInstance.resize(); }, 150);
-    }
+  // Package native ZIP-based .point archive inside the master ZIP bundle
+  const pointBlob = await buildNativePointZipBlob();
+  zip.file(`${safeFilename(currentProject)}.point`, pointBlob);
+
+  const folder=zip.folder("photos");
+  photos.forEach(p=>{const b=photoBlob(p);if(!b)return;const fn=String(p["photo.file"]||"").replace(/^photos\//,"").trim();if(fn)folder.file(fn,b)});
+  
+  const blob=await zip.generateAsync({type:"blob"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download=`${safeFilename(currentProject)}_export.zip`;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+  showToast("project data exported");
+}
+
+/* Universal Native Project Import Handler */
+async function importProjectFile(file){
+  if(!file) return;
+  if(typeof JSZip === "undefined"){
+    showToast("Official JSZip library is required for import", 3500);
+    return;
   }
-}
+  try{
+    let manifest = null;
+    let zipContainer = null;
 
-function renderSurvey(){
-  el("surveyContext").textContent=`${currentProject||"miscellaneous"} — ${currentUsername||"—"}`;
-  renderTrackingButton();
-  renderGNSS();
-}
-
-function bindEvents(){
-  bindNewOption("projectSelect","newProjectInput");
-  bindNewOption("usernameSelect","newUsernameInput");
-
-  // Bottom Navigation Bar Action Bindings
-  document.querySelectorAll(".bottom-nav-btn").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      const target=btn.dataset.nav;
-      if(target==="home"){
-        showPage("home");
-      }else if(target==="survey"){
-        if(!readIdentityFromHomeIfVisible())return;
-        enableHeading().catch(()=>{});
-        showPage("survey");
-      }else if(target==="review"){
-        if(!readIdentityFromHomeIfVisible())return;
-        showPage("review");
-      }else if(target==="map"){
-        if(!readIdentityFromHomeIfVisible())return;
-        showPage("map");
-      }else if(target==="relocate"){
-        enableHeading().catch(()=>{});
-        if(!relocateTargetRecord) setupRelocateView(DEFAULT_RELOCATE_TARGET);
-        showPage("relocate");
-      }else if(target==="settings"){
-        showPage("settings");
-      }
-    });
-  });
-
-  el("startSurveyBtn").addEventListener("click",()=>{
-    if(!readIdentityFromHome())return;
-    enableHeading().catch(()=>{});
-    if(!isMiscellaneousProject()){
-      trackingActive=true;
-      showToast("tracking started");
-    }
-    showPage("survey");
-  });
-
-  el("homeExportBtn").addEventListener("click",exportProjectDataZip);
-
-  el("homeImportBtn").addEventListener("click",()=>{
-    el("projectFileInput").click();
-  });
-
-  el("projectFileInput").addEventListener("change",async e=>{
-    const file = e.target.files && e.target.files[0];
     try{
-      if(file){
-        await importProjectFile(file);
-      }
-    }finally{
-      e.target.value = "";
+      zipContainer = await JSZip.loadAsync(file);
+    }catch(err){
+      const text = await file.text();
+      manifest = JSON.parse(text);
     }
-  });
 
-  document.querySelectorAll(".type-btn").forEach(b=>b.addEventListener("click",()=>beginRecord(b.dataset.type)));
-
-  el("cancelLowAccuracyBtn").addEventListener("click",()=>{
-    pendingType=null;pendingPosition=null;
-    el("lowAccuracyModal").classList.remove("active");
-  });
-
-  el("confirmLowAccuracyBtn").addEventListener("click",()=>{
-    const t=pendingType,p=pendingPosition;
-    pendingType=null;pendingPosition=null;
-    el("lowAccuracyModal").classList.remove("active");
-    if(t&&p)savePoint(t,p);
-  });
-
-  // Delete modal bindings
-  el("cancelDeleteRecordBtn").addEventListener("click",()=>{
-    el("deleteRecordModal").classList.remove("active");
-  });
-  el("confirmDeleteRecordBtn").addEventListener("click",confirmDeleteRecord);
-
-  el("reviewBtn").addEventListener("click",()=>showPage("review"));
-  el("settingsBtn").addEventListener("click",()=>showPage("settings"));
-  el("surveyHomeBtn").addEventListener("click",()=>showPage("home"));
-  el("surveyExportDataBtn").addEventListener("click",exportProjectDataZip);
-
-  el("mapBasemapToggleBtn").addEventListener("click", toggleMapBasemap);
-  el("mapCenterUserBtn").addEventListener("click", centerMapOnUser);
-
-  el("backToRecordsBtn").addEventListener("click",()=>showPage("review"));
-  el("backToDetailFromRelocateBtn").addEventListener("click",()=>{
-    if(selectedRecord){
-      showPage("detail");
-    }else{
-      showPage("review");
-    }
-  });
-
-  el("recordsExportDataBtn").addEventListener("click",exportProjectDataZip);
-  el("trackingToggleBtn").addEventListener("click",()=>{
-    if(isMiscellaneousProject()){
-      showToast("tracking disabled for miscellaneous project",2500);
-      return;
-    }
-    trackingActive=!trackingActive;
-    renderTrackingButton();
-    showToast(trackingActive?"tracking":"tracking off");
-  });
-
-  el("detailStickyAddPhotoBtn").addEventListener("click",()=>el("photoInput").click());
-  el("detailStickyRelocateBtn").addEventListener("click",()=>{
-    if(!selectedRecord)return;
-    enableHeading().catch(()=>{});
-    openRelocate(selectedRecord["record.id"]);
-  });
-
-  /* Lightbox event bindings */
-  el("lightboxCloseBtn").addEventListener("click", closeLightbox);
-  el("lightboxPrevBtn").addEventListener("click", lightboxPrev);
-  el("lightboxNextBtn").addEventListener("click", lightboxNext);
-
-  const stage = el("lightboxStage");
-  stage.addEventListener("touchstart", e => {
-    touchStartX = e.changedTouches[0].screenX;
-  }, {passive:true});
-  stage.addEventListener("touchend", e => {
-    touchEndX = e.changedTouches[0].screenX;
-    handleLightboxSwipe();
-  }, {passive:true});
-
-  function handleLightboxSwipe(){
-    const diff = touchEndX - touchStartX;
-    if(Math.abs(diff) > 40){
-      if(diff < 0) lightboxNext();
-      else lightboxPrev();
-    }
-  }
-
-  /* Global Page Swipe Gesture Bindings */
-  window.addEventListener("touchstart", e => {
-    if(e.touches && e.touches.length === 1){
-      globalTouchStartX = e.touches[0].clientX;
-      globalTouchStartY = e.touches[0].clientY;
-      globalTouchEndX = globalTouchStartX;
-      globalTouchEndY = globalTouchStartY;
-    }
-  }, {passive:true});
-
-  window.addEventListener("touchmove", e => {
-    if(e.touches && e.touches.length === 1){
-      globalTouchEndX = e.touches[0].clientX;
-      globalTouchEndY = e.touches[0].clientY;
-    }
-  }, {passive:true});
-
-  window.addEventListener("touchend", e => {
-    // Ignore swipe events inside active modals or interactive map view
-    if(el("lightboxModal").classList.contains("active") || el("deleteRecordModal").classList.contains("active") || el("lowAccuracyModal").classList.contains("active")) return;
-    
-    // Check if touch target is inside map container (allow map panning without changing pages)
-    if(e.target && e.target.closest("#mapContainerWrapper")) return;
-
-    const diffX = globalTouchEndX - globalTouchStartX;
-    const diffY = globalTouchEndY - globalTouchStartY;
-
-    if(Math.abs(diffX) > 60 && Math.abs(diffX) > 1.4 * Math.abs(diffY)){
-      if(diffX < 0){
-        // Swiped Left -> Move forward in page order
-        navigateRelativePage("left");
+    if(zipContainer){
+      if(zipContainer.file("project.json")){
+        const text = await zipContainer.file("project.json").async("string");
+        manifest = JSON.parse(text);
       } else {
-        // Swiped Right -> Move backward in page order
-        navigateRelativePage("right");
+        const nestedPoint = Object.keys(zipContainer.files).find(k=>k.endsWith(".point"));
+        if(nestedPoint){
+          const nestedZipBlob = await zipContainer.file(nestedPoint).async("blob");
+          const nestedZip = await JSZip.loadAsync(nestedZipBlob);
+          const text = await nestedZip.file("project.json").async("string");
+          manifest = JSON.parse(text);
+          zipContainer = nestedZip;
+        }
       }
     }
-  }, {passive:true});
 
-  el("recordSearchInput").addEventListener("input",renderReview);
-  el("recordTypeFilter").addEventListener("change",renderReview);
-  el("recordDateFilter").addEventListener("change",renderReview);
-  el("clearRecordFiltersBtn").addEventListener("click",()=>{
-    el("recordSearchInput").value="";
-    el("recordTypeFilter").value="all";
-    el("recordDateFilter").value="";
-    renderReview();
-  });
+    if(!manifest || !manifest.project){
+      throw new Error("Invalid project manifest structure.");
+    }
 
-  el("saveSettingsBtn").addEventListener("click",()=>{
-    const s=getSettings();
-    s.positionFormat=el("positionFormatSelect").value||"utm";
-    s.units=el("unitsSelect").value||"meters";
-    s.project=currentProject;
-    s.username=currentUsername;
+    const impProject = manifest.project;
+    ensureProjectMetadata(impProject);
+
+    // Merge metadata
+    if(manifest.metadata){
+      const metaStore = getJSON(STORAGE.projectMeta, {});
+      if(!metaStore[impProject]){
+        metaStore[impProject] = manifest.metadata;
+        setJSON(STORAGE.projectMeta, metaStore);
+      }
+    }
+
+    // Register project in list
+    const projList = getJSON(STORAGE.projects, ["miscellaneous"]);
+    if(!projList.includes(impProject)){
+      projList.push(impProject);
+      setJSON(STORAGE.projects, projList);
+    }
+
+    // Merge records (dedup by record.id) with quota check
+    if(Array.isArray(manifest.records)){
+      const records = getRecords();
+      const existingIds = new Set(records.map(r=>String(r["record.id"])));
+      manifest.records.forEach(r=>{
+        if(!existingIds.has(String(r["record.id"]))){
+          records.push(r);
+          existingIds.add(String(r["record.id"]));
+        }
+      });
+      if(!saveRecords(records)){
+        throw new Error("storage quota reached — could not save records");
+      }
+    }
+
+    // Merge tracks with quota check
+    if(Array.isArray(manifest.tracks)){
+      const tracks = getTrackPoints();
+      const trackKeys = new Set(tracks.map(t=>`${t.project}_${t["time.utc"]}`));
+      manifest.tracks.forEach(t=>{
+        const k = `${t.project}_${t["time.utc"]}`;
+        if(!trackKeys.has(k)){
+          tracks.push(t);
+          trackKeys.add(k);
+        }
+      });
+      if(!setJSON(STORAGE.track, tracks)){
+        throw new Error("storage quota reached — could not save track points");
+      }
+    }
+
+    // Restore photos into IndexedDB
+    if(Array.isArray(manifest.photos)){
+      for(const p of manifest.photos){
+        const pid = String(p.photoId || p["photo.id"]);
+        const rid = String(p.recordId || p["record.id"]);
+        const fn = String(p["photo.file"] || p.photoFile || "");
+        const pureFn = fn.replace(/^photos\//,"").trim();
+        let blob = null;
+
+        if(zipContainer && pureFn && zipContainer.file(`photos/${pureFn}`)){
+          blob = await zipContainer.file(`photos/${pureFn}`).async("blob");
+        } else if(p.dataURL){
+          blob = dataURLToBlob(p.dataURL);
+        }
+
+        await dbSavePhoto({
+          photoId: pid,
+          recordId: rid,
+          "photo.id": pid,
+          "record.id": rid,
+          "photo.file": fn || `photos/${rid}_01.jpg`,
+          "date.time": p["date.time"]||p.dateTime||new Date().toISOString(),
+          notes: p.notes||""
+        }, blob);
+      }
+    }
+
+    // Switch active project to imported project
+    currentProject = impProject;
+    const s = getSettings();
+    s.project = impProject;
     saveSettings(s);
-    showToast("settings saved");
-    renderSurvey();
-  });
 
-  el("photoInput").addEventListener("change",async e=>{
-    const file = e.target.files && e.target.files[0];
-    try {
-      if(file){
-        await addPhotoFile(file);
-      }
-    } finally {
-      e.target.value="";
-    }
-  });
-
-  window.addEventListener("point:maplibre-ready", ()=>{
-    if(pages.map && pages.map.classList.contains("active") && !mapInstance){
-      initMapLibre();
-    }
-  });
-}
-
-function fillSelect(sel,vals,current,newLabel){
-  sel.innerHTML="";
-  vals.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;sel.appendChild(o)});
-  const n=document.createElement("option");
-  n.value="__new__";
-  n.textContent=newLabel;
-  sel.appendChild(n);
-  sel.value=vals.includes(current)?current:(vals[0]||"__new__");
-}
-
-function renderOpening(){
-  fillSelect(el("projectSelect"),getJSON(STORAGE.projects,["miscellaneous"]),currentProject,"New project...");
-  fillSelect(el("usernameSelect"),getJSON(STORAGE.usernames,[]),currentUsername,"New username...");
-  el("newProjectInput").style.display=el("projectSelect").value==="__new__"?"block":"none";
-  el("newUsernameInput").style.display=el("usernameSelect").value==="__new__"?"block":"none";
-}
-
-function renderSettings(){
-  const s=getSettings();
-  el("settingsProjectDisplay").textContent=currentProject||s.project||"—";
-  el("settingsUsernameDisplay").textContent=currentUsername||s.username||"—";
-  el("positionFormatSelect").value=s.positionFormat||"utm";
-  el("unitsSelect").value=s.units||"meters";
-}
-
-function maybeAddValue(k,v){
-  const c=String(v||"").trim();if(!c)return null;
-  const list=getJSON(k,[]),ex=list.find(i=>i.toLowerCase()===c.toLowerCase());
-  if(ex)return ex;
-  list.push(c);setJSON(k,list);
-  if(k===STORAGE.projects)ensureProjectMetadata(c);
-  return c;
-}
-
-function readIdentityFromHome(){
-  let p=el("projectSelect").value,u=el("usernameSelect").value;
-  if(p==="__new__")p=maybeAddValue(STORAGE.projects,el("newProjectInput").value);
-  if(u==="__new__")u=maybeAddValue(STORAGE.usernames,el("newUsernameInput").value);
-  if(!p||!u){showToast("Select project and username.");return false}
-  currentProject=p;currentUsername=u;
-  ensureProjectMetadata(p);
-  const s=getSettings();s.project=p;s.username=u;saveSettings(s);
-  renderOpening();
-  renderTrackingButton();
-  return true;
-}
-
-function readIdentityFromHomeIfVisible(){return pages.home.classList.contains("active")?readIdentityFromHome():true}
-function bindNewOption(s,i){el(s).addEventListener("change",()=>{el(i).style.display=el(s).value==="__new__"?"block":"none"})}
-
-function pointBlockReason(p,checkAge){
-  if(!p)return"GNSS is still acquiring.";
-  if(p.positionSource!==SRC_REAL)return"demo position — point not saved";
-  if(checkAge&&!fixIsFresh(p))return"GNSS fix is stale — point not saved";
-  return null;
-}
-
-function beginRecord(type){
-  const p=latestPosition,why=pointBlockReason(p,true);
-  if(why){showToast(why,2500);return}
-  const snapshot={...p,tapDate:new Date()};
-  if(p.GNSS_error_m!==null&&p.GNSS_error_m>LOW_ACCURACY_M){
-    pendingType=type;pendingPosition=snapshot;
-    el("lowAccuracyModal").classList.add("active");return;
+    renderOpening();
+    updateGlobalSubtitles();
+    showToast(`Project '${impProject}' imported successfully!`, 3000);
+  }catch(err){
+    console.error("Import error:", err);
+    showToast(`Import failed: ${err.message || "Invalid archive"}`, 4000);
   }
-  savePoint(type,snapshot);
 }
 
-function savePoint(type,p){
-  const why=pointBlockReason(p,false);
-  if(why){showToast(why,2500);return}
-  const records=getRecords(),ids=new Set(records.map(r=>String(r["record.id"])));
-  const {id,date}=uniqueDateTimeId(ids,p.tapDate||new Date());
-  records.push({
-    "record.id":id,
-    project:currentProject,
-    username:currentUsername,
-    type:type,
-    latitude:p.latitude,
-    longitude:p.longitude,
-    "UTM.zone":p.UTM_zone,
-    "UTM.east":p.UTM_east,
-    "UTM.north":p.UTM_north,
-    ellipsoidHt:p.ellipsoidHt??"NA",
-    "error.m":p.GNSS_error_m??"NA",
-    positionSource:p.positionSource,
-    "date.time":date.toISOString(),
-    notes:""
-  });
-  if(!saveRecords(records)){storageFull();return}
-  showToast("point saved");
-  renderReview();
-}
-
-function storageFull(){showToast("Local storage full.",3500)}
-
-function makeDateTimeId(d){const p=(n,l=2)=>String(n).padStart(l,"0");return[d.getUTCFullYear(),p(d.getUTCMonth()+1),p(d.getUTCDate()),p(d.getUTCHours()),p(d.getUTCMinutes()),p(d.getUTCSeconds()),p(d.getUTCMilliseconds(),3)].join("")}
-function uniqueDateTimeId(ids,start=new Date()){let d=new Date(start.getTime()),id=makeDateTimeId(d);while(ids.has(id)){d=new Date(d.getTime()+1);id=makeDateTimeId(d)}return{id,date:d}}
-
-function getJSON(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
-function setJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
-function getRecords(){return getJSON(STORAGE.records,[])}
-function saveRecords(v){return setJSON(STORAGE.records,v)}
-function getTrackPoints(){return getJSON(STORAGE.track,[])}
-function getSettings(){return getJSON(STORAGE.settings,{project:"",username:"",positionFormat:"utm",units:"meters"})}
-function saveSettings(s){return setJSON(STORAGE.settings,s)}
-
-function ensureDefaults(){
-  const p=getJSON(STORAGE.projects,[]);
-  if(!p.includes("miscellaneous")){p.unshift("miscellaneous");setJSON(STORAGE.projects,p)}
-  ensureProjectMetadata("miscellaneous");
-  const s=getSettings();
-  if(!s.project)s.project="miscellaneous";
-  if(!s.positionFormat)s.positionFormat="utm";
-  if(!s.units)s.units="meters";
-  saveSettings(s);
-  currentProject=s.project;
-  currentUsername=s.username||"";
-}
-
-/* Device Identification & Metadata Generation */
-function getDeviceId(){
-  let id=localStorage.getItem(STORAGE.deviceId);
-  if(!id){
-    if(typeof crypto!=="undefined"&&crypto.randomUUID){
-      id=crypto.randomUUID();
-    }else{
-      id="dev_"+Math.random().toString(36).substring(2,15)+Date.now().toString(36);
-    }
-    localStorage.setItem(STORAGE.deviceId,id);
-  }
-  return id;
-}
-
-function getDeviceMakeModel(){
-  const ua=navigator.userAgent||"";
-  if(/iPhone/i.test(ua))return"Apple iPhone";
-  if(/iPad/i.test(ua))return"Apple iPad";
-  if(/Android/i.test(ua)){
-    const m=ua.match(/Android[^;]+;\s*([^;)]+)/);
-    return m?`Android (${m[1].trim()})`:"Android Device";
-  }
-  if(/Macintosh/i.test(ua))return"Apple Mac";
-  if(/Windows/i.test(ua))return"Windows PC";
-  if(/Linux/i.test(ua))return"Linux Device";
-  return"Generic Device";
-}
-
-async function init(){
-  await initDB();
-  ensureDefaults();
-  setupRelocateView(DEFAULT_RELOCATE_TARGET);
-  renderOpening();
-  bindEvents();
-  renderTrackingButton();
-  if(DEMO_MODE){
-    el("versionBadge").textContent="V1p PWA demo";
-    startDemoHeading();
-  }
-  startGNSS();
-  setInterval(logTrackPoint,TRACK_INTERVAL_MS);
-  setInterval(()=>{if(pages.survey.classList.contains("active"))renderGNSS()},1000);
-}
-
-if("serviceWorker" in navigator){
-  window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("./sw.js")
-      .then(r=>console.log("Point service worker registered:",r.scope))
-      .catch(e=>console.warn("Point service worker registration failed:",e));
-  });
-}
-
-init();
+window.addEventListener("DOMContentLoaded", init);
 </script>
 </body>
 </html>
