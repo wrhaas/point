@@ -1,26 +1,33 @@
-# Point V1q
+# Point V1r
 
 **Open archaeology siteless survey**  
 Forager Archaeology Lab — https://www.foragerarchaeology.org
 
-Point is a browser-based field survey application for recording archaeological observations, photographs, and location tracks; reviewing project records; viewing maps; and relocating observations.
+Point is a browser-based field survey application for recording archaeological observations, attaching photos and notes, viewing project records on a map, recording survey tracks, and relocating observations.
 
-This README describes the V1q `index.html` supplied in this conversation. Descriptions are based on source inspection, not completed browser or field testing. Earlier all-pass QC statements should not be treated as evidence of device validation.
+This README describes the V1r `index.html` source supplied in this conversation. It is documentation based on source inspection, not certification that the application has passed browser, device, or field testing. The service worker and manifest are separate deployment files and must be checked alongside this release.
 
-## Important data-safety notice
+## Changes in V1r
 
-Records are stored locally in the browser, not automatically uploaded or synchronized. Clearing site data, using private browsing, losing a device, changing browser profiles, or browser storage eviction can cause data loss. **Export regularly and verify backups before deleting records or projects.** Installing the app does not create a backup.
+- Survey UTM zone appears on a separate, smaller line.
+- Horizontal coordinates use compact labels such as `E455253m N3892110m ±2.1m`.
+- Non-home subtitles show `project: <name>` and `user: <name>` on separate lines.
+- Tracking initializes off.
+- Opening the map fits the active project's observation extent when usable coordinates exist.
+- A Tracks Off / Tracks On button toggles small bright orange track points; display initializes off.
+- The Relocate MN label is positioned at CSS `top: 33px`.
 
-## Deployment files
+## Deployment
 
-Keep the following structure, using the actual library distributions and image assets:
+### Files
+
+Preserve the following relative paths:
 
 ```text
 point/
 ├── index.html
-├── README.md
-├── manifest.webmanifest
 ├── sw.js
+├── manifest.webmanifest
 ├── jszip.min.js
 ├── WMPcompass.png
 ├── fal_logo.png
@@ -30,165 +37,191 @@ point/
 │   └── maskable-512.png
 └── mapLibre/
     ├── maplibre-gl.mjs
-    ├── maplibre-gl.css
-    └── [any additional dependencies required by the selected distribution]
+    └── maplibre-gl.css
 ```
 
-The HTML registers `./sw.js`, links `manifest.webmanifest`, and loads MapLibre from `./mapLibre/maplibre-gl.mjs`. The service worker and manifest are separate deployment files, not embedded in `index.html`.
+Include any additional files required by your particular MapLibre distribution. Use compatible, locally hosted JSZip and MapLibre distributions.
 
-### Hosting and first launch
+Serve the folder over **HTTPS**, or localhost for development. Opening `index.html` directly with a `file://` URL is not a supported deployment: service workers, module loading, and device location can fail.
 
-1. Serve the directory over **HTTPS**, or use localhost for development. Do not rely on opening `index.html` through a `file://` URL.
-2. Open the application while connected and verify that its scripts, images, manifest, and service worker load successfully.
-3. Allow location access. Permit orientation/compass access when the device requests it.
-4. Select or create a project and username.
-5. Test record creation, photograph attachment, export, and import before field use.
-6. Where supported, install the application through the browser's installation controls.
+The HTML registers `./sw.js` and links `manifest.webmanifest`. The manifest should reference the three PNG icons above, with `maskable-512.png` declared as a maskable icon. Confirm that actual image dimensions match their declarations.
 
-Geolocation, orientation sensors, wake locks, installation, and storage behavior vary by browser and device. Accurate device time and timezone settings are required for meaningful timestamps.
+### First launch
 
-## Changes in V1q
+1. Open the hosted application while online.
+2. Grant precise location access when prompted.
+3. Confirm the map engine, imagery, icons, and export library load.
+4. Check that the service worker installs and controls the page; reload if needed.
+5. If supported, install through the browser's application installation menu.
+6. Complete the acceptance checklist below before field use.
 
-- Removed Home and Settings shortcut buttons from Survey; bottom navigation remains available.
-- Standardized non-home subtitles as `project:<project> user:<username>`.
-- Moved TN and MN text labels onto different radii inside the Relocate compass and removed their triangle markers.
-- Added a parenthetical local date to the declination source display.
-- Added local observation timestamps with UTC offsets, retaining UTC timestamps for export.
-- Added a confirmed project-deletion workflow.
-- Arranged Home actions in a 2×2 grid: Survey / Delete project, then Export data / Import project.
+## Projects and usernames
 
-## Navigation
+On Home, choose an existing project and username or use the New project / New username options. Enter new names, then select **survey** to commit the selection.
 
-The bottom navigation order is:
+The Home action grid is:
 
-```text
-Home ↔ Survey ↔ Records ↔ Map ↔ Relocate ↔ Settings
-```
-
-Horizontal touch swipes navigate between these top-level pages, without wrapping at the ends. Map gestures take precedence inside the map container. Active confirmation dialogs and the photo lightbox block page swipes. Record Detail is a separate view; a right swipe returns to Records.
-
-### Home
-
-Select an existing project and username, or choose the corresponding New option and enter a name. Starting Survey commits the identity selection. Project and username names are reused case-insensitively when created through these controls.
-
-Home actions:
-
-| Top left | Top right |
+| | |
 | --- | --- |
 | survey | delete project |
 | export data | import project |
 
-Starting Survey enables tracking for named projects other than `miscellaneous`. Navigation directly through the Survey tab does not itself start tracking.
+The built-in `miscellaneous` project cannot be deleted and does not permit tracking. Observations can still be recorded there.
 
-### Survey
+### Delete a project
 
-Observation categories are:
+Select the project and a username, press **delete project**, and confirm the dialog. The implementation attempts to remove the project's records, associated photos, track points, metadata, and project-list entry, then selects a remaining project.
 
-- lithic
-- ceramic
-- faunal
-- metal
-- groundstone
-- tar (stored as `TAR`)
-- feature
-- other
+**Deletion is destructive and has no undo. Export and verify a backup first.** Cleanup spans localStorage and IndexedDB; it is not one atomic transaction, and some storage failures are not surfaced reliably. Verify the result with a disposable project before relying on this workflow.
 
-Tap a category to save an observation at the latest browser geolocation fix. Fixes older than 10 seconds are blocked at the initial tap. Horizontal accuracy greater than 5 meters triggers a confirmation dialog. Simulated demo fixes cannot be saved as observations.
+## Navigation
 
-The location box reports UTM or latitude/longitude, elevation labeled as ellipsoid height, and horizontal position error. This altitude is supplied by browser geolocation; the app performs no geoid correction or independent vertical-datum verification.
+The persistent bottom navigation order is:
 
-Accuracy indicators use the browser-reported horizontal error:
+```text
+home <-> survey <-> records <-> map <-> relocate <-> settings
+```
 
-| Error | Display |
-| --- | --- |
-| 5 m or less | High / green |
-| Over 5 m through 10 m | Moderate / yellow |
-| Over 10 m | Low / red |
-| Unavailable or stale | Neutral |
+Horizontal swipes also navigate this order. Swipes inside the map are reserved for map interaction, and active dialogs and the photo viewer suppress page-navigation swipes. From record detail, a right swipe returns to Records.
 
-### Records and Record Detail
+Every non-home page displays the current project and username on separate subtitle lines.
 
-Records are restricted to the active project. Search by record metadata or notes, filter by category, or filter by local date. Open a record to review its coordinates, edit notes, attach photographs, relocate it, or delete it after confirmation.
+## Recording observations
 
-The list and detail views show local observation time rather than a separate UTC time row. Record IDs remain UTC-derived identifiers.
+1. Select the appropriate project and username.
+2. Wait for a fresh real location fix.
+3. Tap an observation type:
+   - lithic
+   - ceramic
+   - faunal
+   - metal
+   - groundstone
+   - tar
+   - feature
+   - other
+4. If reported horizontal accuracy is greater than 5 meters, confirm or cancel the low-accuracy dialog.
+5. Open Records to add notes and photos.
 
-### Map
+Fixes older than 10 seconds are blocked for observation capture. Simulated demo positions are also blocked. Missing accuracy does not itself trigger the greater-than-5-meter confirmation.
 
-MapLibre displays project observation markers and the current location. Available raster basemaps are:
+### Survey position readout
 
-- OpenTopoMap (initial basemap)
-- Esri World Imagery (Satellite)
+With UTM selected, the readout has this general structure:
 
-Use the basemap toggle or Center control. Marker popups open record details. Map rendering requires working MapLibre files and browser WebGL support. Provider attribution must remain visible.
+```text
+UTM Zone 13N
+E455253m N3892110m ±2.1m
+elevation: 1584.2 m (ellipsoid height)
+```
 
-### Relocate
+The browser supplies location and accuracy values; these are not a guarantee of survey-grade precision. Horizontal accuracy and elevation accuracy are different quantities. Ellipsoid height is not an orthometric or mean-sea-level elevation.
 
-Open Relocate from a record to select that record as the target. Before selecting a record, the default demonstration target is Poverty Point; it is not a newly recorded observation.
+**Known units issue:** V1r rounds UTM easting/northing values in meters but appends the selected unit label without converting those values. Selecting Feet therefore produces incorrectly labeled horizontal UTM values. Use **Meters** for UTM work until corrected. Error and elevation values in the Survey readout do undergo display-unit conversion. Stored UTM and exported metric fields remain metric.
 
-The page reports target type and notes, target/current horizontal error, distance, bearing, and a directional pointer. TN and MN labels occupy different radii. The startup readout reports the first captured position, its horizontal error, declination, and declination source/date.
+## Records, notes, and photos
 
-**Do not rely on the compass as a precision navigation instrument.** See the compass limitations below.
+Records are scoped to the active project. Search, type, and local-date filters narrow the list. Open a record to inspect coordinates, edit and save notes, attach photos, relocate it, or delete it.
 
-### Settings
+Photo thumbnails open a full-screen viewer with previous/next controls and swipe navigation. Photo capture or file selection depends on browser and device behavior.
 
-Choose UTM or latitude/longitude position display and meters or feet. Save the selection. Not all detail fields follow the units preference: Record Detail elevation and error are rendered in meters, and UTM coordinates remain in meters.
+The application attempts to reduce larger photos to a maximum dimension of 1600 pixels using JPEG quality 0.85 when that produces a smaller file. Smaller originals may be retained.
 
-## Observation timestamps
+**Photo caveats:**
 
-New observations store:
+- Compressed bytes can be JPEG while the filename retains the original extension.
+- Compression may discard original metadata; retain originals separately when scientifically important.
+- The fallback photo path has display/error-handling limitations. Test attachment, reload, viewing, and export on each target browser.
+
+Deleting a record prompts for confirmation and attempts to remove its associated photos. Export first; there is no undo.
+
+## Time and date
+
+New observations store both:
 
 | Field | Meaning | Example |
 | --- | --- | --- |
-| `date.time` | UTC timestamp | `2026-12-04T20:23:10.123Z` |
-| `date.time.local` | Device-local timestamp with offset | `2026-12-04T14:23:10-06:00` |
+| `date.time` | UTC ISO 8601 timestamp | `2026-12-06T20:23:10.000Z` |
+| `date.time.local` | Device-local ISO 8601 timestamp with UTC offset | `2026-12-06T14:23:10-06:00` |
 
-The local format is ISO 8601 with an explicit UTC offset. UTC includes milliseconds; local formatting omits them. Local time reflects the device timezone, which may differ from the geographic timezone of the observation.
+Records and record detail display local time. Map popups also use the local-time display helper. Both timestamps are exported in `records.csv`.
 
-For older/imported records without `date.time.local`, the application derives the display/export value from UTC using the device's timezone at conversion. This does **not** recover an unknown original observation timezone and is not persisted as a migration. Invalid legacy timestamps can fall back to their original string.
+Local time follows the device's configured timezone, not a geographic timezone lookup. Set the device clock and timezone correctly before surveying. For legacy records without `date.time.local`, the app derives a local display from UTC using the viewing device's timezone; this does not recover the original capture offset. Track and photo timestamps are UTC.
 
-## Photographs
+## Survey tracking
 
-Attach photographs from Record Detail. Files may be captured by the device camera or selected through the browser file picker. Large images are compressed toward a 1,600-pixel maximum dimension, using JPEG quality 0.85 when compression reduces file size. Smaller images may be retained unchanged.
+Tracking initializes **off** when the application loads. On Survey, press **tracking off** to start recording; press **tracking** to stop.
 
-Photographs are primarily stored as blobs in IndexedDB. A localStorage data-URL fallback is used when IndexedDB is unavailable. Thumbnails open a full-image lightbox with previous/next controls and horizontal swiping.
+- The timer attempts to log a position every 5 seconds.
+- Logging requires an active non-miscellaneous project and a fresh position.
+- Tracks include project, username, UTC time, position, elevation, accuracy, and position source.
+- While tracking is active, the app requests a screen wake lock if supported.
 
-**Known issue:** compression can produce JPEG data while the exported filename retains the original extension. Do not assume filename extension always identifies the actual image encoding.
+Tracking state persists in memory while navigating; returning to Survey does not necessarily reset an already active session to off. It is not stored as an enabled preference across reloads.
 
-## Tracking and wake lock
+**Background tracking is not guaranteed.** A screen wake lock does not grant background location execution. Operating systems and browsers may suspend timers or location updates when the app is hidden, the phone locks, or power-saving settings intervene. Keep the app visible and test actual field behavior.
 
-When enabled, the application attempts to append a track point every 5 seconds while a fresh location fix is available. Tracking is disabled for `miscellaneous`.
+Tracking does not exclude demo positions in the same way observation capture does. Do not mix demo tracks with research data.
 
-A screen wake lock is requested when tracking is active and supported, and reacquired on return to visibility. A wake lock is not a guarantee of background geolocation. Operating systems and browsers may suspend location updates and timers when the application is hidden or the device locks. Tracking is an in-memory state and is not restored automatically after reload.
+## Maps
 
-## Declination lookup and fallback
+### Basemaps
 
-At the first captured startup position, the application requests declination from:
+The map uses locally hosted MapLibre with remotely fetched raster tiles:
 
-```text
-https://www.ngdc.noaa.gov/geomag-web/calculators/calculateDeclination
-```
+- OpenTopoMap hiking/topographic map
+- Esri World Imagery satellite imagery
 
-The request supplies latitude, longitude, JSON result format, and a key embedded in the source; other calculator parameters are omitted. The fetch uses a 7-second abort timer for the response request. Network access, endpoint behavior, key validity, and cross-origin permission must be verified in deployment. The source label is the application's hard-coded `NOAA WMM Model` label, not a parsed model/version declaration from the response.
+The basemap button switches between the two. Attribution is displayed through MapLibre; retain it and follow each provider's usage and caching conditions.
 
-Fallback order:
+### Default extent
 
-1. Live declination response.
-2. Last cached declination value.
-3. `NA` and `declination could not be determined.`
+On initial map load and subsequent entry to the map:
 
-The cache is shared across projects and locations and has no age or distance validity check. Its date is the device-local date when the successful response was processed. For a legacy cached value without a stored date, V1q substitutes today's date; that is **not** evidence of the original determination date.
+- One usable observation: center on it at zoom 16.
+- Multiple usable observations: fit their bounds with 48-pixel padding and maximum zoom 18.
+- No usable observations: use the current position at zoom 15.2 when available.
 
-The initial position is the first captured fix, not necessarily the exact position at launch. In demo mode it can be simulated and remain so even if real geolocation arrives later. While a calculation is pending, the current UI can briefly show the failure text before the request resolves.
+Initial map construction without a location uses the built-in Poverty Point vicinity at zoom 14. On an already-created map with no observations and no current position, the fitting helper leaves the existing view unchanged; it does not explicitly restore that default.
 
-### Compass correctness limitation
+The Center control flies to the current position. Observation markers open popups with a View record action.
 
-V1q offsets the MN track by negative declination relative to TN, while target-pointer and TN rotations use `magneticHeading` without an explicit magnetic-to-true correction or sensor-reference classification. Device heading references differ, so correct TN/MN placement and target-pointer alignment are **not established** by this implementation. Validate sign conventions and heading reference handling before navigation use. Radial label separation is a visual change, not proof of navigational accuracy.
+### Show survey tracks
 
-## Export and import
+Press **Tracks Off** to show the active project's stored track points as orange dots (`#FF7A00`, radius 4.5 pixels). Press **Tracks On** to hide them.
 
-### Export
+Track visibility initializes off, remains in memory during navigation, and resets on reload. The implementation restores the track layer after a basemap switch and attempts live updates while the map is visible. This control changes display only; it does not start or stop tracking or delete track data.
 
-Export data downloads `<project>_export.zip` containing:
+## Relocate and compass
+
+Choose **relocate** from a record detail page to target that observation. With no selected observation, the app uses its built-in Poverty Point target.
+
+The page reports:
+
+- Target ID, type, and notes
+- Target and current horizontal accuracy
+- Distance and true-north bearing to the target
+- Heading status and a target pointer
+- TN and MN labels on separate radial tracks
+- App-open latitude, longitude, and horizontal accuracy
+- Declination, source, and local determination date
+
+TN uses a 12-pixel label at `top: 20px`; MN uses an 11-pixel label at `top: 33px`.
+
+The first received position is used for a NOAA declination request. A failed request falls back to a cached value; otherwise the app reports `NA` and `declination could not be determined.` A cached result is not validated against the current location or age. If the cached determination date is absent, the current code substitutes today's local date, which is not evidence of the original determination date.
+
+**Compass limitation:** V1r subtracts the raw heading from a true bearing and offsets the MN track by negative declination. It does not consistently reconcile magnetic versus true heading references across device APIs. TN, MN, and target alignment therefore require independent verification and should not be treated as calibrated navigation instruments. Sensor availability, permissions, tilt, and interference also affect behavior. Use a trusted compass or navigation device as needed.
+
+## Settings
+
+Settings provide UTM versus latitude/longitude display and Meters versus Feet. Save changes with **save settings**.
+
+These are presentation preferences, not changes to the underlying metric export fields. Record detail contains fixed metric formatting in places. See the UTM Feet labeling limitation above.
+
+## Export and backup
+
+Use **export data** on Home, Survey, or Records. JSZip must be available locally.
+
+The download is named `<project>_export.zip`, with unsafe filename characters replaced by underscores. It contains:
 
 ```text
 records.csv
@@ -197,127 +230,116 @@ tracking.csv
 projectMetadata.txt
 <project>.point
 photos/
+  ...photo files...
 ```
 
-`records.csv` includes:
+The `.point` file is itself a ZIP archive containing `project.json` and project photo files. The outer export duplicates photos so both tabular workflows and native re-import are supported.
+
+### CSV fields
+
+**records.csv**
 
 ```text
 record.id,project,username,type,latitude,longitude,UTM.zone,UTM.east,UTM.north,ellipsoidHt,error.m,positionSource,date.time,date.time.local,notes
 ```
 
-Both UTC and local observation timestamps are exported. Tracking and photograph timestamps remain UTC fields; V1q does not add local timestamps to those datasets.
-
-The native `.point` file is itself a ZIP archive containing `project.json` and available photographs. It retains project records, tracks, and photo metadata for re-import. Project metadata includes project name, device identifier, inferred make/model, and creation time.
-
-### Import
-
-The importer supports native ZIP-based `.point` archives, export ZIPs containing a `.point` archive, and compatible legacy JSON manifests. A CSV alone is not a supported project import.
-
-Records are deduplicated globally by `record.id`; tracks by project plus UTC time. Photos are stored by photo ID. The imported project becomes active, while the current username remains unchanged. Import is not an atomic transaction across stores, so an interrupted or failed import can be partial.
-
-**Known metadata issue:** the importer creates default project metadata before checking whether imported metadata should be inserted; consequently original imported metadata may not replace the newly created local entry.
-
-## Delete records and projects
-
-Deleting a record requests removal of the record and associated photos after confirmation.
-
-Delete project acts on the project selected on Home. After confirmation, it attempts to remove project records, their photos, track points, metadata, and project-list entry. If the active project was deleted, it switches to the first remaining project. The `miscellaneous` project is reinserted into the project list if absent; deleting it clears its associated data but does not permanently remove that reserved project option.
-
-### Deletion limitations requiring validation
-
-- Deletion spans localStorage and IndexedDB without a shared transaction or rollback.
-- Several storage operations return failure flags that the deletion handlers do not inspect. A success toast is therefore not proof that every operation succeeded.
-- Cached selected-record, photo, relocation, and map state is not comprehensively reset after project deletion.
-- Project deletion does not immediately refresh tracking/wake-lock state; switching to `miscellaneous` may leave a prior wake lock until another tracking refresh.
-- Photos are associated with record IDs, not separately with project names; imported ID collisions require particular care.
-
-Export and verify the project before any destructive operation. Test deletion on disposable data rather than irreplaceable field records.
-
-## Browser storage
-
-Application data uses these localStorage keys:
+**photos.csv**
 
 ```text
-point.records.v4
-point.projects.v4
-point.usernames.v4
-point.settings.v4
-point.track.v4
-point.device_id.v4
-point.project_metadata.v4
-point.photos_fallback.v4
-point.last_declination.v4
-point.last_declination_date.v4
+photo.id,record.id,photo.file,date.time,notes
 ```
 
-Primary photo storage:
+**tracking.csv**
 
 ```text
-IndexedDB database: PointDB_v1
-Database version: 2
-Object store: photos
-Index: byRecord → recordId
+time.utc,latitude,longitude,ellipsoidHt,error.m,positionSource
 ```
 
-**Upgrade warning:** the IndexedDB upgrade handler deletes and recreates an existing photo store. Upgrading an older database can therefore discard its stored photographs. Export and verify photos using the old version before deploying over existing field data.
+The export is scoped to the selected project. Latitude/longitude are decimal degrees; UTM coordinates, `ellipsoidHt`, and `error.m` are metric. Missing numeric values can appear as `NA` or empty fields.
 
-Storage is tied to the browser profile and site origin. Moving to another host, protocol, or port can expose a different data store rather than the previous records.
+Export regularly, copy backups off the device, and open the archive to verify record counts, timestamps, and photo readability. A success toast alone is not proof that the browser completed a download.
 
-## Offline maps and service-worker deployment
+## Import
 
-Offline behavior depends on the deployed `sw.js`; `index.html` alone does not cache map tiles.
+Use **import project** to choose a native `.point` bundle or the outer export ZIP containing one. The importer also accepts a compatible legacy JSON manifest.
 
-The companion service worker created during V1p uses:
+The importer merges records by `record.id` and tracks by project plus UTC timestamp, restores photos, retains existing local project metadata when present, and selects the imported project.
 
-- Cache-First for app assets.
-- Stale-While-Revalidate for the app entry page.
-- Stale-While-Revalidate for OpenTopoMap and Esri World Imagery tile URLs.
-- A shared tile cache capped at 400 entries, retained across app-cache upgrades.
-- Deduplication of equivalent OpenTopoMap a/b/c tile hosts.
-- Waiting updates rather than unconditional activation during an active survey.
+Import is not atomic: a failure can leave some data imported. Record ID collisions can skip incoming observations, and photo ID collisions can replace existing photo entries. Import only trusted bundles and back up existing data first. Test a round trip on a disposable project.
 
-Only successfully cached, retained tiles are available offline. Each zoom level requires separate coverage. A 400-entry cap is not a byte-size guarantee; browser eviction and storage quotas still apply. Opaque responses cannot be inspected for HTTP status correctness. Check provider terms before sustained offline caching or any prefetching; the companion worker does not implement bulk area downloads.
+## Storage and data safety
 
-For V1q deployment, review and bump the companion worker's app-cache version (originally `v1p-1`), review its optional asset list, and confirm the intended worker activates. Its original explicit precache list includes the 192-pixel icon but not both 512-pixel icons. Cached old HTML can be served on an initial load while revalidation runs. Do not clear all site data as an update troubleshooting step without a verified backup.
+The app stores records, tracks, identity lists, preferences, and metadata in browser `localStorage`, chiefly under `point.*.v4` keys. Photos normally use IndexedDB database `PointDB_v1`, version 2, with a localStorage fallback.
+
+Data is local to the browser profile and origin. It is not automatically synchronized to a server or shared across devices. Clearing site data, private browsing, browser eviction, a changed origin, or loss of the device can remove access to stored work.
+
+**Upgrade warning:** The IndexedDB upgrade handler deletes an existing photo store before recreating it. Upgrading an older database to version 2 can therefore discard existing photos. Export and verify backups before upgrades.
+
+Storage writes and deletion steps do not all check failure results. Available browser quota, especially for photos and tracks, must be tested. Browser storage is not a substitute for independent backups.
+
+## Offline operation and updates
+
+Offline behavior depends on the deployed `sw.js`, not solely on `index.html`.
+
+The companion worker previously generated for this project is intended to cache the app shell and viewed OpenTopoMap/Esri tiles, using cache-first tile delivery and age-triggered background refresh. Its intended configuration includes a seven-day refresh threshold and a 1,200-tile limit per provider. Verify the actual deployed worker and its paths; this README does not certify its implementation.
+
+- Only cached geographic areas and zoom levels can be available offline.
+- Cached tiles can be evicted; there is no guarantee of permanent coverage.
+- An installed app is not automatically a fully offline app.
+- Declination live lookup needs a network; its cache is separate from map tiles.
+- This HTML includes no bulk offline-area download feature.
+- Respect provider policies; do not infer permission for bulk downloading from technical caching support.
+
+The previously generated manifest description names V1q, and the worker's app-cache version also names V1q. Review those companion files for V1r deployment. Change cache version identifiers when updating cache-first assets, and test update activation without risking active field data. Do not clear site storage as a routine update step.
 
 ## Demo mode
 
-Append `?demo` to the application URL to enable simulated positions and rotating demo headings. Simulated observation saves are blocked, but simulated track points can be logged if tracking is enabled for a non-miscellaneous project. Real geolocation can replace the simulated location stream. Demo mode is not a complete sandbox; use disposable projects and inspect `positionSource`.
+Append `?demo` to the page URL to enable simulated positions and heading. Real positions can supersede the simulated position stream.
+
+Observation capture rejects simulated positions. Tracks can still capture them when tracking is enabled. Demo mode is therefore not a complete isolation environment: use a disposable project or separate browser profile.
 
 ## Pre-field acceptance checklist
 
-- [ ] Verify the V1q badge and intended service-worker version on every device.
-- [ ] Back up older data and photographs before upgrading.
-- [ ] Confirm project and username on every working page.
-- [ ] Record disposable observations and verify local/UTC timestamps and local-date filtering.
-- [ ] Confirm timezone, daylight-saving behavior, and legacy timestamp handling.
-- [ ] Attach, view, export, and re-import several photographs; inspect actual image formats.
-- [ ] Inspect exported CSVs and compare record/photo counts with the project.
-- [ ] Test successful and failed declination lookups, dated cache fallback, and no-cache errors.
-- [ ] Independently validate TN/MN placement and target bearings against a trusted reference.
-- [ ] Test project deletion, cancellation, storage failure, active tracking, and stale selection cleanup.
-- [ ] Test map panning, page swipes, modal blocking, and photo swipes.
-- [ ] View both basemaps at intended zoom levels; disconnect, reload, and test cached coverage.
-- [ ] Test tracking with the app visible, hidden, and device locked; document interruptions.
-- [ ] Copy a verified export off-device before beginning production work.
+Run these checks on each target browser and device with disposable data:
+
+- [ ] Application and every local dependency load over HTTPS without console errors.
+- [ ] Manifest and all three icons load; service worker installs and controls the page.
+- [ ] Project and username selection persist after reload.
+- [ ] Non-home subtitles have the correct two-line formatting.
+- [ ] Tracking starts off after reload and remains disabled for miscellaneous.
+- [ ] Real location recording works; stale fixes and low-accuracy confirmation behave as expected.
+- [ ] UTM zone, coordinate values, error suffix, and elevation are checked in Meters.
+- [ ] UTC and local timestamps represent the same instant in the exported CSV.
+- [ ] Notes and photos survive reload, display correctly, and export readably.
+- [ ] Map extent works for zero, one, and multiple observations, including after project changes.
+- [ ] Track display starts off, toggles correctly, filters by project, and survives a basemap switch.
+- [ ] Actual track sampling and screen-wake behavior are tested over a realistic field interval.
+- [ ] Compass references are independently checked; unresolved alignment limitations are understood.
+- [ ] Viewed map areas render after switching offline and reloading.
+- [ ] Export ZIP contents and native import round trip are verified.
+- [ ] Cancel and confirm paths for record and project deletion are tested without affecting another project.
+- [ ] Backups have been copied off the field device before any upgrade or deployment change.
 
 ## Troubleshooting
 
 | Symptom | Checks |
 | --- | --- |
-| Location never arrives | HTTPS/localhost, site permission, device location services, open-sky reception |
-| Map does not render | MapLibre files, module dependencies, WebGL availability, browser console |
-| Blank map offline | Correct area/zoom was cached, worker controlled requests, tile eviction, storage limits |
-| Export/import unavailable | `jszip.min.js` loaded and defines `JSZip` |
-| Photos missing | Correct browser/origin, IndexedDB availability, prior upgrade, fallback migration, verified export |
-| Old version appears | Service-worker waiting/active states, cache version, revalidation and reload |
-| Declination is unavailable | Network, endpoint/key behavior, cross-origin restrictions, cached value availability |
-| Tracking stops in background | Browser/OS suspension; wake lock does not guarantee background execution |
+| Location unavailable | HTTPS, browser and OS permissions, precise-location settings, open sky |
+| Map engine unavailable | Local MapLibre module/CSS paths, module dependencies, MIME type, console errors |
+| Blank basemap | Network, cached coverage and zoom, tile provider availability, worker control |
+| Tracks absent | Correct project, stored track points, Tracks On state, style finished loading |
+| Export/import unavailable | `jszip.min.js` loaded and compatible; browser download permissions |
+| Photos missing | Same origin/profile, IndexedDB availability, storage quota, prior database upgrades |
+| Old interface after update | Waiting worker, old cache version, open Point tabs; export before maintenance |
+| Incorrect compass direction | Heading reference mismatch, sensor permission, calibration/interference; verify independently |
 
-## Privacy and attribution
+## Credits and third-party services
 
-Coordinates, device identifiers, usernames, notes, and photographs can be sensitive research data. Exports contain these data in ordinary ZIP/CSV/JSON files, without application-provided encryption. Protect exports according to project access and archaeological-site confidentiality requirements.
+- Forager Archaeology Lab
+- MapLibre GL JS
+- JSZip
+- OpenTopoMap; OpenStreetMap contributors; SRTM
+- Esri World Imagery and its credited imagery providers
+- NOAA geomagnetic declination service
 
-NOAA lookup transmits the startup coordinates to NOAA. Basemap tile requests disclose the viewed map area to the relevant providers. Local record storage is not itself an automatic cloud synchronization feature.
-
-Retain OpenTopoMap/OpenStreetMap and Esri/source attributions. Third-party libraries, imagery, map data, and logos are governed by their respective terms. No software license for Point is established by this README; obtain authorization from the project owner before redistribution.
+Retain applicable attribution and comply with third-party licenses and service terms. No application software license is established by this README.

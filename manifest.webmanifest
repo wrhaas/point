@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Point — Open archaeology siteless survey",
   "short_name": "Point",
-  "description": "Point V1q: archaeological field survey, observation recording, mapping, and relocation.",
+  "description": "Point V1r: archaeological field observations, project records, survey tracks, and relocation tools.",
   "lang": "en",
   "start_url": "./index.html",
   "scope": "./",

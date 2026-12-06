@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1q PWA</title>
+<title>Point V1r PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -30,7 +30,8 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0%,rgba(
 .page-title-block{min-width:0}
 h1{margin:0;font-size:44px;line-height:.9;letter-spacing:-.08em;font-weight:950}
 h2,h3{margin-top:0}
-.subtitle{color:var(--muted);font-size:12px;text-transform:lowercase;letter-spacing:.04em;margin-top:4px;font-family:var(--mono);word-break:break-all}
+.subtitle{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+.global-page-subtitle{line-height:1.25;font-family:var(--mono);font-size:11px;text-transform:none;letter-spacing:0}
 .topbar-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .card,.record-card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015)),var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
 .record-card{cursor:pointer}
@@ -62,17 +63,17 @@ button{cursor:pointer;text-transform:lowercase}
 .moderate{color:var(--yellow)}
 .poor{color:var(--red)}
 .neutral{color:var(--muted)}
-.utm-prominent{font-size:17px;font-weight:900;letter-spacing:.02em;display:inline-block;margin:2px 0;color:inherit}
+.utm-zone-sub{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-bottom:2px}
+.utm-prominent{font-size:17px;font-weight:900;letter-spacing:.02em;display:inline-block;margin:1px 0;color:inherit}
 .pill{display:inline-flex;border-radius:999px;padding:6px 10px;font-family:var(--mono);font-size:11px;border:1px solid var(--line);background:#0d0b08;white-space:nowrap}
-.field-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid rgba(247,236,211,.08);font-size:14px}
-.field-row:last-child{border-bottom:0}
+.field-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed rgba(247,236,211,.12);font-size:13px}
 .field-row span:first-child{color:var(--muted)}
-.field-row span:last-child{font-family:var(--mono);text-align:right}
-.helper{font-size:12px;color:var(--muted);line-height:1.45}
-.empty{text-align:center;padding:28px 12px;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
-.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#201a12;border:1px solid var(--ochre);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:110}
-.toast.show{opacity:1}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;align-items:center;justify-content:center;padding:16px}
+.field-row span:last-child{text-align:right;font-family:var(--mono)}
+.helper{color:var(--muted);font-size:13px;line-height:1.45}
+.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:var(--ochre);color:#15100a;font-weight:950;border-radius:999px;padding:12px 18px;opacity:0;pointer-events:none;transition:.2s;z-index:120;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;padding:18px;place-items:center;align-items:center;justify-content:center}
 .modal.active{display:flex}
 .modal-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px}
 .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
@@ -96,9 +97,9 @@ button{cursor:pointer;text-transform:lowercase}
 .compass-ring{width:220px;height:220px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,rgba(229,168,74,.18),rgba(0,0,0,.72) 62%),repeating-conic-gradient(rgba(255,255,255,.16) 0deg,rgba(255,255,255,.16) 2deg,transparent 2deg,transparent 15deg);border:2px solid rgba(229,168,74,.55);overflow:visible}
 .ahead-indicator{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:900;font-size:11px;color:var(--ochre);letter-spacing:1px;pointer-events:none;z-index:4}
 .compass-north-dial{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:3;transition:transform .18s ease-out}
-.dial-tn-label{position:absolute;top:20px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:950;font-size:12px;color:var(--ochre);text-shadow:0 0 6px rgba(0,0,0,.9);line-height:1}
+.dial-tn-label{position:absolute;top:20px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:950;font-size:12px;color:var(--ochre);line-height:1}
 .dial-mn-track{position:absolute;inset:0;border-radius:50%;pointer-events:none}
-.dial-mn-label{position:absolute;top:44px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:950;font-size:11px;color:#56B4E9;text-shadow:0 0 6px rgba(0,0,0,.9);line-height:1}
+.dial-mn-label{position:absolute;top:33px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:950;font-size:11px;color:#56B4E9;line-height:1}
 .compass-needle-group{width:100%;height:100%;position:absolute;top:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:50% 50%;transition:transform .18s ease-out;pointer-events:none;z-index:2}
 .compass-arrow.point-pointer{width:92px;height:auto;display:block;transition:filter .18s ease-out;filter:drop-shadow(0 0 14px rgba(229,168,74,.28));user-select:none;pointer-events:none}
 .relocate-distance{text-align:center;font-size:44px;font-weight:950;letter-spacing:-.06em}
@@ -109,6 +110,7 @@ button{cursor:pointer;text-transform:lowercase}
 #mapView{width:100%;height:100%}
 .map-controls-overlay{position:absolute;top:12px;right:12px;z-index:10;display:flex;flex-direction:column;gap:8px}
 .map-ctrl-btn{background:#1d1913;color:var(--ochre);border:1px solid rgba(229,168,74,.5);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:900;font-family:var(--sans);box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.map-ctrl-btn.active{background:#e5a84a;color:#17110a}
 .map-ctrl-btn:active{background:#352a1b}
 .map-status-pill{position:absolute;bottom:12px;left:12px;z-index:10;background:rgba(13,11,8,.85);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-family:var(--mono);font-size:11px;color:var(--text);backdrop-filter:blur(4px);pointer-events:none}
 .map-marker-pin{cursor:pointer;transform:translate(-50%, -50%);transition:transform .15s ease}
@@ -163,7 +165,7 @@ button{cursor:pointer;text-transform:lowercase}
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1q PWA</span>
+      <span id="versionBadge" class="pill neutral">V1r PWA</span>
     </div>
   </div>
   <div class="card">
@@ -197,7 +199,7 @@ button{cursor:pointer;text-transform:lowercase}
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
         <h1>Survey</h1>
-        <div class="subtitle global-page-subtitle" id="surveySubtitle">project:— user:—</div>
+        <div class="subtitle global-page-subtitle" id="surveySubtitle">project: —<br>user: —</div>
       </div>
     </div>
     <div class="topbar-actions">
@@ -268,7 +270,7 @@ button{cursor:pointer;text-transform:lowercase}
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
         <h1 style="font-size:38px">Map</h1>
-        <div class="subtitle global-page-subtitle" id="mapSubtitle">project:— user:—</div>
+        <div class="subtitle global-page-subtitle" id="mapSubtitle">project: —<br>user: —</div>
       </div>
     </div>
     <div class="topbar-actions"></div>
@@ -277,9 +279,10 @@ button{cursor:pointer;text-transform:lowercase}
     <div id="mapView"></div>
     <div class="map-controls-overlay">
       <button id="mapBasemapToggleBtn" class="map-ctrl-btn">Satellite</button>
+      <button id="mapTracksToggleBtn" class="map-ctrl-btn">Tracks Off</button>
       <button id="mapCenterUserBtn" class="map-ctrl-btn">Center ⌖</button>
     </div>
-    <div id="mapStatusPill" class="map-status-pill">0 objects</div>
+    <div id="mapStatusPill" class="map-status-pill">0 records</div>
   </div>
 </section>
 
@@ -290,7 +293,7 @@ button{cursor:pointer;text-transform:lowercase}
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
         <h1 style="font-size:38px">Records</h1>
-        <div class="subtitle global-page-subtitle" id="reviewSubtitle">project:— user:—</div>
+        <div class="subtitle global-page-subtitle" id="reviewSubtitle">project: —<br>user: —</div>
       </div>
     </div>
     <div class="topbar-actions"></div>
@@ -325,7 +328,7 @@ button{cursor:pointer;text-transform:lowercase}
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
         <h1 style="font-size:34px">Record</h1>
-        <div class="subtitle global-page-subtitle" id="detailSubtitle">project:— user:—</div>
+        <div class="subtitle global-page-subtitle" id="detailSubtitle">project: —<br>user: —</div>
       </div>
     </div>
     <div class="topbar-actions">
@@ -342,7 +345,7 @@ button{cursor:pointer;text-transform:lowercase}
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
         <h1 style="font-size:36px">Relocate</h1>
-        <div class="subtitle global-page-subtitle" id="relocateSubtitle">project:— user:—</div>
+        <div class="subtitle global-page-subtitle" id="relocateSubtitle">project: —<br>user: —</div>
       </div>
     </div>
     <div class="topbar-actions">
@@ -392,7 +395,7 @@ button{cursor:pointer;text-transform:lowercase}
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
         <h1 style="font-size:38px">Settings</h1>
-        <div class="subtitle global-page-subtitle" id="settingsSubtitle">project:— user:—</div>
+        <div class="subtitle global-page-subtitle" id="settingsSubtitle">project: —<br>user: —</div>
       </div>
     </div>
     <div class="topbar-actions"></div>
@@ -537,7 +540,7 @@ button{cursor:pointer;text-transform:lowercase}
   }
 </script>
 <script>
-/* Point V1q PWA application logic */
+/* Point V1r PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -589,6 +592,7 @@ let mapInstance = null;
 let mapCurrentStyle = "hiking"; // "hiking" | "satellite"
 let mapMarkers = [];
 let userLocationMarker = null;
+let showSurveyTracksOnMap = false; // default to off
 
 const BASEMAP_STYLES = {
   hiking: {
@@ -630,7 +634,7 @@ const BASEMAP_STYLES = {
           "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
         ],
         tileSize: 256,
-        attribution: "Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community",
+        attribution: "Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community",
         maxzoom: 19
       }
     },
@@ -666,8 +670,8 @@ const SYMBOL_SVGS = {
 const pages = {
   home: document.getElementById("homePage"),
   survey: document.getElementById("surveyPage"),
-  review: document.getElementById("reviewPage"),
   map: document.getElementById("mapPage"),
+  review: document.getElementById("reviewPage"),
   detail: document.getElementById("detailPage"),
   relocate: document.getElementById("relocatePage"),
   settings: document.getElementById("settingsPage")
@@ -679,10 +683,10 @@ const PAGE_ORDER = ["home", "survey", "review", "map", "relocate", "settings"];
 function updateGlobalSubtitles(){
   const p = currentProject || "—";
   const u = currentUsername || "—";
-  const text = `project:${p} user:${u}`;
+  const html = `project: ${escapeHTML(p)}<br>user: ${escapeHTML(u)}`;
   ["surveySubtitle", "mapSubtitle", "reviewSubtitle", "detailSubtitle", "relocateSubtitle", "settingsSubtitle"].forEach(id=>{
     const item = el(id);
-    if(item) item.textContent = text;
+    if(item) item.innerHTML = html;
   });
 }
 
@@ -753,16 +757,189 @@ function haversineDistanceMeters(lat1,lon1,lat2,lon2){
   return 2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
 }
 
+function showToast(msg,dur=2000){
+  const t=el("toast");if(!t)return;
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove("show"),dur);
+}
+
+function qualityLabel(e){if(e===null)return"No GNSS";if(e<=5)return"High";if(e<=10)return"Moderate";return"Low"}
+function qualityClass(e){if(e===null)return"neutral";if(e<=5)return"good";if(e<=10)return"moderate";return"poor"}
+function accuracyTierLabel(e){if(e===null)return"Unavailable";if(e<=5)return"Good";if(e<=10)return"Moderate";return"Poor"}
+function fixIsFresh(p=latestPosition){return!!p&&(Date.now()-p.fixMs)<=MAX_FIX_AGE_MS}
+
+function buildPosition(lat,lon,alt,err,source,fixMs){
+  const utm=latLonToUTM(lat,lon);
+  return{latitude:lat,longitude:lon,ellipsoidHt:alt,GNSS_error_m:err,UTM_zone:utm.zone,UTM_east:utm.east,UTM_north:utm.north,positionSource:source,fixMs,time:new Date(fixMs).toISOString()};
+}
+
+function onRealPosition(pos){
+  stopSimulatedGNSS();
+  gnssMessage="";
+  const c=pos.coords;
+  latestPosition=buildPosition(c.latitude,c.longitude,num(c.altitude),num(c.accuracy),SRC_REAL,pos.timestamp);
+  
+  if(!startupPosition){
+    startupPosition = { latitude: c.latitude, longitude: c.longitude, GNSS_error_m: num(c.accuracy) };
+    fetchStartupDeclination(c.latitude, c.longitude);
+  }
+  
+  renderGNSS();
+  updateMapUserLocation();
+}
+
+function onGeoError(err){if(err.code===1){gnssMessage="Location permission denied. Allow location access for this site.";showToast("location permission denied",3000)}else if(err.code===2)gnssMessage="Position unavailable. Move to open sky.";else gnssMessage="GNSS timeout. Waiting for a new fix...";renderGNSS()}
+function startGNSS(){if(!window.isSecureContext)gnssMessage="Location requires HTTPS (or localhost). Host the file on a secure site.";if("geolocation"in navigator)navigator.geolocation.watchPosition(onRealPosition,onGeoError,{enableHighAccuracy:true,maximumAge:0,timeout:20000});else gnssMessage="Geolocation is not supported on this device.";if(DEMO_MODE)startSimulatedGNSS();renderGNSS()}
+
+function startSimulatedGNSS(){
+  if(!DEMO_MODE||simTimer)return;
+  let t=0;
+  const tickCallback=()=>{
+    t++;
+    const lat=35.123456+Math.sin(t/18)*.00009,lon=-106.123456+Math.cos(t/21)*.00009;
+    const err=3+Math.abs(Math.sin(t/7))*8;
+    latestPosition=buildPosition(lat,lon,1584.2+Math.sin(t/10),err,SRC_SIM,Date.now());
+    if(!startupPosition){
+      startupPosition = { latitude: lat, longitude: lon, GNSS_error_m: err };
+      fetchStartupDeclination(lat, lon);
+    }
+    renderGNSS();
+    updateMapUserLocation();
+  };
+  tickCallback();
+  simTimer=setInterval(tickCallback,1000);
+}
+function stopSimulatedGNSS(){if(simTimer){clearInterval(simTimer);simTimer=null}}
+
+/* NOAA Geomagnetic Declination Lookup & Offline Caching */
+async function fetchStartupDeclination(lat, lon){
+  if(declinationCalculationStarted) return;
+  declinationCalculationStarted = true;
+
+  const url = `https://www.ngdc.noaa.gov/geomag-web/calculators/calculateDeclination?lat1=${encodeURIComponent(lat)}&lon1=${encodeURIComponent(lon)}&resultFormat=json&key=zNEw7`;
+  
+  try {
+    const ctrl = new AbortController();
+    const timeoutId = setTimeout(() => ctrl.abort(), 7000);
+    const resp = await fetch(url, { signal: ctrl.signal });
+    clearTimeout(timeoutId);
+
+    if(!resp.ok) throw new Error(`HTTP status ${resp.status}`);
+    const data = await resp.json();
+    
+    if(data && data.result && Array.isArray(data.result) && data.result.length > 0 && typeof data.result[0].declination === "number"){
+      startupDeclination = Number(data.result[0].declination);
+      startupDeclinationSource = "NOAA WMM Model";
+      startupDeclinationDateLocal = formatLocalDateOnly(new Date());
+      startupDeclinationMsg = "";
+      localStorage.setItem(STORAGE.lastDeclination, String(startupDeclination));
+      localStorage.setItem(STORAGE.lastDeclinationDate, startupDeclinationDateLocal);
+    } else {
+      throw new Error("Invalid payload format");
+    }
+  } catch(err){
+    console.warn("NOAA declination live lookup failed; checking cache...", err);
+    const cached = localStorage.getItem(STORAGE.lastDeclination);
+    const cachedDate = localStorage.getItem(STORAGE.lastDeclinationDate);
+    if(cached !== null && cached !== "" && !isNaN(Number(cached))){
+      startupDeclination = Number(cached);
+      startupDeclinationSource = "Last cached calculation";
+      startupDeclinationDateLocal = cachedDate || formatLocalDateOnly(new Date());
+      startupDeclinationMsg = "";
+    } else {
+      startupDeclination = null;
+      startupDeclinationSource = "NA";
+      startupDeclinationDateLocal = "";
+      startupDeclinationMsg = "declination could not be determined.";
+    }
+  }
+  updateRelocateStartupDisplay();
+  updateRelocateDisplay();
+}
+
+function updateRelocateStartupDisplay(){
+  const latEl = el("relocateInitLat");
+  const lonEl = el("relocateInitLon");
+  const errEl = el("relocateInitError");
+  const decValEl = el("relocateDeclinationVal");
+  const decSrcEl = el("relocateDeclinationSourceVal");
+  const decMsgEl = el("relocateDeclinationMsg");
+
+  if(startupPosition){
+    if(latEl) latEl.textContent = `${startupPosition.latitude.toFixed(6)}°`;
+    if(lonEl) lonEl.textContent = `${startupPosition.longitude.toFixed(6)}°`;
+    if(errEl) errEl.textContent = formatRelocateErrorUnits(startupPosition.GNSS_error_m);
+  }
+
+  if(startupDeclination !== null){
+    const d = startupDeclination;
+    const dir = d >= 0 ? "E" : "W";
+    if(decValEl) decValEl.textContent = `${Math.abs(d).toFixed(2)}° ${dir} (${d >= 0 ? "+" : ""}${d.toFixed(2)}°)`;
+    const dateQualifier = startupDeclinationDateLocal ? ` (${startupDeclinationDateLocal})` : "";
+    if(decSrcEl) decSrcEl.textContent = `${startupDeclinationSource || "NOAA WMM Model"}${dateQualifier}`;
+    if(decMsgEl) decMsgEl.textContent = "";
+  } else if(declinationCalculationStarted){
+    if(decValEl) decValEl.textContent = "NA";
+    if(decSrcEl) decSrcEl.textContent = startupDeclinationSource || "NA";
+    if(decMsgEl) decMsgEl.textContent = startupDeclinationMsg || "declination could not be determined.";
+  }
+}
+
+function formatLatLonDegrees(lat, lon){
+  const latHemi = lat >= 0 ? "N" : "S";
+  const lonHemi = lon >= 0 ? "E" : "W";
+  const absLat = Math.abs(lat).toFixed(6);
+  const absLon = Math.abs(lon).toFixed(6);
+  return `${absLat}° ${latHemi}, ${absLon}° ${lonHemi}`;
+}
+
+function renderGNSS(){
+  const p=latestPosition,qp=el("qualityPill"),ro=el("gnssReadout");
+  if(!p){
+    if(qp){qp.className="pill neutral";qp.textContent="NO GNSS"}
+    if(ro){ro.className="status neutral";ro.innerHTML=gnssMessage||"Acquiring GNSS fix..."}
+    updateRelocateDisplay();
+    return;
+  }
+  const fresh=fixIsFresh(p),cls=fresh?qualityClass(p.GNSS_error_m):"moderate";
+  if(qp){qp.className=`pill ${cls}`;qp.textContent=qualityLabel(fresh?p.GNSS_error_m:null)}
+
+  const errDisplay=metersToDisplay(p.GNSS_error_m);
+  const units=unitLabel();
+  const errFmt=errDisplay===null?"±NA":`±${errDisplay.toFixed(1)}${units}`;
+
+  let body = "";
+  if(getSettings().positionFormat==="polar"){
+    const latLonText = formatLatLonDegrees(p.latitude, p.longitude);
+    body=`<div class="utm-prominent">${latLonText} ${errFmt}</div>
+<div>elevation: ${fmtDist(p.ellipsoidHt)} (ellipsoid height)</div>`;
+  }else{
+    const eVal=Math.round(p.UTM_east);
+    const nVal=Math.round(p.UTM_north);
+    body=`<div class="utm-zone-sub">UTM Zone ${p.UTM_zone}</div>
+<div class="utm-prominent">E${eVal}${units} N${nVal}${units} ${errFmt}</div>
+<div>elevation: ${fmtDist(p.ellipsoidHt)} (ellipsoid height)</div>`;
+  }
+
+  if(p.positionSource!==SRC_REAL)body+=`<div style="color:var(--yellow);margin-top:4px">(demo simulated position)</div>`;
+  else if(!fresh)body+=`<div style="color:var(--yellow);margin-top:4px">(GNSS fix is stale — move to open sky)</div>`;
+
+  if(ro){ro.className=`status ${cls}`;ro.innerHTML=body}
+  updateRelocateDisplay();
+}
+
 function latLonToUTM(lat,lon){
   const a=6378137,f=1/298.257223563,k0=0.9996,zone=Math.floor((lon+180)/6)+1,lon0=(zone-1)*6-180+3;
   const eSq=f*(2-f),ePrimeSq=eSq/(1-eSq);
   const latR=degToRad(lat),lonR=degToRad(lon),lon0R=degToRad(lon0);
   const N=a/Math.sqrt(1-eSq*Math.sin(latR)**2),T=Math.tan(latR)**2,C=ePrimeSq*Math.cos(latR)**2,A=Math.cos(latR)*(lonR-lon0R);
   const M=a*((1-eSq/4-3*eSq**2/64-5*eSq**3/256)*latR-(3*eSq/8+3*eSq**2/32+45*eSq**3/1024)*Math.sin(2*latR)+(15*eSq**2/256+45*eSq**3/1024)*Math.sin(4*latR)-(35*eSq**3/3072)*Math.sin(6*latR));
-  const x=k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T**2+72*C-58*ePrimeSq)*A**5/120)+500000;
-  let y=k0*(M+N*Math.tan(latR)*(A**2/2+(5-T+9*C+4*C**2)*A**4/24+(61-58*T+T**2+600*C-330*ePrimeSq)*A**6/720));
-  if(lat<0)y+=10000000;
-  return{zone,east:Math.round(x),north:Math.round(y)};
+  const east=k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T**2+72*C-58*ePrimeSq)*A**5/120)+500000;
+  let north=k0*(M+N*Math.tan(latR)*(A**2/2+(5-T+9*C+4*C**2)*A**4/24+(61-58*T+T**2+600*C-330*ePrimeSq)*A**6/720));
+  const hemi=lat>=0?"N":"S";
+  if(lat<0)north+=10000000;
+  return{zone:`${zone}${hemi}`,east,north};
 }
 
 function formatISOLocal(dateObj = new Date()){
@@ -805,7 +982,9 @@ function showPage(n){
   if(n==="map"){
     if(!mapInstance) initMapLibre();
     else {
+      fitMapToProjectRecords(false);
       refreshMapMarkers();
+      renderMapTracksLayer();
       updateMapUserLocation();
       setTimeout(()=>{ if(mapInstance) mapInstance.resize(); }, 150);
     }
@@ -843,6 +1022,7 @@ function bindEvents(){
         if(!relocateTargetRecord) setupRelocateView(DEFAULT_RELOCATE_TARGET);
         showPage("relocate");
       }else if(target==="settings"){
+        if(!readIdentityFromHomeIfVisible())return;
         showPage("settings");
       }
     });
@@ -851,16 +1031,25 @@ function bindEvents(){
   el("startSurveyBtn").addEventListener("click",()=>{
     if(!readIdentityFromHome())return;
     enableHeading().catch(()=>{});
-    if(!isMiscellaneousProject()){
-      trackingActive=true;
-      showToast("tracking started");
-    }
+    // Default tracking mode is off per V1r requirement (3)
     showPage("survey");
   });
 
-  el("homeDeleteProjectBtn").addEventListener("click",promptDeleteCurrentProject);
+  el("homeDeleteProjectBtn").addEventListener("click",()=>{
+    if(!readIdentityFromHome())return;
+    const p = currentProject;
+    if(!p || p === "miscellaneous"){
+      showToast("Cannot delete 'miscellaneous' project.", 3000);
+      return;
+    }
+    el("deleteProjectModalMsg").textContent = `Are you sure you want to delete project '${p}'? All associated records, track points, and photos will be permanently deleted.`;
+    el("deleteProjectModal").classList.add("active");
+  });
 
-  el("homeExportBtn").addEventListener("click",exportProjectDataZip);
+  el("homeExportBtn").addEventListener("click",()=>{
+    if(!readIdentityFromHome())return;
+    exportProjectDataZip();
+  });
 
   el("homeImportBtn").addEventListener("click",()=>{
     el("projectFileInput").click();
@@ -907,6 +1096,7 @@ function bindEvents(){
   el("surveyExportDataBtn").addEventListener("click",exportProjectDataZip);
 
   el("mapBasemapToggleBtn").addEventListener("click", toggleMapBasemap);
+  el("mapTracksToggleBtn").addEventListener("click", toggleMapTracks);
   el("mapCenterUserBtn").addEventListener("click", centerMapOnUser);
 
   el("backToRecordsBtn").addEventListener("click",()=>showPage("review"));
@@ -1035,47 +1225,57 @@ function bindEvents(){
   });
 }
 
-function promptDeleteCurrentProject(){
-  let projToDelete = el("projectSelect").value;
-  if(projToDelete === "__new__"){
-    projToDelete = el("newProjectInput").value.trim();
+async function confirmDeleteRecord(){
+  if(!selectedRecord) return;
+  const targetId = selectedRecord["record.id"];
+  el("deleteRecordModal").classList.remove("active");
+
+  try {
+    const records = getRecords().filter(r => String(r["record.id"]) !== String(targetId));
+    saveRecords(records);
+
+    await dbDeletePhotosForRecord(targetId);
+
+    showToast("record deleted");
+    selectedRecord = null;
+    showPage("review");
+  }catch(err){
+    console.error("Record deletion error:", err);
+    showToast("Failed to delete record.", 3000);
   }
-  if(!projToDelete){
-    showToast("No project selected to delete.");
-    return;
-  }
-  el("deleteProjectModalMsg").textContent = `Are you sure you want to delete project '${projToDelete}'? All associated records, track points, and photos will be permanently deleted.`;
-  el("deleteProjectModal").dataset.targetProject = projToDelete;
-  el("deleteProjectModal").classList.add("active");
 }
 
 async function confirmDeleteProject(){
-  const targetProj = el("deleteProjectModal").dataset.targetProject || currentProject;
+  const targetProj = currentProject;
   el("deleteProjectModal").classList.remove("active");
-  if(!targetProj) return;
+  if(!targetProj || targetProj === "miscellaneous"){
+    showToast("Cannot delete 'miscellaneous' project.", 3000);
+    return;
+  }
 
   try {
-    // 1. Identify and delete records for this project
+    // 1. Delete all records for this project
     const allRecords = getRecords();
-    const recordsToDelete = allRecords.filter(r => r.project === targetProj);
-    const remainingRecords = allRecords.filter(r => r.project !== targetProj);
-    saveRecords(remainingRecords);
+    const keptRecords = allRecords.filter(r => r.project !== targetProj);
+    const deletedRecordIds = allRecords.filter(r => r.project === targetProj).map(r => String(r["record.id"]));
+    saveRecords(keptRecords);
 
-    // 2. Delete all photos associated with records in this project
-    for(const r of recordsToDelete){
-      await dbDeletePhotosForRecord(String(r["record.id"]));
+    // 2. Delete all photos for these records from IndexedDB & fallback
+    for(const rid of deletedRecordIds){
+      await dbDeletePhotosForRecord(rid);
     }
 
     // 3. Delete track points for this project
-    const remainingTracks = getTrackPoints().filter(t => t.project !== targetProj);
-    setJSON(STORAGE.track, remainingTracks);
+    const allTracks = getTrackPoints();
+    const keptTracks = allTracks.filter(t => t.project !== targetProj);
+    setJSON(STORAGE.track, keptTracks);
 
     // 4. Delete project metadata
-    const meta = getJSON(STORAGE.projectMeta, {});
-    delete meta[targetProj];
-    setJSON(STORAGE.projectMeta, meta);
+    const metaStore = getJSON(STORAGE.projectMeta, {});
+    delete metaStore[targetProj];
+    setJSON(STORAGE.projectMeta, metaStore);
 
-    // 5. Delete project from projects list
+    // 5. Remove project from projects list
     let projList = getJSON(STORAGE.projects, ["miscellaneous"]).filter(p => p !== targetProj);
     if(!projList.includes("miscellaneous")) projList.unshift("miscellaneous");
     setJSON(STORAGE.projects, projList);
@@ -1259,7 +1459,7 @@ async function init(){
   renderTrackingButton();
   updateGlobalSubtitles();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1q PWA demo";
+    el("versionBadge").textContent="V1r PWA demo";
     startDemoHeading();
   }
   startGNSS();
@@ -1280,6 +1480,9 @@ function logTrackPoint(){
   const p=latestPosition,pts=getTrackPoints();
   pts.push({project:currentProject,username:currentUsername,"time.utc":new Date().toISOString(),latitude:p.latitude,longitude:p.longitude,ellipsoidHt:p.ellipsoidHt??"NA","error.m":p.GNSS_error_m??"NA",positionSource:p.positionSource});
   if(!setJSON(STORAGE.track,pts)){trackingActive=false;releaseWakeLock();renderTrackingButton();storageFull()}
+  if(showSurveyTracksOnMap && pages.map.classList.contains("active")){
+    renderMapTracksLayer();
+  }
 }
 
 function renderTrackingButton(){
@@ -1328,7 +1531,7 @@ function buildProjectMetadataText(projName){
     deviceMakeModel:getDeviceMakeModel(),
     createdAtUTC:new Date().toISOString()
   };
-  return `Point: Open archaeology siteless survey App V1q\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
+  return `Point: Open archaeology siteless survey App V1r\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
 }
 
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
@@ -1677,224 +1880,38 @@ function photoBlob(p){
   if(p.preview && typeof p.preview === "string" && p.preview.startsWith("data:")) return dataURLToBlob(p.preview);
   return null;
 }
-
 function photoSrc(p){
-  const b = photoBlob(p);
-  if(b){
-    const u = URL.createObjectURL(b);
+  if(p.blob instanceof Blob){
+    const u=URL.createObjectURL(p.blob);
     thumbURLs.push(u);
     return u;
   }
-  if(p.preview) return p.preview;
-  return "WMPcompass.png";
+  return p.preview||p.dataURL||"";
 }
 
-function showToast(msg,dur=2000){
-  const t=el("toast");if(!t)return;
-  t.textContent=msg;t.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>t.classList.remove("show"),dur);
+function recordField(r,f){
+  if(f==="ellipsoidHt") return r.ellipsoidHt??r.elevation;
+  if(f==="error.m") return r["error.m"]??r["accuracy.m"]??r["GNSS.error.m"];
+  if(f==="positionSource") return r.positionSource??"unknown";
+  return r[f];
 }
-
-function qualityLabel(e){if(e===null)return"No GNSS";if(e<=5)return"High";if(e<=10)return"Moderate";return"Low"}
-function qualityClass(e){if(e===null)return"neutral";if(e<=5)return"good";if(e<=10)return"moderate";return"poor"}
-function accuracyTierLabel(e){if(e===null)return"Unavailable";if(e<=5)return"Good";if(e<=10)return"Moderate";return"Poor"}
-function fixIsFresh(p=latestPosition){return!!p&&(Date.now()-p.fixMs)<=MAX_FIX_AGE_MS}
-
-function buildPosition(lat,lon,alt,err,source,fixMs){const utm=latLonToUTM(lat,lon);return{latitude:lat,longitude:lon,ellipsoidHt:alt,GNSS_error_m:err,UTM_zone:utm.zone,UTM_east:utm.east,UTM_north:utm.north,positionSource:source,fixMs,time:new Date(fixMs).toISOString()}}
-
-function onRealPosition(pos){
-  stopSimulatedGNSS();
-  gnssMessage="";
-  const c=pos.coords;
-  latestPosition=buildPosition(c.latitude,c.longitude,num(c.altitude),num(c.accuracy),SRC_REAL,pos.timestamp);
-  
-  if(!startupPosition){
-    startupPosition = { latitude: c.latitude, longitude: c.longitude, GNSS_error_m: num(c.accuracy) };
-    fetchStartupDeclination(c.latitude, c.longitude);
-  }
-  
-  renderGNSS();
-  updateMapUserLocation();
-}
-
-function onGeoError(err){if(err.code===1){gnssMessage="Location permission denied. Allow location access for this site.";showToast("location permission denied",3000)}else if(err.code===2)gnssMessage="Position unavailable. Move to open sky.";else gnssMessage="GNSS timeout. Waiting for a new fix...";renderGNSS()}
-function startGNSS(){if(!window.isSecureContext)gnssMessage="Location requires HTTPS (or localhost). Host the file on a secure site.";if("geolocation"in navigator)navigator.geolocation.watchPosition(onRealPosition,onGeoError,{enableHighAccuracy:true,maximumAge:0,timeout:20000});else gnssMessage="Geolocation is not supported on this device.";if(DEMO_MODE)startSimulatedGNSS();renderGNSS()}
-
-function startSimulatedGNSS(){
-  if(!DEMO_MODE||simTimer)return;
-  let t=0;
-  const tickCallback=()=>{
-    t++;
-    const lat=35.123456+Math.sin(t/18)*.00009,lon=-106.123456+Math.cos(t/21)*.00009;
-    const err=3+Math.abs(Math.sin(t/7))*8;
-    latestPosition=buildPosition(lat,lon,1584.2+Math.sin(t/10),err,SRC_SIM,Date.now());
-    if(!startupPosition){
-      startupPosition = { latitude: lat, longitude: lon, GNSS_error_m: err };
-      fetchStartupDeclination(lat, lon);
-    }
-    renderGNSS();
-    updateMapUserLocation();
-  };
-  tickCallback();
-  simTimer=setInterval(tickCallback,1000);
-}
-
-function stopSimulatedGNSS(){if(simTimer){clearInterval(simTimer);simTimer=null}}
-
-/* NOAA Geomagnetic Declination Calculator Integration */
-async function fetchStartupDeclination(lat, lon){
-  if(declinationCalculationStarted) return;
-  declinationCalculationStarted = true;
-  updateRelocateStartupDisplay();
-
-  const url = `https://www.ngdc.noaa.gov/geomag-web/calculators/calculateDeclination?lat1=${lat.toFixed(5)}&lon1=${lon.toFixed(5)}&resultFormat=json&key=zNEw7`;
-  
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 7000);
-    const resp = await fetch(url, { signal: controller.signal });
-    clearTimeout(timeoutId);
-
-    if(!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const data = await resp.json();
-    
-    let decVal = null;
-    if(data && Array.isArray(data.result) && data.result.length > 0 && typeof data.result[0].declination === "number"){
-      decVal = data.result[0].declination;
-    } else if(data && typeof data.declination === "number"){
-      decVal = data.declination;
-    }
-
-    if(decVal !== null && Number.isFinite(decVal)){
-      startupDeclination = decVal;
-      const localDate = formatLocalDateOnly(new Date());
-      startupDeclinationDateLocal = localDate;
-      setJSON(STORAGE.lastDeclination, decVal);
-      setJSON(STORAGE.lastDeclinationDate, localDate);
-      startupDeclinationSource = "NOAA WMM Model";
-      startupDeclinationMsg = "";
-    } else {
-      throw new Error("Invalid declination data payload");
-    }
-  } catch(err) {
-    console.warn("NOAA declination live calculation unavailable:", err);
-    const cached = getJSON(STORAGE.lastDeclination, null);
-    const cachedDate = getJSON(STORAGE.lastDeclinationDate, "");
-    if(cached !== null && Number.isFinite(Number(cached))){
-      startupDeclination = Number(cached);
-      startupDeclinationDateLocal = cachedDate || formatLocalDateOnly(new Date());
-      startupDeclinationSource = "Last cached calculation";
-      startupDeclinationMsg = "";
-    } else {
-      startupDeclination = null;
-      startupDeclinationDateLocal = "";
-      startupDeclinationSource = "NA";
-      startupDeclinationMsg = "declination could not be determined.";
-    }
-  }
-  updateRelocateStartupDisplay();
-  updateRelocateDisplay();
-}
-
-function updateRelocateStartupDisplay(){
-  const latEl = el("relocateInitLat");
-  const lonEl = el("relocateInitLon");
-  const errEl = el("relocateInitError");
-  const decValEl = el("relocateDeclinationVal");
-  const decSrcEl = el("relocateDeclinationSourceVal");
-  const decMsgEl = el("relocateDeclinationMsg");
-
-  if(startupPosition){
-    if(latEl) latEl.textContent = `${startupPosition.latitude.toFixed(6)}°`;
-    if(lonEl) lonEl.textContent = `${startupPosition.longitude.toFixed(6)}°`;
-    if(errEl) errEl.textContent = formatRelocateErrorUnits(startupPosition.GNSS_error_m);
-  }
-
-  if(startupDeclination !== null){
-    const d = startupDeclination;
-    const dir = d >= 0 ? "E" : "W";
-    if(decValEl) decValEl.textContent = `${Math.abs(d).toFixed(2)}° ${dir} (${d >= 0 ? "+" : ""}${d.toFixed(2)}°)`;
-    const dateQualifier = startupDeclinationDateLocal ? ` (${startupDeclinationDateLocal})` : "";
-    if(decSrcEl) decSrcEl.textContent = `${startupDeclinationSource || "NOAA WMM Model"}${dateQualifier}`;
-    if(decMsgEl) decMsgEl.textContent = "";
-  } else if(declinationCalculationStarted){
-    if(decValEl) decValEl.textContent = "NA";
-    if(decSrcEl) decSrcEl.textContent = startupDeclinationSource || "NA";
-    if(decMsgEl) decMsgEl.textContent = startupDeclinationMsg || "declination could not be determined.";
-  }
-}
-
-function formatLatLonDegrees(lat, lon){
-  const latHemi = lat >= 0 ? "N" : "S";
-  const lonHemi = lon >= 0 ? "E" : "W";
-  const absLat = Math.abs(lat).toFixed(6);
-  const absLon = Math.abs(lon).toFixed(6);
-  return `${absLat}° ${latHemi}, ${absLon}° ${lonHemi}`;
-}
-
-function renderGNSS(){
-  const p=latestPosition,qp=el("qualityPill"),ro=el("gnssReadout");
-  const fresh=fixIsFresh(p);
-  const err=p?p.GNSS_error_m:null;
-  const cls=fresh?qualityClass(err):"neutral";
-  const label=fresh?qualityLabel(err):"GNSS";
-
-  if(qp){qp.className=`pill ${cls}`;qp.textContent=label}
-
-  if(!p){
-    if(ro){ro.className="status neutral";ro.textContent=gnssMessage||"acquiring position..."}
-    updateRelocateDisplay();
-    return;
-  }
-
-  const s=getSettings();
-  const isPolar=s.positionFormat==="polar";
-  const units=unitLabel();
-  const errDisp=metersToDisplay(err);
-  const errFmt=errDisp===null?"NA":`${errDisp.toFixed(1)} ${units}`;
-  const freshText=fresh?`${qualityLabel(err)} accuracy`:"stale fix";
-
-  let body="";
-  if(isPolar){
-    body=`<div class="utm-prominent">${formatLatLonDegrees(p.latitude,p.longitude)}</div>
-<div>elevation: ${fmtDist(p.ellipsoidHt)} (ellipsoid height)</div>
-<div>horizontal error: ${errFmt} (${freshText})</div>`;
-  }else{
-    body=`<div class="utm-prominent">UTM Zone ${p.UTM_zone} — ${p.UTM_east} m E, ${p.UTM_north} m N</div>
-<div>elevation: ${fmtDist(p.ellipsoidHt)} (ellipsoid height)</div>
-<div>horizontal error: ${errFmt} (${freshText})</div>`;
-  }
-
-  if(p.positionSource!==SRC_REAL)body+=`<div style="color:var(--yellow);margin-top:4px">(demo simulated position)</div>`;
-  else if(!fresh)body+=`<div style="color:var(--yellow);margin-top:4px">(GNSS fix is stale — move to open sky)</div>`;
-
-  if(ro){ro.className=`status ${cls}`;ro.innerHTML=body}
-  updateRelocateDisplay();
-}
-
-function recordField(r,k){return r[k]??r[k.replace(".","_")]??"NA"}
 
 function getRecordLocalDisplayTime(r){
-  if(r["date.time.local"]){
-    return String(r["date.time.local"]);
+  if(r["date.time.local"]) return r["date.time.local"];
+  if(r["date.time"]){
+    try {
+      const d = new Date(r["date.time"]);
+      if(!isNaN(d.getTime())) return formatISOLocal(d);
+    } catch(e){}
+    return r["date.time"];
   }
-  const utcStr = r["date.time"] || r.dateTime;
-  if(!utcStr) return "—";
-  try {
-    const d = new Date(utcStr);
-    if(isNaN(d.getTime())) return String(utcStr);
-    return formatISOLocal(d);
-  } catch(e){
-    return String(utcStr);
-  }
+  return "—";
 }
 
 function recordMatchesSearch(r,q){
-  if(!q)return true;
-  const n=q.toLowerCase();
+  const n=String(q||"").trim().toLowerCase();if(!n)return true;
   const localTime = getRecordLocalDisplayTime(r);
-  return[r["record.id"],r.type,r.username,localTime,r.notes,r.latitude,r.longitude,r["UTM.zone"],r["UTM.east"],r["UTM.north"],recordField(r,"error.m"),recordField(r,"positionSource")].some(v=>String(v??"").toLowerCase().includes(n));
+  return[r["record.id"],r.type,r.username,r["date.time"],localTime,r.notes,r.latitude,r.longitude,r["UTM.zone"],r["UTM.east"],r["UTM.north"],recordField(r,"error.m"),recordField(r,"positionSource")].some(v=>String(v??"").toLowerCase().includes(n));
 }
 function recordMatchesType(r,t){return!t||t==="all"||r.type===t}
 function recordMatchesDate(r,d){
@@ -1977,7 +1994,9 @@ async function renderDetail(){
     ${currentRecordPhotos.length?`<div class="photo-grid">${currentRecordPhotos.map((p,idx)=>`<div class="photo-thumb" data-photo-idx="${idx}" title="${escapeHTML(p["photo.file"])}"><img src="${photoSrc(p)}" alt="${escapeHTML(p["photo.file"])}"></div>`).join("")}</div>`:`<div class="empty">No photos attached.</div>`}
   </div>`;
   el("saveNotesBtn").addEventListener("click",saveDetailNotes);
-  el("deleteRecordBtn").addEventListener("click",promptDeleteRecord);
+  el("deleteRecordBtn").addEventListener("click",()=>{
+    el("deleteRecordModal").classList.add("active");
+  });
 
   document.querySelectorAll(".photo-thumb").forEach(thumb=>{
     thumb.addEventListener("click",()=>{
@@ -1985,33 +2004,6 @@ async function renderDetail(){
       openLightbox(idx);
     });
   });
-}
-
-function promptDeleteRecord(){
-  if(!selectedRecord) return;
-  el("deleteRecordModal").classList.add("active");
-}
-
-async function confirmDeleteRecord(){
-  if(!selectedRecord) return;
-  const targetId = String(selectedRecord["record.id"]);
-  el("deleteRecordModal").classList.remove("active");
-
-  try{
-    // Remove from records store
-    const records = getRecords().filter(r => String(r["record.id"]) !== targetId);
-    saveRecords(records);
-
-    // Remove photos from IndexedDB and fallback storage
-    await dbDeletePhotosForRecord(targetId);
-
-    showToast("record deleted");
-    selectedRecord = null;
-    showPage("review");
-  }catch(err){
-    console.error("Record deletion error:", err);
-    showToast("Failed to delete record.", 3000);
-  }
 }
 
 function openLightbox(idx){
@@ -2225,7 +2217,9 @@ function initMapLibre(){
     mapInstance.addControl(new maplibregl.AttributionControl({compact:true}), "bottom-left");
 
     mapInstance.on("load", ()=>{
+      fitMapToProjectRecords(false);
       refreshMapMarkers();
+      renderMapTracksLayer();
       updateMapUserLocation();
     });
   } catch(e) {
@@ -2245,7 +2239,113 @@ function toggleMapBasemap(){
   mapInstance.setStyle(BASEMAP_STYLES[mapCurrentStyle]);
   mapInstance.once("style.load", ()=>{
     refreshMapMarkers();
+    renderMapTracksLayer();
     updateMapUserLocation();
+  });
+}
+
+function toggleMapTracks(){
+  showSurveyTracksOnMap = !showSurveyTracksOnMap;
+  const btn = el("mapTracksToggleBtn");
+  if(btn){
+    btn.textContent = showSurveyTracksOnMap ? "Tracks On" : "Tracks Off";
+    btn.classList.toggle("active", showSurveyTracksOnMap);
+  }
+  renderMapTracksLayer();
+}
+
+function renderMapTracksLayer(){
+  if(!mapInstance || typeof maplibregl === "undefined") return;
+  if(!mapInstance.isStyleLoaded()) return;
+
+  const sourceId = "point-survey-tracks-source";
+  const layerId = "point-survey-tracks-layer";
+
+  if(!showSurveyTracksOnMap){
+    if(mapInstance.getLayer(layerId)) mapInstance.removeLayer(layerId);
+    if(mapInstance.getSource(sourceId)) mapInstance.removeSource(sourceId);
+    return;
+  }
+
+  const projTracks = getTrackPoints().filter(t => t.project === currentProject);
+  const features = [];
+  projTracks.forEach(t=>{
+    const lat = num(t.latitude);
+    const lon = num(t.longitude);
+    if(lat !== null && lon !== null){
+      features.push({
+        type: "Feature",
+        geometry: {
+          type: "Point",
+          coordinates: [lon, lat]
+        },
+        properties: {
+          time: t["time.utc"] || ""
+        }
+      });
+    }
+  });
+
+  const geojson = {
+    type: "FeatureCollection",
+    features: features
+  };
+
+  if(mapInstance.getSource(sourceId)){
+    mapInstance.getSource(sourceId).setData(geojson);
+  } else {
+    mapInstance.addSource(sourceId, {
+      type: "geojson",
+      data: geojson
+    });
+    mapInstance.addLayer({
+      id: layerId,
+      type: "circle",
+      source: sourceId,
+      paint: {
+        "circle-radius": 4.5,
+        "circle-color": "#FF7A00", // Bright orange
+        "circle-stroke-width": 1.2,
+        "circle-stroke-color": "#1b1204"
+      }
+    });
+  }
+}
+
+function fitMapToProjectRecords(animate = false){
+  if(!mapInstance || typeof maplibregl === "undefined") return;
+  const projRecords = getRecords().filter(r => r.project === currentProject);
+  const coords = [];
+  projRecords.forEach(r => {
+    const lat = num(r.latitude);
+    const lon = num(r.longitude);
+    if(lat !== null && lon !== null) coords.push([lon, lat]);
+  });
+
+  if(coords.length === 0){
+    // No records: fall back to current specifications (latest position or default)
+    if(latestPosition){
+      mapInstance.jumpTo({ center: [latestPosition.longitude, latestPosition.latitude], zoom: 15.2 });
+    }
+    return;
+  }
+
+  if(coords.length === 1){
+    const center = coords[0];
+    if(animate){
+      mapInstance.flyTo({ center: center, zoom: 16 });
+    } else {
+      mapInstance.jumpTo({ center: center, zoom: 16 });
+    }
+    return;
+  }
+
+  const bounds = new maplibregl.LngLatBounds();
+  coords.forEach(c => bounds.extend(c));
+  mapInstance.fitBounds(bounds, {
+    padding: 48,
+    maxZoom: 18,
+    animate: animate
   });
 }
 
@@ -2374,7 +2474,7 @@ async function buildNativePointZipBlob(){
   const manifest = {
     format: "point-zip-bundle",
     app: "Point",
-    version: "V1q",
+    version: "V1r",
     exportedAtUTC: new Date().toISOString(),
     project: currentProject,
     metadata: metadata,
@@ -2452,18 +2552,25 @@ async function importProjectFile(file){
           const text = await nestedZip.file("project.json").async("string");
           manifest = JSON.parse(text);
           zipContainer = nestedZip;
+        } else {
+          showToast("No valid Point project manifest found in archive", 3500);
+          return;
         }
       }
     }
 
     if(!manifest || !manifest.project){
-      throw new Error("Invalid project manifest structure.");
+      showToast("Invalid project bundle", 3000);
+      return;
     }
 
-    const impProject = manifest.project;
-    ensureProjectMetadata(impProject);
+    const impProject = String(manifest.project).trim();
+    if(!impProject){
+      showToast("Project file has no project name", 3000);
+      return;
+    }
 
-    // Merge metadata
+    // Preserve local metadata if already existing, otherwise adopt incoming
     if(manifest.metadata){
       const metaStore = getJSON(STORAGE.projectMeta, {});
       if(!metaStore[impProject]){
