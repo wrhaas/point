@@ -1,226 +1,323 @@
-/* Point V1r service worker.
- * Tiles: cache-first; refresh cached tiles older than seven days in background.
- * HTML/manifest: stale-while-revalidate. Other same-origin assets: cache-first.
- * Change APP_VERSION when cache-first application assets change.
- * Tile caches survive application updates.
- */
+/* ==========================================================================
+   Point V1s service worker
+   Place this file in the same folder as index.html (the worker scope).
+
+   Strategies
+   - OpenTopoMap + Esri World Imagery tiles:
+       Cache-first. A cached tile is served immediately. If it is older than
+       TILE_FRESH_MS (or has no timestamp), it is refreshed in the background
+       (stale-while-revalidate). Uncached tiles are fetched, then stored.
+   - index.html and manifest.webmanifest: stale-while-revalidate.
+   - Other same-origin GET files (jszip, MapLibre, images, icons): cache-first.
+   - Everything else (e.g. NOAA declination lookup): not intercepted.
+
+   Tile caches are NOT versioned with APP_VERSION, so saved field maps survive
+   app updates. Names match the previously deployed worker.
+   ========================================================================== */
 'use strict';
-const APP_VERSION = 'v1r';
-const APP_CACHE_PREFIX = 'point-app-';
-const APP_CACHE = APP_CACHE_PREFIX + APP_VERSION;
-const TILE_MAX_ENTRIES = 1200;
-const TILE_REFRESH_AFTER_MS = 7 * 24 * 60 * 60 * 1000;
-const TILE_NETWORK_TIMEOUT_MS = 12000;
-const TILE_TRIM_EVERY = 25;
-const NETWORK_BACKOFF_MS = 60000;
-const CACHED_AT_HEADER = 'sw-cached-at';
-const INDEX_URL = new URL('./index.html', self.location).href;
-const APP_ASSETS = [
-  './manifest.webmanifest', './jszip.min.js',
-  './mapLibre/maplibre-gl.mjs', './mapLibre/maplibre-gl.css',
-  './WMPcompass.png', './fal_logo.png',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'
+
+const APP_VERSION = 'v1s';
+const APP_CACHE = `point-app-${APP_VERSION}`;
+
+const TILE_CACHES = {
+  opentopo: 'point-tiles-opentopo-v1',
+  esri: 'point-tiles-esri-v1'
+};
+
+const MAX_TILES_PER_PROVIDER = 1200;               // entry count, not bytes
+const TILE_FRESH_MS = 7 * 24 * 60 * 60 * 1000;     // revalidate tiles older than 7 days
+const NETWORK_TIMEOUT_MS = 12000;
+const TRIM_EVERY_N_WRITES = 25;
+const CACHED_AT_HEADER = 'x-point-cached-at';
+
+const toURL = path => new URL(path, self.registration.scope).href;
+const INDEX_URL = toURL('index.html');
+
+/* Paths referenced by the V1s index.html.
+   CORE: install fails if any is missing (the app cannot run offline without them). */
+const CORE_ASSETS = [
+  'index.html',
+  'jszip.min.js',
+  'mapLibre/maplibre-gl.mjs',
+  'mapLibre/maplibre-gl.css'
 ];
-const TILE_PROVIDERS = [
-  {
-    id: 'opentopo', cacheName: 'point-tiles-opentopo-v1',
-    match: url => /^([abc]\.)?tile\.opentopomap\.org$/.test(url.hostname),
-    normalize: url => {
-      const u = new URL(url.href);
-      u.hostname = 'a.tile.opentopomap.org';
-      return u.href;
-    }
-  },
-  {
-    id: 'esri', cacheName: 'point-tiles-esri-v1',
-    match: url =>
-      (url.hostname === 'server.arcgisonline.com' || url.hostname === 'services.arcgisonline.com') &&
-      url.pathname.includes('/World_Imagery/MapServer/tile/'),
-    normalize: url => {
-      const u = new URL(url.href);
-      u.hostname = 'server.arcgisonline.com';
-      return u.href;
-    }
-  }
+/* OPTIONAL: a missing file logs a warning but does not block installation. */
+const OPTIONAL_ASSETS = [
+  'manifest.webmanifest',
+  'WMPcompass.png',
+  'fal_logo.png',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/maskable-512.png'
 ];
-const inflight = new Map();
-const writeCounts = {};
-let networkDownUntil = 0;
+
+const inflightTiles = new Map();
+const tileWriteCounts = { opentopo: 0, esri: 0 };
+
+/* ---------- Install / activate / messages ---------- */
 
 self.addEventListener('install', event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(APP_CACHE);
-    await cache.add(new Request(INDEX_URL, { cache: 'reload' }));
-    const urls = APP_ASSETS.map(p => new URL(p, self.location).href);
-    const results = await Promise.allSettled(
-      urls.map(u => cache.add(new Request(u, { cache: 'reload' })))
-    );
-    const failed = urls.filter((u, i) => results[i].status === 'rejected');
-    if (failed.length) console.warn('[Point SW] Could not precache (check paths):', failed);
-    // Updates wait instead of replacing the worker during an active survey.
-  })());
+  // No skipWaiting(): a new worker waits until every Point window is closed,
+  // so an update never takes over in the middle of a survey.
+  event.waitUntil(precacheApp());
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names
-      .filter(n => n.startsWith(APP_CACHE_PREFIX) && n !== APP_CACHE)
-      .map(n => caches.delete(n)));
+    await Promise.all(
+      names
+        .filter(n => n.startsWith('point-app-') && n !== APP_CACHE)
+        .map(n => caches.delete(n))
+    );
+    await Promise.all(Object.values(TILE_CACHES).map(n => trimCache(n).catch(() => {})));
     await self.clients.claim();
   })());
 });
 
 self.addEventListener('message', event => {
+  // Optional hook for a future "update now" button. V1s does not send this message.
   if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
+
+async function precacheApp() {
+  const cache = await caches.open(APP_CACHE);
+
+  await Promise.all(CORE_ASSETS.map(async path => {
+    const url = toURL(path);
+    const res = await fetch(new Request(url, { cache: 'reload' }));
+    if (!res.ok) throw new Error(`Precache failed (${res.status}): ${url}`);
+    await cache.put(url, res);
+  }));
+
+  const results = await Promise.allSettled(OPTIONAL_ASSETS.map(async path => {
+    const url = toURL(path);
+    const res = await fetch(new Request(url, { cache: 'reload' }));
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
+    await cache.put(url, res);
+  }));
+  results.forEach(r => {
+    if (r.status === 'rejected') console.warn('[Point SW] Optional asset not cached:', r.reason);
+  });
+}
+
+/* ---------- Fetch routing ---------- */
 
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
+
   const url = new URL(req.url);
-  const provider = TILE_PROVIDERS.find(p => p.match(url));
+
+  const provider = classifyTile(url);
   if (provider) {
     event.respondWith(handleTile(event, provider));
     return;
   }
-  if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith('/sw.js')) return;
+
+  if (url.origin !== self.location.origin) return;     // e.g. NOAA: live network only
+  if (req.headers.has('range')) return;                // leave partial-content requests alone
+
   if (req.mode === 'navigate') {
     event.respondWith(handleNavigation(event));
     return;
   }
-  event.respondWith(handleStatic(event));
+
+  if (url.pathname.endsWith('/sw.js')) return;
+
+  if (url.pathname.endsWith('/manifest.webmanifest')) {
+    event.respondWith(staleWhileRevalidateApp(event));
+    return;
+  }
+
+  event.respondWith(cacheFirstApp(event));
 });
 
-async function handleTile(event, provider) {
-  const request = event.request;
-  const key = new Request(provider.normalize(new URL(request.url)));
-  const cache = await caches.open(provider.cacheName);
-  const cached = await cache.match(key, { ignoreVary: true });
-  if (cached) {
-    if (isStale(cached)) {
-      event.waitUntil(fetchTile(provider, key, request, true).catch(() => null));
-    }
-    return cached;
+/* ---------- Tile handling ---------- */
+
+function classifyTile(url) {
+  if (/^(?:[abc]\.)?tile\.opentopomap\.org$/.test(url.hostname) &&
+      /^\/\d+\/\d+\/\d+\.png$/.test(url.pathname)) {
+    return 'opentopo';
   }
-  const res = await fetchTile(provider, key, request, false);
-  if (res) return res.clone();
-  return new Response(null, {
-    status: 504, statusText: 'Tile not cached and network unavailable'
-  });
+  if (/^(?:server|services)\.arcgisonline\.com$/.test(url.hostname) &&
+      url.pathname.toLowerCase().includes('/world_imagery/mapserver/tile/')) {
+    return 'esri';
+  }
+  return null;
+}
+
+// OpenTopoMap a/b/c hosts serve identical tiles; store them under one key.
+function tileKey(provider, url) {
+  const u = new URL(url.href);
+  u.hash = '';
+  if (provider === 'opentopo') u.hostname = 'a.tile.opentopomap.org';
+  return u.href;
 }
 
 function isStale(res) {
   const t = Number(res.headers.get(CACHED_AT_HEADER));
-  return !Number.isFinite(t) || t <= 0 || Date.now() - t > TILE_REFRESH_AFTER_MS;
-}
-function isImageResponse(res) {
-  return (res.headers.get('content-type') || '').toLowerCase().startsWith('image/');
+  return !Number.isFinite(t) || t <= 0 || (Date.now() - t) > TILE_FRESH_MS;
 }
 
-// Callers clone the returned response before consuming it.
-function fetchTile(provider, key, request, background) {
-  const id = key.url;
-  if (inflight.has(id)) return inflight.get(id);
-  if (background && Date.now() < networkDownUntil) return Promise.resolve(null);
-  const p = (async () => {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), TILE_NETWORK_TIMEOUT_MS);
-    try {
-      const res = await fetch(request.url, {
-        mode: 'cors', credentials: 'omit', signal: ctrl.signal
-      });
-      networkDownUntil = 0;
-      if (res.status !== 200) return res;
-      if (!isImageResponse(res)) return null;
-      try {
-        await storeTile(provider, key, res.clone());
-      } catch (err) {
-        console.warn('[Point SW] Tile cache write failed:', err);
-      }
-      return res;
-    } catch (err) {
-      networkDownUntil = Date.now() + NETWORK_BACKOFF_MS;
-      return null;
-    } finally {
-      clearTimeout(timer);
-      inflight.delete(id);
+function isCacheableTile(res) {
+  // Opaque responses cannot be inspected and are not usable by MapLibre's CORS
+  // fetches, so they are never cached. Non-image bodies (captive portals) are rejected.
+  return res.status === 200 &&
+    (res.type === 'basic' || res.type === 'cors') &&
+    /^image\//i.test(res.headers.get('content-type') || '');
+}
+
+function unavailableTile() {
+  // Deliberately NOT a blank image: an uncached, unreachable tile should fail visibly.
+  return new Response('Tile unavailable offline', {
+    status: 504,
+    statusText: 'Tile unavailable',
+    headers: { 'content-type': 'text/plain' }
+  });
+}
+
+async function handleTile(event, provider) {
+  const request = event.request;
+  const url = new URL(request.url);
+  const key = tileKey(provider, url);
+
+  try {
+    const cache = await caches.open(TILE_CACHES[provider]);
+    const cached = await cache.match(key);
+
+    if (cached) {
+      if (isStale(cached)) event.waitUntil(revalidateTile(provider, key, request.url));
+      return cached;
     }
-  })();
-  inflight.set(id, p);
+
+    const res = await fetchTile(provider, key, request.url);
+    return res.clone();
+  } catch (err) {
+    // A no-cors <img> style request may fail the CORS fetch above; pass it through uncached.
+    if (request.mode === 'no-cors') {
+      try { return await fetch(request); } catch (e) { /* fall through */ }
+    }
+    return unavailableTile();
+  }
+}
+
+function revalidateTile(provider, key, fetchUrl) {
+  if (self.navigator && self.navigator.onLine === false) return Promise.resolve();
+  return fetchTile(provider, key, fetchUrl).catch(() => {});
+}
+
+// Merges duplicate in-flight requests for the same tile.
+function fetchTile(provider, key, fetchUrl) {
+  if (inflightTiles.has(key)) return inflightTiles.get(key);
+
+  const p = (async () => {
+    const res = await fetchWithTimeout(fetchUrl);
+    if (isCacheableTile(res)) await storeTile(provider, key, res.clone());
+    return res;
+  })().finally(() => inflightTiles.delete(key));
+
+  inflightTiles.set(key, p);
   return p;
 }
 
+async function fetchWithTimeout(url) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), NETWORK_TIMEOUT_MS);
+  try {
+    return await fetch(url, { mode: 'cors', credentials: 'omit', signal: ctrl.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function storeTile(provider, key, res) {
-  const body = await res.blob();
-  const headers = new Headers({
-    'Content-Type': res.headers.get('content-type'),
-    [CACHED_AT_HEADER]: String(Date.now())
-  });
-  const cache = await caches.open(provider.cacheName);
-  await cache.put(key, new Response(body, { status: 200, statusText: 'OK', headers }));
-  const n = (writeCounts[provider.id] = (writeCounts[provider.id] || 0) + 1);
-  if (n === 1 || n % TILE_TRIM_EVERY === 0) await trimCache(cache);
+  const cacheName = TILE_CACHES[provider];
+  try {
+    const body = await res.blob();
+    const headers = new Headers();
+    headers.set('content-type', res.headers.get('content-type') || 'image/png');
+    headers.set(CACHED_AT_HEADER, String(Date.now()));
+    const stamped = new Response(body, { status: 200, statusText: 'OK', headers });
+
+    const cache = await caches.open(cacheName);
+    await cache.put(key, stamped);
+
+    tileWriteCounts[provider] += 1;
+    if (tileWriteCounts[provider] % TRIM_EVERY_N_WRITES === 0) {
+      await trimCache(cacheName);
+    }
+  } catch (err) {
+    // A failed cache write (e.g. quota) must never discard a usable network tile.
+    console.warn('[Point SW] Tile cache write failed:', err);
+    try { await trimCache(cacheName, Math.floor(MAX_TILES_PER_PROVIDER * 0.9)); } catch (e) {}
+  }
 }
 
-// Periodic insertion-order eviction, not true LRU. The limit may briefly be exceeded.
-async function trimCache(cache) {
+// Removes the earliest-stored entries first (Cache keys() returns insertion order).
+async function trimCache(cacheName, max = MAX_TILES_PER_PROVIDER) {
+  const cache = await caches.open(cacheName);
   const keys = await cache.keys();
-  const excess = keys.length - TILE_MAX_ENTRIES;
-  for (let i = 0; i < excess; i++) await cache.delete(keys[i]);
+  const excess = keys.length - max;
+  for (let i = 0; i < excess; i++) {
+    await cache.delete(keys[i]);
+  }
 }
 
+/* ---------- App shell handling ---------- */
+
+async function fetchAndCacheApp(cache, url) {
+  const res = await fetch(url, { cache: 'no-cache' });
+  if (res.status === 200 && res.type === 'basic' && !res.redirected) {
+    await cache.put(url, res.clone());
+  }
+  return res;
+}
+
+function refreshQuietly(cache, url) {
+  if (self.navigator && self.navigator.onLine === false) return Promise.resolve();
+  return fetchAndCacheApp(cache, url).catch(() => {});
+}
+
+// Any in-scope page load (including index.html?demo) gets the cached app page.
 async function handleNavigation(event) {
   const cache = await caches.open(APP_CACHE);
-  const cached = await cache.match(event.request, { ignoreSearch: true }) ||
-    await cache.match(INDEX_URL, { ignoreSearch: true });
-  const refresh = (async () => {
-    const res = await fetch(INDEX_URL, { cache: 'no-cache' });
-    if (res.ok && !res.redirected) await cache.put(INDEX_URL, res.clone());
-    return res;
-  })();
+  const cached = await cache.match(INDEX_URL, { ignoreSearch: true });
+
   if (cached) {
-    event.waitUntil(refresh.catch(() => null));
+    event.waitUntil(refreshQuietly(cache, INDEX_URL));
     return cached;
   }
-  try {
-    const res = await refresh;
-    if (res.ok) return res;
-  } catch (err) { /* Use network fallback below. */ }
   try {
     return await fetch(event.request);
   } catch (err) {
-    return new Response(
-      'Point is offline and the app has not been cached yet. Reconnect, load the app once, then reload.',
-      { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }
-    );
+    return new Response('Point is offline and has not been cached yet. Open it once while online.', {
+      status: 503,
+      headers: { 'content-type': 'text/plain' }
+    });
   }
 }
 
-async function handleStatic(event) {
-  const req = event.request;
-  const url = new URL(req.url);
+async function staleWhileRevalidateApp(event) {
   const cache = await caches.open(APP_CACHE);
-  const cached = await cache.match(req);
-  const swr = /\/manifest\.webmanifest$/.test(url.pathname);
+  const url = event.request.url;
+  const cached = await cache.match(url);
+
   if (cached) {
-    if (swr) {
-      event.waitUntil(fetch(req, { cache: 'no-cache' })
-        .then(res => res.ok && res.type === 'basic' ? cache.put(req, res) : null)
-        .catch(() => null));
-    }
+    event.waitUntil(refreshQuietly(cache, url));
     return cached;
   }
-  try {
-    const res = await fetch(req);
-    if (res.ok && res.type === 'basic') {
-      event.waitUntil(cache.put(req, res.clone()).catch(() => null));
-    }
-    return res;
-  } catch (err) {
-    return new Response('Offline and not cached: ' + url.pathname, {
-      status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-    });
+  return fetchAndCacheApp(cache, url);
+}
+
+async function cacheFirstApp(event) {
+  const cache = await caches.open(APP_CACHE);
+  const cached = await cache.match(event.request);
+  if (cached) return cached;
+
+  const res = await fetch(event.request);
+  if (res.status === 200 && res.type === 'basic') {
+    event.waitUntil(cache.put(event.request, res.clone()).catch(() => {}));
   }
+  return res;
 }

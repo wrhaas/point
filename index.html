@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1r PWA</title>
+<title>Point V1s PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -52,7 +52,6 @@ button{cursor:pointer;text-transform:lowercase}
 .button-row>*{flex:1}
 .home-btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .home-btn-grid .button{width:100%;margin:0;min-height:50px;display:flex;align-items:center;justify-content:center}
-.home-btn-grid .button.span-2{grid-column:span 2}
 .survey-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .type-btn{min-height:86px;border:1px solid rgba(229,168,74,.55);border-radius:23px;background:linear-gradient(145deg,#8f622e,#784e20);color:#fff7e6;font-size:18px;font-weight:950;text-transform:lowercase;box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px}
 .type-btn:active{transform:scale(.98)}
@@ -119,12 +118,13 @@ button{cursor:pointer;text-transform:lowercase}
 @keyframes userPulse{0%{box-shadow:0 0 0 0 rgba(57,217,138,.7)}70%{box-shadow:0 0 0 14px rgba(57,217,138,0)}100%{box-shadow:0 0 0 0 rgba(57,217,138,0)}}
 .maplibregl-popup-content{background:#1d1913 !important;color:var(--text) !important;border:1px solid var(--line) !important;border-radius:16px !important;padding:12px 14px !important;box-shadow:0 8px 24px rgba(0,0,0,.8) !important}
 .maplibregl-popup-tip{border-top-color:#1d1913 !important}
-.map-popup-title{font-weight:950;font-size:15px;text-transform:lowercase;color:var(--ochre);margin-bottom:4px}
+.map-popup-title{font-size:15px;font-weight:900;margin-bottom:4px;color:var(--ochre);text-transform:lowercase}
 .map-popup-meta{font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:8px}
 .map-popup-btn{background:#352a1b;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:900;font-size:12px;width:100%;text-align:center;cursor:pointer}
 
-/* Sticky Action Footers */
-.tracking-btn{width:100%;border:0;border-radius:18px;padding:16px;font-weight:950;font-size:18px;letter-spacing:.02em;text-transform:lowercase;transition:background .2s,opacity .2s}
+/* Sticky Footers */
+.tracking-btn{width:100%;border:0;border-radius:18px;padding:16px;font-weight:950;font-size:18px;letter-spacing:.02em;text-transform:lowercase;transition:background .2s,opacity .2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.tracking-btn-sub{font-size:11px;font-weight:750;letter-spacing:0;font-family:var(--sans);opacity:.92;text-transform:none}
 .tracking-on{background:var(--green);color:#06140c}
 .tracking-off{background:var(--red);color:#fff;animation:trackingBlink .9s infinite}
 .tracking-disabled{background:var(--red);color:#fff;animation:none;font-size:15px;line-height:1.2;cursor:not-allowed;opacity:.92}
@@ -146,13 +146,19 @@ button{cursor:pointer;text-transform:lowercase}
 .bottom-nav-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bottom-nav-btn span{font-size:10px;font-weight:800;letter-spacing:.02em}
 .bottom-nav-btn.active{color:var(--ochre);background:rgba(229,168,74,.08)}
-.bottom-nav-btn:active{color:#fff;background:rgba(229,168,74,.15)}
+
+/* Home Transition Reminder Overlay */
+.reminder-overlay{display:none;position:fixed;inset:0;background:rgba(9,8,6,.94);backdrop-filter:blur(6px);z-index:250;padding:24px;place-items:center;align-items:center;justify-content:center;animation:rise .2s ease-out}
+.reminder-overlay.active{display:flex}
+.reminder-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--ochre);border-radius:24px;padding:22px 20px;text-align:center;box-shadow:0 12px 36px rgba(0,0,0,.85)}
+.reminder-title{font-size:18px;font-weight:950;color:var(--ochre);letter-spacing:-.02em;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+.reminder-text{font-size:15px;line-height:1.55;color:var(--text);font-weight:600}
 
 @media(max-width:380px){h1{font-size:40px}.type-btn{min-height:74px;font-size:16px}.page-logo{width:32px;height:50px}.tracking-disabled{font-size:13px}}
 </style>
 </head>
 <body>
-<div class="shell" id="appShell">
+<div class="shell">
 
 <!-- Home Page -->
 <section id="homePage" class="page active">
@@ -165,7 +171,7 @@ button{cursor:pointer;text-transform:lowercase}
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1r PWA</span>
+      <span id="versionBadge" class="pill neutral">V1s PWA</span>
     </div>
   </div>
   <div class="card">
@@ -447,20 +453,19 @@ button{cursor:pointer;text-transform:lowercase}
       <span>home</span>
     </button>
     <button class="bottom-nav-btn" data-nav="survey" title="Survey" aria-label="Survey">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="3" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="3" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="21" y2="12"/></svg>
       <span>survey</span>
     </button>
     <button class="bottom-nav-btn" data-nav="review" title="Records" aria-label="Records">
-      <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
       <span>records</span>
     </button>
     <button class="bottom-nav-btn" data-nav="map" title="Map" aria-label="Map">
-      <!-- Pure White Monochrome Map Icon -->
       <svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
       <span>map</span>
     </button>
     <button class="bottom-nav-btn" data-nav="relocate" title="Relocate" aria-label="Relocate">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor"/></svg>
+      <svg viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
       <span>relocate</span>
     </button>
     <button class="bottom-nav-btn" data-nav="settings" title="Settings" aria-label="Settings">
@@ -469,6 +474,18 @@ button{cursor:pointer;text-transform:lowercase}
     </button>
   </div>
 </nav>
+
+<!-- Home Transition Reminder Overlay -->
+<div id="homeReminderOverlay" class="reminder-overlay">
+  <div class="reminder-card">
+    <div class="reminder-title">
+      <span>⚡ Field Survey Reminder</span>
+    </div>
+    <div class="reminder-text">
+      Turn on airplane mode to maximize battery life. To ensure proper tracking, keep Point visible on your device and screen unlocked
+    </div>
+  </div>
+</div>
 
 <!-- Lightbox Modal for Photo Swipe & Full-view -->
 <div id="lightboxModal" class="lightbox-modal">
@@ -540,7 +557,7 @@ button{cursor:pointer;text-transform:lowercase}
   }
 </script>
 <script>
-/* Point V1r PWA application logic */
+/* Point V1s PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -560,7 +577,7 @@ const MAX_FIX_AGE_MS = 10000, TRACK_INTERVAL_MS = 5000, LOW_ACCURACY_M = 5;
 const DEFAULT_RELOCATE_TARGET = {
   "record.id": "Poverty Point",
   type: "forager mound site, 3500 BP",
-  notes: "Type site of Poverty Point culture, ~3500 BP",
+  notes: "Type site for Late Archaic earthworks and exchange networks in Lower Mississippi Valley",
   latitude: 32.63635086180879,
   longitude: -91.40349117418926,
   "error.m": "NA",
@@ -576,23 +593,22 @@ let wakeLock = null;
 
 let currentRecordPhotos = [];
 let currentPhotoIndex = 0;
-let touchStartX = 0, touchEndX = 0;
-let globalTouchStartX = 0, globalTouchStartY = 0, globalTouchEndX = 0, globalTouchEndY = 0;
+let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
 
-/* Startup Position & Geomagnetic Declination State */
+/* Relocate Startup Position & Declination State */
 let startupPosition = null;
 let startupDeclination = null;
-let startupDeclinationSource = "";
-let startupDeclinationDateLocal = "";
+let startupDeclinationSource = null;
+let startupDeclinationDateLocal = null;
 let startupDeclinationMsg = "";
 let declinationCalculationStarted = false;
 
-/* MapLibre State & Basemap Definitions */
+/* MapLibre State, Basemap Definitions & Survey Tracks Toggle */
 let mapInstance = null;
 let mapCurrentStyle = "hiking"; // "hiking" | "satellite"
 let mapMarkers = [];
 let userLocationMarker = null;
-let showSurveyTracksOnMap = false; // default to off
+let showSurveyTracksOnMap = false;
 
 const BASEMAP_STYLES = {
   hiking: {
@@ -670,15 +686,21 @@ const SYMBOL_SVGS = {
 const pages = {
   home: document.getElementById("homePage"),
   survey: document.getElementById("surveyPage"),
-  map: document.getElementById("mapPage"),
   review: document.getElementById("reviewPage"),
-  detail: document.getElementById("detailPage"),
+  map: document.getElementById("mapPage"),
   relocate: document.getElementById("relocatePage"),
-  settings: document.getElementById("settingsPage")
+  settings: document.getElementById("settingsPage"),
+  detail: document.getElementById("detailPage")
 };
+const PAGE_ORDER = ["home", "survey", "review", "map", "relocate", "settings"];
 const el = id => document.getElementById(id);
 
-const PAGE_ORDER = ["home", "survey", "review", "map", "relocate", "settings"];
+/* Vibration feedback helper */
+function triggerHapticFeedback(pattern = [40]){
+  if("vibrate" in navigator && typeof navigator.vibrate === "function"){
+    try{ navigator.vibrate(pattern); }catch(e){}
+  }
+}
 
 function updateGlobalSubtitles(){
   const p = currentProject || "—";
@@ -691,10 +713,9 @@ function updateGlobalSubtitles(){
 }
 
 function getCurrentActivePageKey(){
-  for(const k of PAGE_ORDER){
-    if(pages[k] && pages[k].classList.contains("active")) return k;
+  for(const [k, v] of Object.entries(pages)){
+    if(v && v.classList.contains("active")) return k;
   }
-  if(pages.detail && pages.detail.classList.contains("active")) return "detail";
   return "home";
 }
 
@@ -751,12 +772,6 @@ function metersToDisplay(m){return getSettings().units==="feet"?(m===null?null:m
 function formatRelocateErrorUnits(e){const d=metersToDisplay(e);return d===null?"Unavailable":`${d.toFixed(1)} ${unitLabel()}`}
 function fmtDist(m){const v=metersToDisplay(m);return v===null?"NA":`${v.toFixed(1)} ${unitLabel()}`}
 
-function haversineDistanceMeters(lat1,lon1,lat2,lon2){
-  const R=6371000,dLat=degToRad(lat2-lat1),dLon=degToRad(lon2-lon1);
-  const a=Math.sin(dLat/2)**2+Math.cos(degToRad(lat1))*Math.cos(degToRad(lat2))*Math.sin(dLon/2)**2;
-  return 2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
-}
-
 function showToast(msg,dur=2000){
   const t=el("toast");if(!t)return;
   t.textContent=msg;t.classList.add("show");
@@ -766,12 +781,22 @@ function showToast(msg,dur=2000){
 
 function qualityLabel(e){if(e===null)return"No GNSS";if(e<=5)return"High";if(e<=10)return"Moderate";return"Low"}
 function qualityClass(e){if(e===null)return"neutral";if(e<=5)return"good";if(e<=10)return"moderate";return"poor"}
-function accuracyTierLabel(e){if(e===null)return"Unavailable";if(e<=5)return"Good";if(e<=10)return"Moderate";return"Poor"}
 function fixIsFresh(p=latestPosition){return!!p&&(Date.now()-p.fixMs)<=MAX_FIX_AGE_MS}
 
 function buildPosition(lat,lon,alt,err,source,fixMs){
   const utm=latLonToUTM(lat,lon);
-  return{latitude:lat,longitude:lon,ellipsoidHt:alt,GNSS_error_m:err,UTM_zone:utm.zone,UTM_east:utm.east,UTM_north:utm.north,positionSource:source,fixMs,time:new Date(fixMs).toISOString()};
+  return{
+    latitude:lat,
+    longitude:lon,
+    ellipsoidHt:alt,
+    GNSS_error_m:err,
+    UTM_zone:utm.zone,
+    UTM_east:utm.east,
+    UTM_north:utm.north,
+    positionSource:source,
+    fixMs,
+    time:new Date(fixMs).toISOString()
+  };
 }
 
 function onRealPosition(pos){
@@ -781,16 +806,40 @@ function onRealPosition(pos){
   latestPosition=buildPosition(c.latitude,c.longitude,num(c.altitude),num(c.accuracy),SRC_REAL,pos.timestamp);
   
   if(!startupPosition){
-    startupPosition = { latitude: c.latitude, longitude: c.longitude, GNSS_error_m: num(c.accuracy) };
+    startupPosition = {
+      latitude: c.latitude,
+      longitude: c.longitude,
+      GNSS_error_m: num(c.accuracy)
+    };
     fetchStartupDeclination(c.latitude, c.longitude);
   }
-  
+
   renderGNSS();
   updateMapUserLocation();
 }
 
-function onGeoError(err){if(err.code===1){gnssMessage="Location permission denied. Allow location access for this site.";showToast("location permission denied",3000)}else if(err.code===2)gnssMessage="Position unavailable. Move to open sky.";else gnssMessage="GNSS timeout. Waiting for a new fix...";renderGNSS()}
-function startGNSS(){if(!window.isSecureContext)gnssMessage="Location requires HTTPS (or localhost). Host the file on a secure site.";if("geolocation"in navigator)navigator.geolocation.watchPosition(onRealPosition,onGeoError,{enableHighAccuracy:true,maximumAge:0,timeout:20000});else gnssMessage="Geolocation is not supported on this device.";if(DEMO_MODE)startSimulatedGNSS();renderGNSS()}
+function onGeoError(err){
+  if(err.code===1){
+    gnssMessage="Location permission denied. Allow location access for this site.";
+    showToast("location permission denied",3000);
+  } else if(err.code===2){
+    gnssMessage="Position unavailable. Move to open sky.";
+  } else {
+    gnssMessage="GNSS timeout. Waiting for a new fix...";
+  }
+  renderGNSS();
+}
+
+function startGNSS(){
+  if(!window.isSecureContext) gnssMessage="Location requires HTTPS (or localhost). Host the file on a secure site.";
+  if("geolocation" in navigator){
+    navigator.geolocation.watchPosition(onRealPosition,onGeoError,{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+  } else {
+    gnssMessage="Geolocation is not supported on this device.";
+  }
+  if(DEMO_MODE) startSimulatedGNSS();
+  renderGNSS();
+}
 
 function startSimulatedGNSS(){
   if(!DEMO_MODE||simTimer)return;
@@ -991,6 +1040,27 @@ function showPage(n){
   }
 }
 
+/* Home Transition Reminder Routine (3-second non-blocking popup) */
+let homeReminderTimer = null;
+function triggerHomeExitTransition(targetPageKey){
+  if(!readIdentityFromHome()) return;
+  if(targetPageKey === "survey" || targetPageKey === "relocate"){
+    enableHeading().catch(()=>{});
+  }
+
+  const overlay = el("homeReminderOverlay");
+  if(overlay){
+    overlay.classList.add("active");
+    if(homeReminderTimer) clearTimeout(homeReminderTimer);
+    homeReminderTimer = setTimeout(()=>{
+      overlay.classList.remove("active");
+      showPage(targetPageKey);
+    }, 3000);
+  } else {
+    showPage(targetPageKey);
+  }
+}
+
 function renderSurvey(){
   updateGlobalSubtitles();
   renderTrackingButton();
@@ -1008,31 +1078,44 @@ function bindEvents(){
       if(target==="home"){
         showPage("home");
       }else if(target==="survey"){
-        if(!readIdentityFromHomeIfVisible())return;
-        enableHeading().catch(()=>{});
-        showPage("survey");
+        if(pages.home.classList.contains("active")){
+          triggerHomeExitTransition("survey");
+        } else {
+          enableHeading().catch(()=>{});
+          showPage("survey");
+        }
       }else if(target==="review"){
-        if(!readIdentityFromHomeIfVisible())return;
-        showPage("review");
+        if(pages.home.classList.contains("active")){
+          triggerHomeExitTransition("review");
+        } else {
+          showPage("review");
+        }
       }else if(target==="map"){
-        if(!readIdentityFromHomeIfVisible())return;
-        showPage("map");
+        if(pages.home.classList.contains("active")){
+          triggerHomeExitTransition("map");
+        } else {
+          showPage("map");
+        }
       }else if(target==="relocate"){
         enableHeading().catch(()=>{});
         if(!relocateTargetRecord) setupRelocateView(DEFAULT_RELOCATE_TARGET);
-        showPage("relocate");
+        if(pages.home.classList.contains("active")){
+          triggerHomeExitTransition("relocate");
+        } else {
+          showPage("relocate");
+        }
       }else if(target==="settings"){
-        if(!readIdentityFromHomeIfVisible())return;
-        showPage("settings");
+        if(pages.home.classList.contains("active")){
+          triggerHomeExitTransition("settings");
+        } else {
+          showPage("settings");
+        }
       }
     });
   });
 
   el("startSurveyBtn").addEventListener("click",()=>{
-    if(!readIdentityFromHome())return;
-    enableHeading().catch(()=>{});
-    // Default tracking mode is off per V1r requirement (3)
-    showPage("survey");
+    triggerHomeExitTransition("survey");
   });
 
   el("homeDeleteProjectBtn").addEventListener("click",()=>{
@@ -1066,7 +1149,11 @@ function bindEvents(){
     }
   });
 
-  document.querySelectorAll(".type-btn").forEach(b=>b.addEventListener("click",()=>beginRecord(b.dataset.type)));
+  // Survey page record buttons with vibration response
+  document.querySelectorAll(".type-btn").forEach(b=>b.addEventListener("click",()=>{
+    triggerHapticFeedback([45]);
+    beginRecord(b.dataset.type);
+  }));
 
   el("cancelLowAccuracyBtn").addEventListener("click",()=>{
     pendingType=null;pendingPosition=null;
@@ -1148,43 +1235,39 @@ function bindEvents(){
     }
   }
 
-  /* Global Page Swipe Gesture Bindings */
+  // Global Page Touch Swipe Handler
   window.addEventListener("touchstart", e => {
     if(e.touches && e.touches.length === 1){
-      globalTouchStartX = e.touches[0].clientX;
-      globalTouchStartY = e.touches[0].clientY;
-      globalTouchEndX = globalTouchStartX;
-      globalTouchEndY = globalTouchStartY;
+      touchStartX = e.touches[0].screenX;
+      touchStartY = e.touches[0].screenY;
     }
-  }, {passive:true});
-
-  window.addEventListener("touchmove", e => {
-    if(e.touches && e.touches.length === 1){
-      globalTouchEndX = e.touches[0].clientX;
-      globalTouchEndY = e.touches[0].clientY;
-    }
-  }, {passive:true});
+  }, {passive: true});
 
   window.addEventListener("touchend", e => {
-    // Ignore swipe events inside active modals or interactive map view
-    if(el("lightboxModal").classList.contains("active") || el("deleteRecordModal").classList.contains("active") || el("deleteProjectModal").classList.contains("active") || el("lowAccuracyModal").classList.contains("active")) return;
-    
-    // Check if touch target is inside map container (allow map panning without changing pages)
+    if(!e.changedTouches || e.changedTouches.length === 0) return;
+    if(el("lightboxModal").classList.contains("active")) return;
+    if(el("lowAccuracyModal").classList.contains("active")) return;
+    if(el("deleteRecordModal").classList.contains("active")) return;
+    if(el("deleteProjectModal").classList.contains("active")) return;
+    if(el("homeReminderOverlay").classList.contains("active")) return;
     if(e.target && e.target.closest("#mapContainerWrapper")) return;
 
-    const diffX = globalTouchEndX - globalTouchStartX;
-    const diffY = globalTouchEndY - globalTouchStartY;
+    touchEndX = e.changedTouches[0].screenX;
+    touchEndY = e.changedTouches[0].screenY;
+    handleGlobalPageSwipe();
+  }, {passive: true});
 
-    if(Math.abs(diffX) > 60 && Math.abs(diffX) > 1.4 * Math.abs(diffY)){
+  function handleGlobalPageSwipe(){
+    const diffX = touchEndX - touchStartX;
+    const diffY = touchEndY - touchStartY;
+    if(Math.abs(diffX) > 65 && Math.abs(diffX) > Math.abs(diffY) * 1.5){
       if(diffX < 0){
-        // Swiped Left -> Move forward in page order
         navigateRelativePage("left");
       } else {
-        // Swiped Right -> Move backward in page order
         navigateRelativePage("right");
       }
     }
-  }, {passive:true});
+  }
 
   el("recordSearchInput").addEventListener("input",renderReview);
   el("recordTypeFilter").addEventListener("change",renderReview);
@@ -1320,7 +1403,6 @@ function renderSettings(){
   el("settingsUsernameDisplay").textContent=currentUsername||s.username||"—";
   el("positionFormatSelect").value=s.positionFormat||"utm";
   el("unitsSelect").value=s.units||"meters";
-  updateGlobalSubtitles();
 }
 
 function maybeAddValue(k,v){
@@ -1409,19 +1491,6 @@ function getTrackPoints(){return getJSON(STORAGE.track,[])}
 function getSettings(){return getJSON(STORAGE.settings,{project:"",username:"",positionFormat:"utm",units:"meters"})}
 function saveSettings(s){return setJSON(STORAGE.settings,s)}
 
-function ensureDefaults(){
-  const p=getJSON(STORAGE.projects,[]);
-  if(!p.includes("miscellaneous")){p.unshift("miscellaneous");setJSON(STORAGE.projects,p)}
-  ensureProjectMetadata("miscellaneous");
-  const s=getSettings();
-  if(!s.project)s.project="miscellaneous";
-  if(!s.positionFormat)s.positionFormat="utm";
-  if(!s.units)s.units="meters";
-  saveSettings(s);
-  currentProject=s.project;
-  currentUsername=s.username||"";
-}
-
 /* Device Identification & Metadata Generation */
 function getDeviceId(){
   let id=localStorage.getItem(STORAGE.deviceId);
@@ -1459,7 +1528,7 @@ async function init(){
   renderTrackingButton();
   updateGlobalSubtitles();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1r PWA demo";
+    el("versionBadge").textContent="V1s PWA demo";
     startDemoHeading();
   }
   startGNSS();
@@ -1490,18 +1559,18 @@ function renderTrackingButton(){
   if(isMiscellaneousProject()){
     trackingActive=false;
     releaseWakeLock();
-    b.textContent="tracking disabled for miscellaneous project";
+    b.innerHTML="tracking disabled for miscellaneous project";
     b.className="tracking-btn tracking-disabled";
     return;
   }
   b.classList.remove("tracking-disabled");
   if(trackingActive){
-    b.textContent="tracking";
+    b.innerHTML=`<span>tracking</span><span class="tracking-btn-sub">Keep Point visible and screen unlocked.</span>`;
     b.classList.remove("tracking-off");
     b.classList.add("tracking-on");
     acquireWakeLock();
   }else{
-    b.textContent="tracking off";
+    b.innerHTML="tracking off";
     b.classList.remove("tracking-on");
     b.classList.add("tracking-off");
     releaseWakeLock();
@@ -1531,7 +1600,7 @@ function buildProjectMetadataText(projName){
     deviceMakeModel:getDeviceMakeModel(),
     createdAtUTC:new Date().toISOString()
   };
-  return `Point: Open archaeology siteless survey App V1r\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
+  return `Point: Open archaeology siteless survey App V1s\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
 }
 
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
@@ -1847,7 +1916,6 @@ async function getPhotosForRecord(recordId){
 
 async function dbDeletePhotosForRecord(recordId){
   const ridStr = String(recordId);
-  // Remove from fallback memory store
   const fallback = getFallbackPhotos().filter(p=>String(p.recordId||p["record.id"])!==ridStr);
   saveFallbackPhotos(fallback);
 
@@ -2142,7 +2210,6 @@ function setNorthAngle(target){
   if(mnTrack){
     if(startupDeclination !== null && Number.isFinite(startupDeclination)){
       mnTrack.style.display = "block";
-      // Offset MN track by -declination relative to TN dial
       mnTrack.style.transform = `rotate(${-startupDeclination}deg)`;
     } else {
       mnTrack.style.display = "none";
@@ -2261,81 +2328,67 @@ function renderMapTracksLayer(){
   const sourceId = "point-survey-tracks-source";
   const layerId = "point-survey-tracks-layer";
 
-  if(!showSurveyTracksOnMap){
-    if(mapInstance.getLayer(layerId)) mapInstance.removeLayer(layerId);
-    if(mapInstance.getSource(sourceId)) mapInstance.removeSource(sourceId);
-    return;
-  }
-
-  const projTracks = getTrackPoints().filter(t => t.project === currentProject);
-  const features = [];
-  projTracks.forEach(t=>{
+  const allTracks = getTrackPoints().filter(t => t.project === currentProject);
+  const geojsonFeatures = allTracks.map(t => {
     const lat = num(t.latitude);
     const lon = num(t.longitude);
-    if(lat !== null && lon !== null){
-      features.push({
-        type: "Feature",
-        geometry: {
-          type: "Point",
-          coordinates: [lon, lat]
-        },
-        properties: {
-          time: t["time.utc"] || ""
-        }
-      });
-    }
-  });
+    if(lat === null || lon === null) return null;
+    return {
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [lon, lat] },
+      properties: { time: t["time.utc"] || "" }
+    };
+  }).filter(Boolean);
 
-  const geojson = {
+  const geojsonData = {
     type: "FeatureCollection",
-    features: features
+    features: showSurveyTracksOnMap ? geojsonFeatures : []
   };
 
   if(mapInstance.getSource(sourceId)){
-    mapInstance.getSource(sourceId).setData(geojson);
+    mapInstance.getSource(sourceId).setData(geojsonData);
   } else {
     mapInstance.addSource(sourceId, {
       type: "geojson",
-      data: geojson
+      data: geojsonData
     });
+
     mapInstance.addLayer({
       id: layerId,
       type: "circle",
       source: sourceId,
       paint: {
-        "circle-radius": 4.5,
-        "circle-color": "#FF7A00", // Bright orange
-        "circle-stroke-width": 1.2,
-        "circle-stroke-color": "#1b1204"
+        "circle-radius": 4,
+        "circle-color": "#FF7A00",
+        "circle-opacity": 0.95
       }
     });
   }
 }
 
-function fitMapToProjectRecords(animate = false){
+function fitMapToProjectRecords(animate = true){
   if(!mapInstance || typeof maplibregl === "undefined") return;
   const projRecords = getRecords().filter(r => r.project === currentProject);
-  const coords = [];
-  projRecords.forEach(r => {
+  const coords = projRecords.map(r => {
     const lat = num(r.latitude);
     const lon = num(r.longitude);
-    if(lat !== null && lon !== null) coords.push([lon, lat]);
-  });
+    return (lat !== null && lon !== null) ? [lon, lat] : null;
+  }).filter(Boolean);
 
-  if(coords.length === 0){
-    // No records: fall back to current specifications (latest position or default)
+  if(!coords.length){
     if(latestPosition){
-      mapInstance.jumpTo({ center: [latestPosition.longitude, latestPosition.latitude], zoom: 15.2 });
+      mapInstance.flyTo({ center: [latestPosition.longitude, latestPosition.latitude], zoom: 15.2 });
+    } else {
+      mapInstance.flyTo({ center: [-91.40349, 32.63635], zoom: 14 });
     }
     return;
   }
 
   if(coords.length === 1){
-    const center = coords[0];
     if(animate){
-      mapInstance.flyTo({ center: center, zoom: 16 });
+      mapInstance.flyTo({ center: coords[0], zoom: 16 });
     } else {
-      mapInstance.jumpTo({ center: center, zoom: 16 });
+      mapInstance.jumpTo({ center: coords[0], zoom: 16 });
     }
     return;
   }
@@ -2388,7 +2441,6 @@ function refreshMapMarkers(){
 
   const projRecords = getRecords().filter(r => r.project === currentProject);
   el("mapStatusPill").textContent = `${projRecords.length} record${projRecords.length===1?"":"s"}`;
-  updateGlobalSubtitles();
 
   projRecords.forEach(r => {
     const lat = num(r.latitude);
@@ -2474,7 +2526,7 @@ async function buildNativePointZipBlob(){
   const manifest = {
     format: "point-zip-bundle",
     app: "Point",
-    version: "V1r",
+    version: "V1s",
     exportedAtUTC: new Date().toISOString(),
     project: currentProject,
     metadata: metadata,
@@ -2486,12 +2538,12 @@ async function buildNativePointZipBlob(){
   const pointZip = new JSZip();
   pointZip.file("project.json", JSON.stringify(manifest, null, 2));
   const photoFolder = pointZip.folder("photos");
-  projPhotos.forEach(p=>{
+  for(const p of projPhotos){
     const b = photoBlob(p);
-    if(!b) return;
+    if(!b) continue;
     const fn = String(p["photo.file"]||"").replace(/^photos\//,"").trim();
     if(fn) photoFolder.file(fn, b);
-  });
+  }
 
   return await pointZip.generateAsync({type:"blob"});
 }
@@ -2657,6 +2709,27 @@ async function importProjectFile(file){
     console.error("Import error:", err);
     showToast(`Import failed: ${err.message || "Invalid archive"}`, 4000);
   }
+}
+
+function ensureDefaults(){
+  const s=getSettings();
+  if(!s.positionFormat)s.positionFormat="utm";
+  if(!s.units)s.units="meters";
+  saveSettings(s);
+  const projects=getJSON(STORAGE.projects,[]);
+  if(!projects.includes("miscellaneous")){
+    projects.unshift("miscellaneous");
+    setJSON(STORAGE.projects,projects);
+  }
+  currentProject=s.project||projects[0]||"miscellaneous";
+  const usernames=getJSON(STORAGE.usernames,[]);
+  currentUsername=s.username||usernames[0]||"";
+  ensureProjectMetadata(currentProject);
+}
+
+function haversineDistanceMeters(a,b,c,d){
+  const R=6371000,p1=degToRad(a),p2=degToRad(c),dp=degToRad(c-a),dl=degToRad(d-b),x=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;
+  return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
 }
 
 window.addEventListener("DOMContentLoaded", init);

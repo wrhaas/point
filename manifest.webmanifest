@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Point — Open archaeology siteless survey",
+  "name": "Point",
   "short_name": "Point",
-  "description": "Point V1r: archaeological field observations, project records, survey tracks, and relocation tools.",
+  "description": "Open archaeology siteless survey — Forager Archaeology Lab.",
   "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
