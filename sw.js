@@ -1,11 +1,11 @@
-/* Point V1t service worker
+/* Point V1u service worker
  * App shell : cache-first (index.html is stale-while-revalidate)
  * Map tiles : cache-first + stale-while-revalidate for OpenTopoMap and Esri World Imagery
  * Everything else (e.g. the NOAA declination lookup) is not intercepted.
  */
 'use strict';
 
-const VERSION = 'v1t';
+const VERSION = 'v1u';
 const APP_CACHE = `point-app-${VERSION}`;
 const TILE_CACHES = {
   opentopo: 'point-tiles-opentopo-v1',   // not tied to app version: saved maps survive updates
@@ -61,7 +61,7 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('message', event => {
-  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting(); // optional hook; V1t does not call it
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting(); // optional hook; V1u does not call it
 });
 
 /* ---------- Tile classification ---------- */
@@ -135,7 +135,7 @@ function fetchAndStoreTile(cache, url, tile) {
     } finally {
       clearTimeout(timer);
     }
-    if (!tileCacheable(res)) return null;
+    if (!tileCacheable(res)) return res;                    // 404/429/HTML: pass through uncached, so real errors stay visible
     try {                                                    // a cache-write failure must not discard a good tile
       await cache.put(new Request(tile.key), await stampResponse(res.clone()));
       if (++writeCounts[tile.provider] % TRIM_EVERY_N_WRITES === 0) trimCache(TILE_CACHES[tile.provider]).catch(() => {});
