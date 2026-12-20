@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1t PWA</title>
+<title>Point V1u PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -179,7 +179,7 @@ button{cursor:pointer;text-transform:lowercase}
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1t PWA</span>
+      <span id="versionBadge" class="pill neutral">V1u PWA</span>
     </div>
   </div>
   <div class="card">
@@ -739,7 +739,7 @@ async function isAppInstalledViaBrowser(){
   if(window.navigator.standalone === true) return true;
   if(document.referrer && document.referrer.startsWith("android-app://")) return true;
 
-  // Modern browser API check for installed PWA / related apps
+  // Modern browser API check for installed PWA
   if("getInstalledRelatedApps" in navigator && typeof navigator.getInstalledRelatedApps === "function"){
     try{
       const relatedApps = await navigator.getInstalledRelatedApps();
@@ -1622,7 +1622,7 @@ function buildProjectMetadataText(projName){
     deviceMakeModel:getDeviceMakeModel(),
     createdAtUTC:new Date().toISOString()
   };
-  return `Point: Open archaeology siteless survey App V1t\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
+  return `Point: Open archaeology siteless survey App V1u\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
 }
 
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
