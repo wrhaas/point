@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1s PWA</title>
+<title>Point V1t PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -52,29 +52,42 @@ button{cursor:pointer;text-transform:lowercase}
 .button-row>*{flex:1}
 .home-btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .home-btn-grid .button{width:100%;margin:0;min-height:50px;display:flex;align-items:center;justify-content:center}
-.survey-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.type-btn{min-height:86px;border:1px solid rgba(229,168,74,.55);border-radius:23px;background:linear-gradient(145deg,#8f622e,#784e20);color:#fff7e6;font-size:18px;font-weight:950;text-transform:lowercase;box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px}
+.home-btn-grid .button.span-2{grid-column:span 2}
+.survey-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.type-btn{min-height:74px;border:1px solid rgba(229,168,74,.55);border-radius:20px;background:linear-gradient(145deg,#8f622e,#784e20);color:#fff7e6;font-size:17px;font-weight:950;text-transform:lowercase;box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 6px}
 .type-btn:active{transform:scale(.98)}
-.type-btn-icon{width:28px;height:28px;display:inline-block;flex:0 0 28px}
+.type-btn-icon{width:26px;height:26px;display:inline-block;flex:0 0 26px}
 .type-btn-label{display:block;line-height:1.1}
-.status{margin-top:14px;padding:14px;border-radius:18px;background:#0d0b08;border:1px solid var(--line);font-family:var(--mono);font-size:12px;line-height:1.55}
+.status{margin-top:12px;padding:12px 14px;border-radius:18px;background:#0d0b08;border:1px solid var(--line);font-family:var(--mono);font-size:12px;line-height:1.55}
 .good{color:var(--green)}
 .moderate{color:var(--yellow)}
 .poor{color:var(--red)}
 .neutral{color:var(--muted)}
-.utm-zone-sub{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-bottom:2px}
+.utm-zone-sub{font-size:11px;font-weight:700;color:inherit;letter-spacing:.02em;margin-bottom:2px}
 .utm-prominent{font-size:17px;font-weight:900;letter-spacing:.02em;display:inline-block;margin:1px 0;color:inherit}
 .pill{display:inline-flex;border-radius:999px;padding:6px 10px;font-family:var(--mono);font-size:11px;border:1px solid var(--line);background:#0d0b08;white-space:nowrap}
 .field-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed rgba(247,236,211,.12);font-size:13px}
 .field-row span:first-child{color:var(--muted)}
 .field-row span:last-child{text-align:right;font-family:var(--mono)}
 .helper{color:var(--muted);font-size:13px;line-height:1.45}
+.checklist-box{margin-top:14px;padding:14px 16px;background:#0d0b08;border:1px solid var(--line);border-radius:16px;font-size:13px;line-height:1.55}
+.checklist-intro{color:var(--text);margin-bottom:8px;font-weight:500}
+.checklist-box ul{margin:0;padding-left:20px;color:var(--muted)}
+.checklist-box li{margin-bottom:6px}
+.checklist-box li:last-child{margin-bottom:0}
+.checklist-box strong{color:var(--text);font-weight:800}
 .empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}
 .toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:var(--ochre);color:#15100a;font-weight:950;border-radius:999px;padding:12px 18px;opacity:0;pointer-events:none;transition:.2s;z-index:120;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;padding:18px;place-items:center;align-items:center;justify-content:center}
 .modal.active{display:flex}
 .modal-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px}
+.install-modal-card{width:min(440px,100%);background:var(--panel);border:1px solid var(--ochre);border-radius:24px;padding:22px 20px;box-shadow:0 12px 36px rgba(0,0,0,.85)}
+.install-modal-title{font-size:18px;font-weight:950;color:var(--ochre);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.install-modal-body{font-size:14px;line-height:1.55;color:var(--text)}
+.install-modal-body ul{margin:10px 0 0;padding-left:20px}
+.install-modal-body li{margin-bottom:8px}
+.install-modal-body strong{color:var(--ochre)}
 .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
 .photo-thumb{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:#0d0b08;display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:11px;text-align:center;cursor:pointer;transition:border-color .15s}
 .photo-thumb:hover{border-color:var(--ochre)}
@@ -104,9 +117,11 @@ button{cursor:pointer;text-transform:lowercase}
 .relocate-distance{text-align:center;font-size:44px;font-weight:950;letter-spacing:-.06em}
 .relocate-bearing{text-align:center;color:var(--muted);font-family:var(--mono);font-size:13px}
 
-/* Map Screen Styling */
-#mapContainerWrapper{flex:1;position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:360px;background:#0d0b08}
-#mapView{width:100%;height:100%}
+/* Map Screen Styling - Fits screen without scrolling */
+#mapPage.page.active{display:flex;flex-direction:column;height:100dvh;max-height:100vh;padding:16px 16px 74px 16px;box-sizing:border-box;overflow:hidden}
+#mapPage .topbar{margin-bottom:10px;flex:0 0 auto}
+#mapContainerWrapper{flex:1 1 auto;min-height:0;position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#0d0b08;height:100%}
+#mapView{width:100%;height:100%;position:absolute;inset:0}
 .map-controls-overlay{position:absolute;top:12px;right:12px;z-index:10;display:flex;flex-direction:column;gap:8px}
 .map-ctrl-btn{background:#1d1913;color:var(--ochre);border:1px solid rgba(229,168,74,.5);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:900;font-family:var(--sans);box-shadow:0 4px 14px rgba(0,0,0,.6)}
 .map-ctrl-btn.active{background:#e5a84a;color:#17110a}
@@ -147,14 +162,7 @@ button{cursor:pointer;text-transform:lowercase}
 .bottom-nav-btn span{font-size:10px;font-weight:800;letter-spacing:.02em}
 .bottom-nav-btn.active{color:var(--ochre);background:rgba(229,168,74,.08)}
 
-/* Home Transition Reminder Overlay */
-.reminder-overlay{display:none;position:fixed;inset:0;background:rgba(9,8,6,.94);backdrop-filter:blur(6px);z-index:250;padding:24px;place-items:center;align-items:center;justify-content:center;animation:rise .2s ease-out}
-.reminder-overlay.active{display:flex}
-.reminder-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--ochre);border-radius:24px;padding:22px 20px;text-align:center;box-shadow:0 12px 36px rgba(0,0,0,.85)}
-.reminder-title{font-size:18px;font-weight:950;color:var(--ochre);letter-spacing:-.02em;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px}
-.reminder-text{font-size:15px;line-height:1.55;color:var(--text);font-weight:600}
-
-@media(max-width:380px){h1{font-size:40px}.type-btn{min-height:74px;font-size:16px}.page-logo{width:32px;height:50px}.tracking-disabled{font-size:13px}}
+@media(max-width:380px){h1{font-size:40px}.type-btn{min-height:70px;font-size:15px}.page-logo{width:32px;height:50px}.tracking-disabled{font-size:13px}}
 </style>
 </head>
 <body>
@@ -167,11 +175,11 @@ button{cursor:pointer;text-transform:lowercase}
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
         <h1>Point</h1>
-        <div class="subtitle">Open archaeology siteless survey</div>
+        <div class="subtitle">open archaeology<br>siteless survey</div>
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1s PWA</span>
+      <span id="versionBadge" class="pill neutral">V1t PWA</span>
     </div>
   </div>
   <div class="card">
@@ -187,7 +195,15 @@ button{cursor:pointer;text-transform:lowercase}
       <button id="homeExportBtn" class="button nav-action-btn">export data</button>
       <button id="homeImportBtn" class="button nav-action-btn">import project</button>
     </div>
-    <p class="helper" style="margin-top:14px">Select a project and username to start your survey. Be sure to export your survey data regularly to avoid data loss.</p>
+    <div class="checklist-box">
+      <div class="checklist-intro">Select a project and username to start your survey. Survey checklist:</div>
+      <ul>
+        <li><strong>Airplane mode</strong> to maximize battery life.</li>
+        <li><strong>Keep Point visible</strong> and <strong>screen unlocked</strong> for proper tracking.</li>
+        <li><strong>Export</strong> data regularly.</li>
+        <li><strong>Check battery</strong>.</li>
+      </ul>
+    </div>
     <footer class="lab-footer">
       <a href="https://www.foragerarchaeology.org" target="_blank" rel="noopener noreferrer" class="lab-logo-link">
         <img src="fal_logo.png" alt="Forager Archaeology Lab Logo" class="lab-logo">
@@ -227,15 +243,21 @@ button{cursor:pointer;text-transform:lowercase}
     </button>
     <button class="type-btn" data-type="faunal">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="4" y="10" width="24" height="12" rx="2.5" fill="#56B4E9" stroke="#1b1204" stroke-width="1.8"/>
+        <rect x="4" y="10" width="24" height="12" rx="2.5" fill="#FFFFFF" stroke="#1b1204" stroke-width="1.8"/>
       </svg>
       <span class="type-btn-label">faunal</span>
     </button>
     <button class="type-btn" data-type="metal">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="10" y="4" width="12" height="24" rx="2.5" fill="#FFFFFF" stroke="#1b1204" stroke-width="1.8"/>
+        <rect x="10" y="4" width="12" height="24" rx="2.5" fill="#56B4E9" stroke="#1b1204" stroke-width="1.8"/>
       </svg>
       <span class="type-btn-label">metal</span>
+    </button>
+    <button class="type-btn" data-type="glass">
+      <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <polygon points="4,6 28,6 16,28" fill="#56B4E9" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+      <span class="type-btn-label">glass</span>
     </button>
     <button class="type-btn" data-type="groundstone">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
@@ -261,10 +283,7 @@ button{cursor:pointer;text-transform:lowercase}
       </svg>
       <span class="type-btn-label">other</span>
     </button>
-  </div>
-  <div class="button-row" style="margin-top:14px">
-    <button id="reviewBtn" class="button nav-action-btn">records</button>
-    <button id="surveyExportDataBtn" class="button nav-action-btn">export data</button>
+    <button id="reviewBtn" class="button nav-action-btn" style="min-height:74px;border-radius:20px;font-size:16px;display:flex;align-items:center;justify-content:center;margin:0">records</button>
   </div>
   <div id="gnssReadout" class="status neutral">acquiring position...</div>
 </section>
@@ -314,6 +333,7 @@ button{cursor:pointer;text-transform:lowercase}
       <option value="ceramic">ceramic</option>
       <option value="faunal">faunal</option>
       <option value="metal">metal</option>
+      <option value="glass">glass</option>
       <option value="groundstone">groundstone</option>
       <option value="TAR">tar</option>
       <option value="feature">feature</option>
@@ -475,15 +495,20 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
 </nav>
 
-<!-- Home Transition Reminder Overlay -->
-<div id="homeReminderOverlay" class="reminder-overlay">
-  <div class="reminder-card">
-    <div class="reminder-title">
-      <span>⚡ Field Survey Reminder</span>
+<!-- Install Local PWA Prompt Modal -->
+<div id="installAppModal" class="modal">
+  <div class="install-modal-card">
+    <div class="install-modal-title">
+      <span>📲 Install Point Locally</span>
     </div>
-    <div class="reminder-text">
-      Turn on airplane mode to maximize battery life. To ensure proper tracking, keep Point visible on your device and screen unlocked
+    <div class="install-modal-body">
+      For best results, install Point locally. In your browser with Point open install as follows:
+      <ul>
+        <li><strong>Android chrome</strong>: browser menu (ellipsis in top corner) &gt; Install and create shortcut</li>
+        <li><strong>iPhone safari</strong>: share &gt; Add to Home Screen</li>
+      </ul>
     </div>
+    <button id="closeInstallModalBtn" class="button full" style="margin-top:18px">close</button>
   </div>
 </div>
 
@@ -557,7 +582,7 @@ button{cursor:pointer;text-transform:lowercase}
   }
 </script>
 <script>
-/* Point V1s PWA application logic */
+/* Point V1t PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -637,7 +662,7 @@ const BASEMAP_STYLES = {
         type: "raster",
         source: "opentopo",
         minzoom: 0,
-        maxzoom: 19
+        maxzoom: 17
       }
     ]
   },
@@ -647,7 +672,8 @@ const BASEMAP_STYLES = {
       "arcgis-sat": {
         type: "raster",
         tiles: [
-          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+          "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
         ],
         tileSize: 256,
         attribution: "Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community",
@@ -674,11 +700,11 @@ const BASEMAP_STYLES = {
 const SYMBOL_SVGS = {
   lithic: `<svg width="24" height="24" viewBox="0 0 32 32"><polygon points="16,4 28,28 4,28" fill="#F0E442" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
   ceramic: `<svg width="24" height="24" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#E69F00" stroke="#1b1204" stroke-width="1.8"/></svg>`,
-  faunal: `<svg width="24" height="24" viewBox="0 0 32 32"><rect x="4" y="10" width="24" height="12" rx="2.5" fill="#56B4E9" stroke="#1b1204" stroke-width="1.8"/></svg>`,
-  metal: `<svg width="24" height="24" viewBox="0 0 32 32"><rect x="10" y="4" width="12" height="24" rx="2.5" fill="#FFFFFF" stroke="#1b1204" stroke-width="1.8"/></svg>`,
+  faunal: `<svg width="24" height="24" viewBox="0 0 32 32"><rect x="4" y="10" width="24" height="12" rx="2.5" fill="#FFFFFF" stroke="#1b1204" stroke-width="1.8"/></svg>`,
+  metal: `<svg width="24" height="24" viewBox="0 0 32 32"><rect x="10" y="4" width="12" height="24" rx="2.5" fill="#56B4E9" stroke="#1b1204" stroke-width="1.8"/></svg>`,
+  glass: `<svg width="24" height="24" viewBox="0 0 32 32"><polygon points="4,6 28,6 16,28" fill="#56B4E9" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
   groundstone: `<svg width="24" height="24" viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="13" ry="8.5" fill="#009E73" stroke="#1b1204" stroke-width="1.8"/></svg>`,
   TAR: `<svg width="24" height="24" viewBox="0 0 32 32"><polygon points="16,3 29,16 16,29 3,16" fill="#CC79A7" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
-  tar: `<svg width="24" height="24" viewBox="0 0 32 32"><polygon points="16,3 29,16 16,29 3,16" fill="#CC79A7" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
   feature: `<svg width="24" height="24" viewBox="0 0 32 32"><polygon points="16,4 28,12 23,27 9,27 4,12" fill="#D55E00" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
   other: `<svg width="24" height="24" viewBox="0 0 32 32"><text x="16" y="24" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="23" fill="#0072B2" stroke="#1b1204" stroke-width="1">?</text></svg>`
 };
@@ -687,34 +713,54 @@ const pages = {
   home: document.getElementById("homePage"),
   survey: document.getElementById("surveyPage"),
   review: document.getElementById("reviewPage"),
+  detail: document.getElementById("detailPage"),
   map: document.getElementById("mapPage"),
   relocate: document.getElementById("relocatePage"),
-  settings: document.getElementById("settingsPage"),
-  detail: document.getElementById("detailPage")
+  settings: document.getElementById("settingsPage")
 };
-const PAGE_ORDER = ["home", "survey", "review", "map", "relocate", "settings"];
-const el = id => document.getElementById(id);
 
-/* Vibration feedback helper */
+const PAGE_ORDER = ["home", "survey", "review", "map", "relocate", "settings"];
+
+function el(id){return document.getElementById(id)}
+
+/* Haptic Vibration Helper */
 function triggerHapticFeedback(pattern = [40]){
   if("vibrate" in navigator && typeof navigator.vibrate === "function"){
-    try{ navigator.vibrate(pattern); }catch(e){}
+    try { navigator.vibrate(pattern); } catch(e){}
+  }
+}
+
+/* PWA Standalone Mode / Local Installation Detection */
+function isAppInstalledLocally(){
+  if(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+  if(window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches) return true;
+  if(window.matchMedia && window.matchMedia("(display-mode: minimal-ui)").matches) return true;
+  if(window.navigator.standalone === true) return true;
+  if(document.referrer && document.referrer.startsWith("android-app://")) return true;
+  return false;
+}
+
+function checkPWAInstallationStatus(){
+  if(!isAppInstalledLocally()){
+    const modal = el("installAppModal");
+    if(modal) modal.classList.add("active");
   }
 }
 
 function updateGlobalSubtitles(){
   const p = currentProject || "—";
   const u = currentUsername || "—";
-  const html = `project: ${escapeHTML(p)}<br>user: ${escapeHTML(u)}`;
+  const textHTML = `project: ${escapeHTML(p)}<br>user: ${escapeHTML(u)}`;
+  
   ["surveySubtitle", "mapSubtitle", "reviewSubtitle", "detailSubtitle", "relocateSubtitle", "settingsSubtitle"].forEach(id=>{
-    const item = el(id);
-    if(item) item.innerHTML = html;
+    const elem = el(id);
+    if(elem) elem.innerHTML = textHTML;
   });
 }
 
 function getCurrentActivePageKey(){
-  for(const [k, v] of Object.entries(pages)){
-    if(v && v.classList.contains("active")) return k;
+  for(const [k, p] of Object.entries(pages)){
+    if(p && p.classList.contains("active")) return k;
   }
   return "home";
 }
@@ -961,12 +1007,13 @@ function renderGNSS(){
   let body = "";
   if(getSettings().positionFormat==="polar"){
     const latLonText = formatLatLonDegrees(p.latitude, p.longitude);
-    body=`<div class="utm-prominent">${latLonText} ${errFmt}</div>
+    body=`<div class="utm-zone-sub">WGS 84</div>
+<div class="utm-prominent">${latLonText} ${errFmt}</div>
 <div>elevation: ${fmtDist(p.ellipsoidHt)} (ellipsoid height)</div>`;
   }else{
     const eVal=Math.round(p.UTM_east);
     const nVal=Math.round(p.UTM_north);
-    body=`<div class="utm-zone-sub">UTM Zone ${p.UTM_zone}</div>
+    body=`<div class="utm-zone-sub">WGS 84 UTM Zone ${p.UTM_zone}</div>
 <div class="utm-prominent">E${eVal}${units} N${nVal}${units} ${errFmt}</div>
 <div>elevation: ${fmtDist(p.ellipsoidHt)} (ellipsoid height)</div>`;
   }
@@ -1040,27 +1087,6 @@ function showPage(n){
   }
 }
 
-/* Home Transition Reminder Routine (3-second non-blocking popup) */
-let homeReminderTimer = null;
-function triggerHomeExitTransition(targetPageKey){
-  if(!readIdentityFromHome()) return;
-  if(targetPageKey === "survey" || targetPageKey === "relocate"){
-    enableHeading().catch(()=>{});
-  }
-
-  const overlay = el("homeReminderOverlay");
-  if(overlay){
-    overlay.classList.add("active");
-    if(homeReminderTimer) clearTimeout(homeReminderTimer);
-    homeReminderTimer = setTimeout(()=>{
-      overlay.classList.remove("active");
-      showPage(targetPageKey);
-    }, 3000);
-  } else {
-    showPage(targetPageKey);
-  }
-}
-
 function renderSurvey(){
   updateGlobalSubtitles();
   renderTrackingButton();
@@ -1078,44 +1104,30 @@ function bindEvents(){
       if(target==="home"){
         showPage("home");
       }else if(target==="survey"){
-        if(pages.home.classList.contains("active")){
-          triggerHomeExitTransition("survey");
-        } else {
-          enableHeading().catch(()=>{});
-          showPage("survey");
-        }
+        if(!readIdentityFromHomeIfVisible())return;
+        enableHeading().catch(()=>{});
+        showPage("survey");
       }else if(target==="review"){
-        if(pages.home.classList.contains("active")){
-          triggerHomeExitTransition("review");
-        } else {
-          showPage("review");
-        }
+        if(!readIdentityFromHomeIfVisible())return;
+        showPage("review");
       }else if(target==="map"){
-        if(pages.home.classList.contains("active")){
-          triggerHomeExitTransition("map");
-        } else {
-          showPage("map");
-        }
+        if(!readIdentityFromHomeIfVisible())return;
+        showPage("map");
       }else if(target==="relocate"){
         enableHeading().catch(()=>{});
         if(!relocateTargetRecord) setupRelocateView(DEFAULT_RELOCATE_TARGET);
-        if(pages.home.classList.contains("active")){
-          triggerHomeExitTransition("relocate");
-        } else {
-          showPage("relocate");
-        }
+        showPage("relocate");
       }else if(target==="settings"){
-        if(pages.home.classList.contains("active")){
-          triggerHomeExitTransition("settings");
-        } else {
-          showPage("settings");
-        }
+        if(!readIdentityFromHomeIfVisible())return;
+        showPage("settings");
       }
     });
   });
 
   el("startSurveyBtn").addEventListener("click",()=>{
-    triggerHomeExitTransition("survey");
+    if(!readIdentityFromHome())return;
+    enableHeading().catch(()=>{});
+    showPage("survey");
   });
 
   el("homeDeleteProjectBtn").addEventListener("click",()=>{
@@ -1180,7 +1192,6 @@ function bindEvents(){
   el("confirmDeleteProjectBtn").addEventListener("click",confirmDeleteProject);
 
   el("reviewBtn").addEventListener("click",()=>showPage("review"));
-  el("surveyExportDataBtn").addEventListener("click",exportProjectDataZip);
 
   el("mapBasemapToggleBtn").addEventListener("click", toggleMapBasemap);
   el("mapTracksToggleBtn").addEventListener("click", toggleMapTracks);
@@ -1211,6 +1222,11 @@ function bindEvents(){
     if(!selectedRecord)return;
     enableHeading().catch(()=>{});
     openRelocate(selectedRecord["record.id"]);
+  });
+
+  // Close Install PWA Modal Button
+  el("closeInstallModalBtn").addEventListener("click", ()=>{
+    el("installAppModal").classList.remove("active");
   });
 
   /* Lightbox event bindings */
@@ -1249,7 +1265,7 @@ function bindEvents(){
     if(el("lowAccuracyModal").classList.contains("active")) return;
     if(el("deleteRecordModal").classList.contains("active")) return;
     if(el("deleteProjectModal").classList.contains("active")) return;
-    if(el("homeReminderOverlay").classList.contains("active")) return;
+    if(el("installAppModal").classList.contains("active")) return;
     if(e.target && e.target.closest("#mapContainerWrapper")) return;
 
     touchEndX = e.changedTouches[0].screenX;
@@ -1281,24 +1297,16 @@ function bindEvents(){
 
   el("saveSettingsBtn").addEventListener("click",()=>{
     const s=getSettings();
-    s.positionFormat=el("positionFormatSelect").value||"utm";
-    s.units=el("unitsSelect").value||"meters";
-    s.project=currentProject;
-    s.username=currentUsername;
+    s.positionFormat=el("positionFormatSelect").value;
+    s.units=el("unitsSelect").value;
     saveSettings(s);
+    renderGNSS();
     showToast("settings saved");
-    renderSurvey();
   });
 
   el("photoInput").addEventListener("change",async e=>{
-    const file = e.target.files && e.target.files[0];
-    try {
-      if(file){
-        await addPhotoFile(file);
-      }
-    } finally {
-      e.target.value="";
-    }
+    const f=e.target.files&&e.target.files[0];
+    if(f){await addPhotoFile(f);e.target.value=""}
   });
 
   window.addEventListener("point:maplibre-ready", ()=>{
@@ -1488,10 +1496,9 @@ function setJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}
 function getRecords(){return getJSON(STORAGE.records,[])}
 function saveRecords(v){return setJSON(STORAGE.records,v)}
 function getTrackPoints(){return getJSON(STORAGE.track,[])}
-function getSettings(){return getJSON(STORAGE.settings,{project:"",username:"",positionFormat:"utm",units:"meters"})}
-function saveSettings(s){return setJSON(STORAGE.settings,s)}
+function getSettings(){return getJSON(STORAGE.settings,{})}
+function saveSettings(s){setJSON(STORAGE.settings,s)}
 
-/* Device Identification & Metadata Generation */
 function getDeviceId(){
   let id=localStorage.getItem(STORAGE.deviceId);
   if(!id){
@@ -1528,12 +1535,13 @@ async function init(){
   renderTrackingButton();
   updateGlobalSubtitles();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1s PWA demo";
+    el("versionBadge").textContent="V1t PWA demo";
     startDemoHeading();
   }
   startGNSS();
   setInterval(logTrackPoint,TRACK_INTERVAL_MS);
   setInterval(()=>{if(pages.survey.classList.contains("active"))renderGNSS()},1000);
+  checkPWAInstallationStatus();
 }
 
 if("serviceWorker" in navigator){
@@ -1600,7 +1608,7 @@ function buildProjectMetadataText(projName){
     deviceMakeModel:getDeviceMakeModel(),
     createdAtUTC:new Date().toISOString()
   };
-  return `Point: Open archaeology siteless survey App V1s\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
+  return `Point: Open archaeology siteless survey App V1t\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
 }
 
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
@@ -2526,7 +2534,7 @@ async function buildNativePointZipBlob(){
   const manifest = {
     format: "point-zip-bundle",
     app: "Point",
-    version: "V1s",
+    version: "V1t",
     exportedAtUTC: new Date().toISOString(),
     project: currentProject,
     metadata: metadata,

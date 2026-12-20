@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Point",
   "short_name": "Point",
-  "description": "Open archaeology siteless survey — Forager Archaeology Lab.",
+  "description": "Open archaeology siteless survey.",
   "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
