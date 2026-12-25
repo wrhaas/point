@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1u PWA</title>
+<title>Point V1v PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -118,8 +118,8 @@ button{cursor:pointer;text-transform:lowercase}
 .relocate-bearing{text-align:center;color:var(--muted);font-family:var(--mono);font-size:13px}
 
 /* Map Screen Styling - Fits screen without scrolling */
-#mapPage.page.active{display:flex;flex-direction:column;height:100dvh;max-height:100vh;padding:16px 16px 74px 16px;box-sizing:border-box;overflow:hidden}
-#mapPage .topbar{margin-bottom:10px;flex:0 0 auto}
+#mapPage.page.active{display:flex;flex-direction:column;height:calc(100dvh - 16px);max-height:calc(100vh - 16px);padding:0 0 58px 0;box-sizing:border-box;overflow:hidden}
+#mapPage .topbar{margin-bottom:16px;flex:0 0 auto}
 #mapContainerWrapper{flex:1 1 auto;min-height:0;position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#0d0b08;height:100%}
 #mapView{width:100%;height:100%;position:absolute;inset:0}
 .map-controls-overlay{position:absolute;top:12px;right:12px;z-index:10;display:flex;flex-direction:column;gap:8px}
@@ -179,7 +179,7 @@ button{cursor:pointer;text-transform:lowercase}
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1u PWA</span>
+      <span id="versionBadge" class="pill neutral">V1v PWA</span>
     </div>
   </div>
   <div class="card">
@@ -198,10 +198,10 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="home-checklist">
       <div class="checklist-heading">Checklist</div>
       <ul>
-        <li>Select a project and username to start survey.</li>
         <li><strong>Airplane mode</strong> to maximize battery life.</li>
-        <li>Keep <strong>screen unlocked</strong> and <strong>Point visible</strong> for proper tracking.</li>
-        <li><strong>Export</strong> data regularly.</li>
+        <li>Keep <strong>screen unlocked</strong> and <strong>Point visible</strong> for tracking.</li>
+        <li><strong>Export</strong> and <strong>download</strong> regularly.</li>
+        <li>Select a project and username to start survey.</li>
       </ul>
     </div>
     <footer class="lab-footer">
@@ -439,6 +439,14 @@ button{cursor:pointer;text-transform:lowercase}
       <option value="meters">Meters</option>
       <option value="feet">Feet</option>
     </select>
+    <label for="trackerSourceSelect">Tracker</label>
+    <select id="trackerSourceSelect">
+      <option value="local">Local tracker (Point)</option>
+      <option value="external">External tracker (Google GNSS Logger)</option>
+    </select>
+    <div class="helper" style="margin-top:6px">External tracker: Google GNSS Logger (Android) records positions in the background. Turn tracking on in Point, log in GNSS Logger, then import its log file to add the positions to the project track.</div>
+    <button id="importGnssLogBtn" class="button nav-action-btn full" style="margin-top:10px;display:none">import GNSS Logger log</button>
+    <input id="gnssLogFileInput" type="file" accept=".txt,.csv,text/plain,text/csv" style="display:none">
     <button id="saveSettingsBtn" class="button nav-action-btn full" style="margin-top:18px">save settings</button>
   </div>
 </section>
@@ -502,13 +510,26 @@ button{cursor:pointer;text-transform:lowercase}
       <span>📲 Install Point Locally</span>
     </div>
     <div class="install-modal-body">
-      For best results, install Point locally. In your browser with Point open install as follows:
+      For best results, install Point locally. With Point open in your browser, install as follows:
       <ul>
-        <li><strong>Android chrome</strong>: browser menu (ellipsis in top corner) &gt; Install and create shortcut</li>
+        <li><strong>Firefox</strong>: browser menu (ellipsis in top corner) &gt; Add app to Home screen</li>
+        <li><strong>Chrome</strong>: browser menu (ellipsis in top corner) &gt; Install and create shortcut</li>
         <li><strong>iPhone safari</strong>: share &gt; Add to Home Screen</li>
       </ul>
     </div>
     <button id="closeInstallModalBtn" class="button full" style="margin-top:18px">close</button>
+  </div>
+</div>
+
+<!-- V1v GNSS Logger Import Prompt Modal -->
+<div id="gnssLogPromptModal" class="modal">
+  <div class="modal-card">
+    <h2 style="margin-bottom:8px">Import GNSS Logger track</h2>
+    <p class="helper">Stop logging in Google GNSS Logger, then select its log file (.txt) to add the external track to this project.</p>
+    <div class="button-row" style="margin-top:16px">
+      <button id="gnssLogLaterBtn" class="button nav-action-btn">later</button>
+      <button id="gnssLogImportNowBtn" class="button">import log</button>
+    </div>
   </div>
 </div>
 
@@ -582,7 +603,7 @@ button{cursor:pointer;text-transform:lowercase}
   }
 </script>
 <script>
-/* Point V1u PWA application logic */
+/* Point V1v PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -593,7 +614,8 @@ const STORAGE = {
   projectMeta: "point.project_metadata.v4",
   photosFallback: "point.photos_fallback.v4",
   lastDeclination: "point.last_declination.v4",
-  lastDeclinationDate: "point.last_declination_date.v4"
+  lastDeclinationDate: "point.last_declination_date.v4",
+  externalSessions: "point.external_sessions.v4"
 };
 const SRC_REAL = "browser geolocation", SRC_SIM = "simulated demo position";
 const DEMO_MODE = new URLSearchParams(location.search).has("demo");
@@ -1227,8 +1249,13 @@ function bindEvents(){
       return;
     }
     trackingActive=!trackingActive;
+    if(isExternalTracker()){
+      if(trackingActive){openExternalSession();}
+      else{closeExternalSessions();el("gnssLogPromptModal").classList.add("active");}
+    }
     renderTrackingButton();
-    showToast(trackingActive?"tracking":"tracking off");
+    if(isExternalTracker()) showToast(trackingActive?"external tracking: start logging in GNSS Logger":"external tracking off",3000);
+    else showToast(trackingActive?"tracking":"tracking off");
   });
 
   el("detailStickyAddPhotoBtn").addEventListener("click",()=>el("photoInput").click());
@@ -1236,6 +1263,19 @@ function bindEvents(){
     if(!selectedRecord)return;
     enableHeading().catch(()=>{});
     openRelocate(selectedRecord["record.id"]);
+  });
+
+  // V1v External tracker (GNSS Logger) import bindings
+  el("gnssLogLaterBtn").addEventListener("click",()=>el("gnssLogPromptModal").classList.remove("active"));
+  el("gnssLogImportNowBtn").addEventListener("click",()=>{
+    el("gnssLogPromptModal").classList.remove("active");
+    el("gnssLogFileInput").click();
+  });
+  el("importGnssLogBtn").addEventListener("click",()=>el("gnssLogFileInput").click());
+  el("gnssLogFileInput").addEventListener("change",async e=>{
+    const f=e.target.files&&e.target.files[0];
+    if(f)await importGnssLoggerFile(f);
+    e.target.value="";
   });
 
   // Close Install PWA Modal Button
@@ -1311,9 +1351,18 @@ function bindEvents(){
 
   el("saveSettingsBtn").addEventListener("click",()=>{
     const s=getSettings();
+    const newTracker=el("trackerSourceSelect").value==="external"?"external":"local";
+    if(newTracker!==getTrackerSource()&&trackingActive){
+      el("trackerSourceSelect").value=getTrackerSource();
+      showToast("Turn tracking off before changing tracker.",3000);
+      return;
+    }
     s.positionFormat=el("positionFormatSelect").value;
     s.units=el("unitsSelect").value;
+    s.trackerSource=newTracker;
     saveSettings(s);
+    renderSettings();
+    renderTrackingButton();
     renderGNSS();
     showToast("settings saved");
   });
@@ -1374,6 +1423,7 @@ async function confirmDeleteProject(){
     const allTracks = getTrackPoints();
     const keptTracks = allTracks.filter(t => t.project !== targetProj);
     setJSON(STORAGE.track, keptTracks);
+    saveExternalSessions(getExternalSessions().filter(x => x.project !== targetProj));
 
     // 4. Delete project metadata
     const metaStore = getJSON(STORAGE.projectMeta, {});
@@ -1425,6 +1475,8 @@ function renderSettings(){
   el("settingsUsernameDisplay").textContent=currentUsername||s.username||"—";
   el("positionFormatSelect").value=s.positionFormat||"utm";
   el("unitsSelect").value=s.units||"meters";
+  el("trackerSourceSelect").value=getTrackerSource();
+  el("importGnssLogBtn").style.display=getTrackerSource()==="external"?"block":"none";
 }
 
 function maybeAddValue(k,v){
@@ -1546,10 +1598,11 @@ async function init(){
   setupRelocateView(DEFAULT_RELOCATE_TARGET);
   renderOpening();
   bindEvents();
+  if(isExternalTracker()&&hasOpenExternalSession(currentProject))trackingActive=true;
   renderTrackingButton();
   updateGlobalSubtitles();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1u PWA demo";
+    el("versionBadge").textContent="V1v PWA demo";
     startDemoHeading();
   }
   startGNSS();
@@ -1566,7 +1619,97 @@ if("serviceWorker" in navigator){
   });
 }
 
+/* V1v External tracker: Google GNSS Logger.
+   A browser app cannot read another app's data live, so GNSS Logger records in the background
+   and Point imports its log file. Only Fix rows inside Point's tracking on/off windows are used,
+   thinned to TRACK_INTERVAL_MS, and stored with the same fields as local track points. */
+const SRC_GNSS_LOGGER = "Google GNSS Logger";
+function getTrackerSource(){return getSettings().trackerSource==="external"?"external":"local"}
+function isExternalTracker(){return getTrackerSource()==="external"}
+function getExternalSessions(){return getJSON(STORAGE.externalSessions,[])}
+function saveExternalSessions(v){return setJSON(STORAGE.externalSessions,v)}
+function hasOpenExternalSession(proj){return getExternalSessions().some(x=>!x.endMs&&(proj===undefined||x.project===proj))}
+function openExternalSession(){
+  if(hasOpenExternalSession(currentProject))return;
+  const list=getExternalSessions();
+  list.push({project:currentProject,username:currentUsername,startMs:Date.now(),endMs:null});
+  if(!saveExternalSessions(list))storageFull();
+}
+function closeExternalSessions(){
+  const list=getExternalSessions(),now=Date.now();
+  list.forEach(x=>{if(!x.endMs)x.endMs=now});
+  saveExternalSessions(list);
+}
+function parseGnssLoggerFixes(text){
+  const lines=String(text||"").split(/\r?\n/);
+  let cols=null;
+  const fixes=[];
+  const idx=(names,def)=>{
+    if(cols){for(const n of names){const i=cols.findIndex(c=>c.toLowerCase()===n.toLowerCase());if(i>=0)return i}}
+    return def;
+  };
+  for(const raw of lines){
+    const line=raw.trim();
+    if(!line)continue;
+    if(line.startsWith("#")){
+      const h=line.replace(/^#\s*/,"");
+      if(/^Fix,/i.test(h))cols=h.split(",").map(c=>c.trim());
+      continue;
+    }
+    if(!/^Fix,/i.test(line))continue;
+    const f=line.split(",");
+    const lat=num(f[idx(["LatitudeDegrees","Latitude"],2)]);
+    const lon=num(f[idx(["LongitudeDegrees","Longitude"],3)]);
+    const alt=num(f[idx(["AltitudeMeters","Altitude"],4)]);
+    const acc=num(f[idx(["AccuracyMeters","Accuracy"],6)]);
+    const t=num(f[idx(["UnixTimeMillis","(UTC)TimeInMs"],8)]);
+    const mockI=idx(["MockLocation"],-1);
+    if(mockI>=0){const m=String(f[mockI]||"").trim().toLowerCase();if(m==="1"||m==="true")continue}
+    if(lat===null||lon===null||t===null)continue;
+    if(Math.abs(lat)>90||Math.abs(lon)>180)continue;
+    fixes.push({provider:String(f[idx(["Provider"],1)]||"").trim().toUpperCase(),t,lat,lon,alt,acc});
+  }
+  return fixes;
+}
+async function importGnssLoggerFile(file){
+  if(!file)return;
+  let text;
+  try{text=await file.text()}catch(e){showToast("Could not read GNSS Logger file.",3000);return}
+  let fixes=parseGnssLoggerFixes(text);
+  if(!fixes.length){showToast("No Fix rows found. Enable location (Fix) logging in GNSS Logger.",4000);return}
+  const gps=fixes.filter(x=>x.provider==="GPS");
+  if(gps.length)fixes=gps;
+  fixes.sort((a,b)=>a.t-b.t);
+  const sessions=getExternalSessions();
+  if(!sessions.length){showToast("No external tracking sessions. Turn tracking on in Point before logging.",4000);return}
+  const now=Date.now(),pts=getTrackPoints();
+  const existing=new Set(pts.map(p=>`${p.project}|${p["time.utc"]}`));
+  let added=0;
+  for(const ses of sessions){
+    if(isMiscellaneousProject(ses.project))continue;
+    const end=ses.endMs||now;
+    let lastKept=-Infinity;
+    for(const x of fixes){
+      if(x.t<ses.startMs||x.t>end)continue;
+      if(x.t-lastKept<TRACK_INTERVAL_MS)continue;
+      lastKept=x.t;
+      const iso=new Date(x.t).toISOString(),key=`${ses.project}|${iso}`;
+      if(existing.has(key))continue;
+      existing.add(key);
+      pts.push({project:ses.project,username:ses.username,"time.utc":iso,latitude:x.lat,longitude:x.lon,ellipsoidHt:x.alt??"NA","error.m":x.acc??"NA",positionSource:SRC_GNSS_LOGGER});
+      added++;
+    }
+  }
+  if(!added){showToast("No new GNSS Logger fixes inside Point's tracking times.",4000);return}
+  pts.sort((a,b)=>String(a["time.utc"]).localeCompare(String(b["time.utc"])));
+  if(!setJSON(STORAGE.track,pts)){storageFull();return}
+  if(showSurveyTracksOnMap&&pages.map.classList.contains("active"))renderMapTracksLayer();
+  showToast(`${added} GNSS Logger track point${added===1?"":"s"} added`,3500);
+}
+
 function logTrackPoint(){
+  if(isExternalTracker())return;
+
   if(!trackingActive||!latestPosition||isMiscellaneousProject()||!fixIsFresh())return;
   const p=latestPosition,pts=getTrackPoints();
   pts.push({project:currentProject,username:currentUsername,"time.utc":new Date().toISOString(),latitude:p.latitude,longitude:p.longitude,ellipsoidHt:p.ellipsoidHt??"NA","error.m":p.GNSS_error_m??"NA",positionSource:p.positionSource});
@@ -1586,7 +1729,12 @@ function renderTrackingButton(){
     return;
   }
   b.classList.remove("tracking-disabled");
-  if(trackingActive){
+  if(trackingActive&&isExternalTracker()){
+    b.innerHTML=`<span>external tracking</span><span class="tracking-btn-sub">Google GNSS Logger records in background. Import its log when done.</span>`;
+    b.classList.remove("tracking-off");
+    b.classList.add("tracking-on");
+    releaseWakeLock();
+  }else if(trackingActive){
     b.innerHTML=`<span>tracking</span><span class="tracking-btn-sub">Keep Point visible and screen unlocked.</span>`;
     b.classList.remove("tracking-off");
     b.classList.add("tracking-on");
@@ -1622,13 +1770,13 @@ function buildProjectMetadataText(projName){
     deviceMakeModel:getDeviceMakeModel(),
     createdAtUTC:new Date().toISOString()
   };
-  return `Point: Open archaeology siteless survey App V1u\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
+  return `Point: Open archaeology siteless survey App V1v\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
 }
 
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
 async function acquireWakeLock(){
   try{
-    if("wakeLock" in navigator && !wakeLock && trackingActive && !isMiscellaneousProject()){
+    if("wakeLock" in navigator && !wakeLock && trackingActive && !isMiscellaneousProject() && !isExternalTracker()){
       wakeLock = await navigator.wakeLock.request("screen");
       wakeLock.addEventListener("release",()=>{ wakeLock=null; });
     }
@@ -2548,7 +2696,7 @@ async function buildNativePointZipBlob(){
   const manifest = {
     format: "point-zip-bundle",
     app: "Point",
-    version: "V1u",
+    version: "V1v",
     exportedAtUTC: new Date().toISOString(),
     project: currentProject,
     metadata: metadata,
@@ -2737,6 +2885,7 @@ function ensureDefaults(){
   const s=getSettings();
   if(!s.positionFormat)s.positionFormat="utm";
   if(!s.units)s.units="meters";
+  if(!s.trackerSource)s.trackerSource="local";
   saveSettings(s);
   const projects=getJSON(STORAGE.projects,[]);
   if(!projects.includes("miscellaneous")){

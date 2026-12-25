@@ -1,11 +1,11 @@
-/* Point V1u service worker
+/* Point V1v service worker
  * App shell : cache-first (index.html is stale-while-revalidate)
  * Map tiles : cache-first + stale-while-revalidate for OpenTopoMap and Esri World Imagery
  * Everything else (e.g. the NOAA declination lookup) is not intercepted.
  */
 'use strict';
 
-const VERSION = 'v1u';
+const VERSION = 'v1v';
 const APP_CACHE = `point-app-${VERSION}`;
 const TILE_CACHES = {
   opentopo: 'point-tiles-opentopo-v1',   // not tied to app version: saved maps survive updates
@@ -61,7 +61,7 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('message', event => {
-  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting(); // optional hook; V1u does not call it
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting(); // optional hook; V1v does not call it
 });
 
 /* ---------- Tile classification ---------- */
