@@ -1,9 +1,7 @@
 {
-  "id": "./",
   "name": "Point",
   "short_name": "Point",
-  "description": "Point V1v — open archaeology siteless survey.",
-  "lang": "en",
+  "description": "Point V1w \u2014 open archaeology siteless survey.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -32,9 +30,7 @@
   "related_applications": [
     {
       "platform": "webapp",
-      "url": "./manifest.webmanifest",
-      "id": "./"
+      "url": "./manifest.webmanifest"
     }
-  ],
-  "prefer_related_applications": false
+  ]
 }
