@@ -4,6 +4,7 @@
   "description": "Point V1w \u2014 open archaeology siteless survey.",
   "start_url": "./index.html",
   "scope": "./",
+  "prefer_related_applications": false,
   "display": "standalone",
   "background_color": "#11100d",
   "theme_color": "#11100d",
