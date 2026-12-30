@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1w PWA</title>
+<title>Point V1xEn PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -50,6 +50,15 @@ button{cursor:pointer;text-transform:lowercase}
 .danger-btn:active{background:#541b1b}
 .button-row{display:flex;gap:10px;align-items:center}
 .button-row>*{flex:1}
+.bg-btn-col{display:flex;flex-direction:column;gap:12px}
+.bg-track-btn:disabled{opacity:.5}
+.bg-track-btn.bg-active{background:var(--green);color:#06140c;border-color:var(--green)}
+.bg-track-btn.bg-inactive{color:#fff;border-color:var(--red);animation:bgBlinkRed 1.2s ease-in-out infinite}
+@keyframes bgBlinkRed{0%,100%{background:#d6302c}50%{background:#3b1414}}
+@media (prefers-reduced-motion:reduce){.bg-track-btn.bg-inactive{animation:none;background:#d6302c}}
+.bg-info-text{color:var(--text);font-size:14px;line-height:1.55;margin:0 0 10px}
+.bg-info-list{margin:0 0 4px;padding-left:22px;color:var(--text);font-size:14px;line-height:1.55}
+.bg-info-list li{margin-bottom:8px}
 .home-btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .home-btn-grid .button{width:100%;margin:0;min-height:50px;display:flex;align-items:center;justify-content:center}
 .home-btn-grid .button.span-2{grid-column:span 2}
@@ -179,7 +188,7 @@ button{cursor:pointer;text-transform:lowercase}
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1w PWA</span>
+      <span id="versionBadge" class="pill neutral">V1xEn PWA</span>
     </div>
   </div>
   <div class="card">
@@ -200,6 +209,7 @@ button{cursor:pointer;text-transform:lowercase}
       <ul>
         <li><strong>Airplane mode</strong> to maximize battery life.</li>
         <li>Keep <strong>screen unlocked</strong> and <strong>Point visible</strong> for tracking.</li>
+        <li><strong>Enable background tracking</strong> in settings if needed.</li>
         <li><strong>Export</strong> and <strong>download</strong> regularly.</li>
         <li>Select a project and username to start survey.</li>
       </ul>
@@ -441,13 +451,10 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
 
   <div class="card">
-    <h3 style="margin-bottom:8px">Background Tracking</h3>
-    <div class="field-row"><span>Status</span><span id="bgTrackingStatusPill" class="pill neutral">Background tracking inactive</span></div>
-    <div id="bgTrackingStatusText" class="helper" style="margin-top:8px">Background tracking inactive. GNSSlogger may not be installed.</div>
-    
-    <div class="button-row" style="margin-top:14px">
-      <button id="bgTrackingToggleBtn" class="button nav-action-btn">start background tracking</button>
-      <button id="updateTracksBtn" class="button nav-action-btn">update tracks</button>
+    <div class="bg-btn-col">
+      <button id="bgTrackingToggleBtn" class="button nav-action-btn full bg-track-btn">background tracking</button>
+      <button id="updateTracksBtn" class="button nav-action-btn full">update tracks</button>
+      <button id="bgTrackingInfoBtn" class="button nav-action-btn full">background tracking info</button>
     </div>
     <input id="gnssLogFileInput" type="file" accept=".txt,.csv,text/plain,text/csv" style="display:none">
   </div>
@@ -523,18 +530,38 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
 </div>
 
-<!-- V1w GNSS Logger Open Notice Modal (Requirement 3b.I) -->
-<div id="gnssOpenNoticeModal" class="modal">
-  <div class="modal-card">
-    <h2 style="margin-bottom:8px;color:var(--ochre)">Google GNSSlogger</h2>
-    <p class="helper" style="color:var(--text);font-size:14px;line-height:1.55">Google GNSSlogger will now open. Start or Stop logging as needed. Be sure that GNSS location is enabled and all other location variables are disabled in the GNSSlogger settings.</p>
-    <div class="button-row" style="margin-top:16px">
-      <button id="closeGnssOpenNoticeBtn" class="button full">close</button>
+<!-- Background Tracking Info Modal -->
+<div id="bgTrackingInfoModal" class="modal">
+  <div class="modal-card" style="max-height:86vh;overflow-y:auto">
+    <p class="bg-info-text">The current version of Point does not track your location when Point is inactive. If your survey requires location tracking, background tracking is recommended to save battery life and minimize chances of data loss. To enable background tracking,</p>
+    <ol class="bg-info-list">
+      <li>Click the <strong>background tracking</strong> button. This will prompt you to install or open Google GNSS logger via Google Play.</li>
+      <li>In the <strong>Home</strong> tab, disable all log settings except "GNSS Location" in order to minimize file size (optional).</li>
+      <li>On the <strong>Log</strong> tab, click <strong>Start Log</strong>.</li>
+      <li>Navigate back to Point.</li>
+      <li>At the end of your survey session, stop GNSSlogger background tracking.</li>
+      <li>Click <strong>update tracks</strong> to fill in any tracking gaps that were created while your device was inactive. This will open a file browser.</li>
+      <li>Select the "gnss_log_" file with the appropriate date.</li>
+      <li>You will be notified of any gaps filled in your tracks.</li>
+    </ol>
+    <div class="button-row" style="margin-top:14px">
+      <button id="closeBgTrackingInfoBtn" class="button full">close</button>
     </div>
   </div>
 </div>
 
-<!-- V1w Stop Background Tracking Warning Modal (Requirement 3c) -->
+<!-- GNSSlogger File Selection Modal (shown on return from GNSSlogger) -->
+<div id="gnssPickModal" class="modal">
+  <div class="modal-card">
+    <p class="bg-info-text">Select the "gnss_log_" file with the appropriate date.</p>
+    <div class="button-row" style="margin-top:14px">
+      <button id="gnssPickCancelBtn" class="button nav-action-btn">cancel</button>
+      <button id="gnssPickSelectBtn" class="button">select log file</button>
+    </div>
+  </div>
+</div>
+
+<!-- V1xEn Stop Background Tracking Warning Modal (Requirement 3c) -->
 <div id="gnssStopWarningModal" class="modal">
   <div class="modal-card" style="border:1px solid var(--ochre)">
     <h2 style="margin-bottom:8px;color:var(--ochre)">⚠️ Notice</h2>
@@ -545,7 +572,7 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
 </div>
 
-<!-- V1w Gaps Filled Summary Modal (Requirement 3c) -->
+<!-- V1xEn Gaps Filled Summary Modal (Requirement 3c) -->
 <div id="gnssGapsSummaryModal" class="modal">
   <div class="modal-card">
     <h2 style="margin-bottom:8px;color:var(--green)">Tracks Updated</h2>
@@ -626,7 +653,7 @@ button{cursor:pointer;text-transform:lowercase}
   }
 </script>
 <script>
-/* Point V1w PWA application logic */
+/* Point V1xEn PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -755,6 +782,8 @@ const SYMBOL_SVGS = {
   feature: `<svg width="24" height="24" viewBox="0 0 32 32"><polygon points="16,4 28,12 23,27 9,27 4,12" fill="#D55E00" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
   other: `<svg width="24" height="24" viewBox="0 0 32 32"><text x="16" y="24" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="23" fill="#0072B2" stroke="#1b1204" stroke-width="1">?</text></svg>`
 };
+
+const SYMBOL_SVGS_LC = Object.fromEntries(Object.entries(SYMBOL_SVGS).map(([k,v])=>[k.toLowerCase(),v]));
 
 const pages = {
   home: document.getElementById("homePage"),
@@ -1290,9 +1319,13 @@ function bindEvents(){
     openRelocate(selectedRecord["record.id"]);
   });
 
-  // V1w Background Tracking (GNSS Logger) bindings
-  el("closeGnssOpenNoticeBtn").addEventListener("click", ()=>{
-    el("gnssOpenNoticeModal").classList.remove("active");
+  // V1xEn Background Tracking (GNSS Logger) bindings
+  el("bgTrackingInfoBtn").addEventListener("click", ()=>el("bgTrackingInfoModal").classList.add("active"));
+  el("closeBgTrackingInfoBtn").addEventListener("click", ()=>el("bgTrackingInfoModal").classList.remove("active"));
+  el("gnssPickCancelBtn").addEventListener("click", ()=>{ gnssPickPendingAt=0; el("gnssPickModal").classList.remove("active"); });
+  el("gnssPickSelectBtn").addEventListener("click", ()=>{
+    el("gnssPickModal").classList.remove("active");
+    el("gnssLogFileInput").click();
   });
   el("closeGnssStopWarningBtn").addEventListener("click", ()=>{
     el("gnssStopWarningModal").classList.remove("active");
@@ -1351,7 +1384,8 @@ function bindEvents(){
     if(el("deleteRecordModal").classList.contains("active")) return;
     if(el("deleteProjectModal").classList.contains("active")) return;
     if(el("installAppModal").classList.contains("active")) return;
-    if(el("gnssOpenNoticeModal") && el("gnssOpenNoticeModal").classList.contains("active")) return;
+    if(el("bgTrackingInfoModal") && el("bgTrackingInfoModal").classList.contains("active")) return;
+    if(el("gnssPickModal") && el("gnssPickModal").classList.contains("active")) return;
     if(el("gnssStopWarningModal") && el("gnssStopWarningModal").classList.contains("active")) return;
     if(el("gnssGapsSummaryModal") && el("gnssGapsSummaryModal").classList.contains("active")) return;
     if(e.target && e.target.closest("#mapContainerWrapper")) return;
@@ -1624,7 +1658,7 @@ async function init(){
   renderTrackingButton();
   updateGlobalSubtitles();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1w PWA demo";
+    el("versionBadge").textContent="V1xEn PWA demo";
     startDemoHeading();
   }
   startGNSS();
@@ -1641,7 +1675,7 @@ if("serviceWorker" in navigator){
   });
 }
 
-/* V1w Background Tracking & Speed Filter Logic
+/* V1xEn Background Tracking & Speed Filter Logic
    - Maximum allowed survey tracking speed: 5.0 m/s (accounting for position error).
    - If Point's speed exceeds 5.0 m/s, Point's tracking stops automatically (Requirement 4).
    - Background tracking via Google GNSS Logger (Android):
@@ -1720,21 +1754,11 @@ function closeTrackingWindow(){
   resolveTrackingWindows(false);
 }
 
-/* Background Tracking Toggle Button Handler (Requirement 3a, 3b) */
+/* Background tracking button: toggles state and opens Google GNSSlogger */
 function handleBgTrackingToggleClick(){
-  const current = getBgTrackingActive();
-  const next = !current;
-  setBgTrackingActive(next);
+  setBgTrackingActive(!getBgTrackingActive());
   renderBgTrackingStatusUI();
-
-  // Show pop-up notice (Requirement 3b.I)
-  const noticeModal = el("gnssOpenNoticeModal");
-  if(noticeModal) noticeModal.classList.add("active");
-
-  // Attempt to open GNSS Logger on Android
-  if(gnssIsAndroid()){
-    openGnssLoggerAppDirect();
-  }
+  if(gnssIsAndroid()) openGnssLoggerAppDirect();
 }
 
 function openGnssLoggerAppDirect(){
@@ -1743,47 +1767,45 @@ function openGnssLoggerAppDirect(){
   location.href = `intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${GNSS_LOGGER_PKG};S.browser_fallback_url=${fb};end`;
 }
 
+/* Button state: blinking red = inactive, solid green = active */
 function renderBgTrackingStatusUI(){
-  const pill = el("bgTrackingStatusPill");
-  const text = el("bgTrackingStatusText");
   const btn = el("bgTrackingToggleBtn");
-  if(!pill || !btn) return;
-
-  const active = getBgTrackingActive();
-  if(!gnssIsAndroid()){
-    pill.className = "pill neutral";
-    pill.textContent = "Background tracking: Android only";
-    if(text) text.textContent = "Google GNSSlogger is available for Android only.";
-    btn.textContent = "start background tracking";
-    btn.disabled = true;
-    return;
-  }
-
+  if(!btn) return;
+  btn.classList.remove("bg-active","bg-inactive");
+  if(!gnssIsAndroid()){ btn.disabled = true; return; }
   btn.disabled = false;
-  if(active){
-    pill.className = "pill good";
-    pill.textContent = "Background tracking active";
-    if(text) text.textContent = "Background tracking active. Google GNSSlogger running in background.";
-    btn.textContent = "stop background tracking";
-  } else {
-    pill.className = "pill neutral";
-    pill.textContent = "Background tracking inactive";
-    if(text) text.textContent = "Background tracking inactive. GNSSlogger may not be installed.";
-    btn.textContent = "start background tracking";
-  }
+  btn.classList.add(getBgTrackingActive() ? "bg-active" : "bg-inactive");
 }
 
-/* Update Tracks Handler (Requirement 3c) */
+/* update tracks: warn if background tracking is active; otherwise go to GNSSlogger,
+   then offer the log-file chooser when the user returns to Point */
+let gnssPickPendingAt = 0, gnssPickTimer = null;
+const GNSS_PICK_WINDOW_MS = 30*60*1000;
+function showGnssPickPrompt(){
+  clearTimeout(gnssPickTimer);
+  gnssPickPendingAt = 0;
+  el("gnssPickModal").classList.add("active");
+}
 function handleUpdateTracksClick(){
   if(getBgTrackingActive()){
-    // If background tracking is active, show warning message (Requirement 3c)
-    const modal = el("gnssStopWarningModal");
-    if(modal) modal.classList.add("active");
+    showPage("settings");
+    el("gnssStopWarningModal").classList.add("active");
     return;
   }
-  // Otherwise open file picker to retrieve latest GNSSlogger log file
-  el("gnssLogFileInput").click();
+  gnssPickPendingAt = Date.now();
+  if(gnssIsAndroid()){
+    openGnssLoggerAppDirect();
+    clearTimeout(gnssPickTimer);
+    gnssPickTimer = setTimeout(()=>{
+      if(gnssPickPendingAt && document.visibilityState === "visible") showGnssPickPrompt();
+    }, 2500);
+  } else {
+    showGnssPickPrompt();
+  }
 }
+document.addEventListener("visibilitychange", ()=>{
+  if(document.visibilityState === "visible" && gnssPickPendingAt && (Date.now()-gnssPickPendingAt) < GNSS_PICK_WINDOW_MS) showGnssPickPrompt();
+});
 
 /* GNSS Logger Stream Parser */
 function makeGnssLineParser(){
@@ -2072,7 +2094,7 @@ function buildProjectMetadataText(projName){
     deviceMakeModel:getDeviceMakeModel(),
     createdAtUTC:new Date().toISOString()
   };
-  return `Point: Open archaeology siteless survey App V1w\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
+  return `Point: Open archaeology siteless survey App V1xEn\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
 }
 
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
@@ -2922,7 +2944,7 @@ function refreshMapMarkers(){
     const markerEl = document.createElement("div");
     markerEl.className = "map-marker-pin";
     const typeKey = (r.type || "other").toLowerCase();
-    markerEl.innerHTML = SYMBOL_SVGS[typeKey] || SYMBOL_SVGS.other;
+    markerEl.innerHTML = SYMBOL_SVGS_LC[typeKey] || SYMBOL_SVGS_LC.other;
 
     const popupHTML = `
       <div class="map-popup-title">${escapeHTML(r.type || "Artifact")}</div>
@@ -2998,7 +3020,7 @@ async function buildNativePointZipBlob(){
   const manifest = {
     format: "point-zip-bundle",
     app: "Point",
-    version: "V1w",
+    version: "V1xEn",
     exportedAtUTC: new Date().toISOString(),
     project: currentProject,
     metadata: metadata,
