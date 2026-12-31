@@ -1,7 +1,7 @@
 {
-  "name": "Point",
+  "name" : "Point",
   "short_name": "Point",
-  "description": "Point V1y \u2014 open archaeology siteless survey.",
+  "description": "Point V1z \u2014 open archaeology siteless survey.",
   "start_url": "./index.html",
   "scope": "./",
   "prefer_related_applications": false,

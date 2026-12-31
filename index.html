@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1y PWA</title>
+<title>Point V1z PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -103,10 +103,11 @@ button{cursor:pointer;text-transform:lowercase}
 .photo-thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 
 
-.map-status-top-left{top:12px;left:12px;bottom:auto}
+
 .lab-footer-row{display:flex;justify-content:center;align-items:flex-start;gap:24px;width:100%;max-width:380px;margin:0 auto}
 .lab-footer-col{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
-.uw-logo{max-width:110px;height:auto}
+.uw-logo{max-width:125px;height:auto;margin:auto 0}
+.uw-footer-col{display:flex;justify-content:center;align-items:center;align-self:center}
 .about-desc{color:var(--text);font-size:15px;line-height:1.6;margin:0 0 12px}
 .inline-link{color:var(--ochre);text-decoration:underline;font-weight:700}
 .inline-link:hover{color:#f5c270}
@@ -149,7 +150,7 @@ button{cursor:pointer;text-transform:lowercase}
 .map-ctrl-btn{background:#1d1913;color:var(--ochre);border:1px solid rgba(229,168,74,.5);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:900;font-family:var(--sans);box-shadow:0 4px 14px rgba(0,0,0,.6)}
 .map-ctrl-btn.active{background:#e5a84a;color:#17110a}
 .map-ctrl-btn:active{background:#352a1b}
-.map-status-pill{position:absolute;bottom:12px;left:12px;z-index:10;background:rgba(13,11,8,.85);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-family:var(--mono);font-size:11px;color:var(--text);backdrop-filter:blur(4px);pointer-events:none}
+
 .map-marker-pin{cursor:pointer;transform:translate(-50%, -50%);transition:transform .15s ease}
 .map-marker-pin:hover,.map-marker-pin:active{transform:translate(-50%, -50%) scale(1.35);z-index:20}
 .user-marker-pulse{width:16px;height:16px;border-radius:50%;background:#39d98a;border:2.5px solid #ffffff;box-shadow:0 0 0 rgba(57,217,138,.6);animation:userPulse 1.8s infinite;transform:translate(-50%,-50%)}
@@ -186,6 +187,12 @@ button{cursor:pointer;text-transform:lowercase}
 .bottom-nav-btn.active{color:var(--ochre);background:rgba(229,168,74,.08)}
 
 @media(max-width:380px){h1{font-size:40px}.type-btn{min-height:70px;font-size:15px}.page-logo{width:32px;height:50px}.tracking-disabled{font-size:13px}}
+
+/* Independent map badge: no bottom constraint inherited from legacy styles. */
+#mapContainerWrapper .map-record-count{position:absolute;top:12px;left:12px;right:auto;bottom:auto;width:max-content;max-width:calc(100% - 130px);height:auto;z-index:10;background:rgba(13,11,8,.85);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-family:var(--mono);font-size:11px;color:var(--text);pointer-events:none}
+.type-btn-label,.map-popup-title{ text-transform:none; }
+#bgTrackingToggleBtn{ text-transform:none; }
+.uw-logo{width:100%;max-width:125px;height:auto;object-fit:contain}
 </style>
 </head>
 <body>
@@ -198,34 +205,34 @@ button{cursor:pointer;text-transform:lowercase}
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
         <h1>Point</h1>
-        <div class="subtitle">open archaeology<br>siteless survey</div>
+        <div class="subtitle" data-i18n="app.subtitle">open archaeology<br>siteless survey</div>
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1y PWA</span>
+      <span id="versionBadge" class="pill neutral">V1z PWA</span>
     </div>
   </div>
   <div class="card">
-    <label for="projectSelect">Project</label>
+    <label for="projectSelect" data-i18n="home.project">Project</label>
     <select id="projectSelect"></select>
     <input id="newProjectInput" placeholder="New project name" style="display:none;margin-top:10px">
-    <label for="usernameSelect">Username</label>
+    <label for="usernameSelect" data-i18n="home.username">Username</label>
     <select id="usernameSelect"></select>
     <input id="newUsernameInput" placeholder="New username" style="display:none;margin-top:10px">
     <div class="home-btn-grid">
-      <button id="startSurveyBtn" class="button">survey</button>
-      <button id="homeDeleteProjectBtn" class="button danger-btn">delete project</button>
-      <button id="homeExportBtn" class="button nav-action-btn">export data</button>
-      <button id="homeImportBtn" class="button nav-action-btn">import project</button>
+      <button id="startSurveyBtn" class="button" data-i18n="home.survey">survey</button>
+      <button id="homeDeleteProjectBtn" class="button danger-btn" data-i18n="home.deleteProj">delete project</button>
+      <button id="homeExportBtn" class="button nav-action-btn" data-i18n="home.exportData">export data</button>
+      <button id="homeImportBtn" class="button nav-action-btn" data-i18n="home.importProj">import project</button>
     </div>
     <div class="home-checklist">
-      <div class="checklist-heading">Checklist</div>
+      <div class="checklist-heading" data-i18n="home.checklistHeading">Checklist</div>
       <ul>
-        <li><strong>Airplane mode</strong> to maximize battery life.</li>
-        <li>Keep <strong>screen unlocked</strong> and <strong>Point visible</strong> for tracking.</li>
-        <li>Enable <strong>background tracking</strong> in settings if needed.</li>
-        <li><strong>Export</strong> and <strong>download</strong> regularly.</li>
-        <li>Select a project and username to start survey.</li>
+        <li data-i18n="home.check1"><strong>Airplane mode</strong> to maximize battery life.</li>
+        <li data-i18n="home.check2">Keep <strong>screen unlocked</strong> and <strong>Point visible</strong> for tracking.</li>
+        <li data-i18n="home.check3">Enable <strong>background tracking</strong> in settings if needed.</li>
+        <li data-i18n="home.check4"><strong>Export</strong> and <strong>download</strong> regularly.</li>
+        <li data-i18n="home.check5">Select a project and username to start survey.</li>
       </ul>
     </div>
     <footer class="lab-footer">
@@ -237,12 +244,10 @@ button{cursor:pointer;text-transform:lowercase}
           <div class="lab-name"><a href="https://www.foragerarchaeology.org/" target="_blank" rel="noopener noreferrer" class="lab-link" data-i18n="home.falName">Forager Archaeology Lab</a></div>
           <a href="https://www.foragerarchaeology.org/" target="_blank" rel="noopener noreferrer" class="lab-link">www.foragerarchaeology.org</a>
         </div>
-        <div class="lab-footer-col">
-          <a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="lab-logo-link" title="University of Wyoming Department of Anthropology">
+        <div class="lab-footer-col uw-footer-col">
+          <a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="lab-logo-link uw-logo-link" title="University of Wyoming Department of Anthropology">
             <img src="UWabbreviated_V_Anthropology_gold.png" alt="University of Wyoming Department of Anthropology Logo" class="lab-logo uw-logo">
           </a>
-          <div class="lab-name"><a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="lab-link" data-i18n="home.uwName">UW Anthropology</a></div>
-          <a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="lab-link">uwyo.edu/anthropology</a>
         </div>
       </div>
     </footer>
@@ -255,7 +260,7 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="brand-block">
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
-        <h1>Survey</h1>
+        <h1 data-i18n="nav.survey">Survey</h1>
         <div class="subtitle global-page-subtitle" id="surveySubtitle">project: —<br>user: —</div>
       </div>
     </div>
@@ -268,57 +273,57 @@ button{cursor:pointer;text-transform:lowercase}
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
         <polygon points="16,4 28,28 4,28" fill="#F0E442" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/>
       </svg>
-      <span class="type-btn-label">lithic</span>
+      <span class="type-btn-label" data-i18n="type.lithic">lithic</span>
     </button>
     <button class="type-btn" data-type="ceramic">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
         <circle cx="16" cy="16" r="12" fill="#E69F00" stroke="#1b1204" stroke-width="1.8"/>
       </svg>
-      <span class="type-btn-label">ceramic</span>
+      <span class="type-btn-label" data-i18n="type.ceramic">ceramic</span>
     </button>
     <button class="type-btn" data-type="faunal">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
         <rect x="4" y="10" width="24" height="12" rx="2.5" fill="#FFFFFF" stroke="#1b1204" stroke-width="1.8"/>
       </svg>
-      <span class="type-btn-label">faunal</span>
+      <span class="type-btn-label" data-i18n="type.faunal">faunal</span>
     </button>
     <button class="type-btn" data-type="metal">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
         <rect x="10" y="4" width="12" height="24" rx="2.5" fill="#56B4E9" stroke="#1b1204" stroke-width="1.8"/>
       </svg>
-      <span class="type-btn-label">metal</span>
+      <span class="type-btn-label" data-i18n="type.metal">metal</span>
     </button>
     <button class="type-btn" data-type="glass">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
         <polygon points="4,6 28,6 16,28" fill="#56B4E9" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/>
       </svg>
-      <span class="type-btn-label">glass</span>
+      <span class="type-btn-label" data-i18n="type.glass">glass</span>
     </button>
     <button class="type-btn" data-type="groundstone">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
         <ellipse cx="16" cy="16" rx="13" ry="8.5" fill="#009E73" stroke="#1b1204" stroke-width="1.8"/>
       </svg>
-      <span class="type-btn-label">groundstone</span>
+      <span class="type-btn-label" data-i18n="type.groundstone">groundstone</span>
     </button>
     <button class="type-btn" data-type="TAR">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
         <polygon points="16,3 29,16 16,29 3,16" fill="#CC79A7" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/>
       </svg>
-      <span class="type-btn-label">tar</span>
+      <span class="type-btn-label" data-i18n="type.tar">TAR</span>
     </button>
     <button class="type-btn" data-type="feature">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
         <polygon points="16,4 28,12 23,27 9,27 4,12" fill="#D55E00" stroke="#1b1204" stroke-width="1.8" stroke-linejoin="round"/>
       </svg>
-      <span class="type-btn-label">feature</span>
+      <span class="type-btn-label" data-i18n="type.feature">feature</span>
     </button>
     <button class="type-btn" data-type="other">
       <svg class="type-btn-icon" viewBox="0 0 32 32" aria-hidden="true">
         <text x="16" y="24" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="23" fill="#0072B2" stroke="#1b1204" stroke-width="1">?</text>
       </svg>
-      <span class="type-btn-label">other</span>
+      <span class="type-btn-label" data-i18n="type.other">other</span>
     </button>
-    <button id="reviewBtn" class="button nav-action-btn" style="min-height:74px;border-radius:20px;font-size:16px;display:flex;align-items:center;justify-content:center;margin:0">records</button>
+    <button id="reviewBtn" class="button nav-action-btn" style="min-height:74px;border-radius:20px;font-size:16px;display:flex;align-items:center;justify-content:center;margin:0" data-i18n="survey.recordsBtn">records</button>
   </div>
   <div id="gnssReadout" class="status neutral">acquiring position...</div>
 </section>
@@ -329,7 +334,7 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="brand-block">
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
-        <h1 style="font-size:38px">Map</h1>
+        <h1 style="font-size:38px" data-i18n="nav.map">Map</h1>
         <div class="subtitle global-page-subtitle" id="mapSubtitle">project: —<br>user: —</div>
       </div>
     </div>
@@ -337,11 +342,11 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
   <div id="mapContainerWrapper">
     <div id="mapView"></div>
-    <div id="mapStatusPill" class="map-status-pill map-status-top-left">0 records</div>
+    <div id="mapRecordCount" class="map-record-count" role="status" aria-live="polite">0 records</div>
     <div class="map-controls-overlay">
       <button id="mapBasemapToggleBtn" class="map-ctrl-btn" data-i18n="map.satellite">Satellite</button>
       <button id="mapTracksToggleBtn" class="map-ctrl-btn" data-i18n="map.tracksOff">Tracks Off</button>
-      <button id="mapCustomDataBtn" class="map-ctrl-btn">+/- data</button>
+      <button id="mapCustomDataBtn" class="map-ctrl-btn" data-i18n="map.data">+/- data</button>
       <button id="mapCenterUserBtn" class="map-ctrl-btn" data-i18n="map.center">Center ⌖</button>
     </div>
     <input id="mapCustomDataFileInput" type="file" accept=".geojson,.json,.shp,.zip,application/json,application/geo+json,application/zip" style="display:none">
@@ -354,31 +359,31 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="brand-block">
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
-        <h1 style="font-size:38px">Records</h1>
+        <h1 style="font-size:38px" data-i18n="nav.records">Records</h1>
         <div class="subtitle global-page-subtitle" id="reviewSubtitle">project: —<br>user: —</div>
       </div>
     </div>
     <div class="topbar-actions"></div>
   </div>
   <div class="card">
-    <label for="recordSearchInput">Search</label>
-    <input id="recordSearchInput" type="search" placeholder="Search records...">
-    <label for="recordTypeFilter">Type</label>
+    <label for="recordSearchInput" data-i18n="records.search">Search</label>
+    <input id="recordSearchInput" type="search" placeholder="Search records..." data-i18n-placeholder="records.searchPlaceholder">
+    <label for="recordTypeFilter" data-i18n="records.type">Type</label>
     <select id="recordTypeFilter">
-      <option value="all">All types</option>
-      <option value="lithic">lithic</option>
-      <option value="ceramic">ceramic</option>
-      <option value="faunal">faunal</option>
-      <option value="metal">metal</option>
-      <option value="glass">glass</option>
-      <option value="groundstone">groundstone</option>
-      <option value="TAR">tar</option>
-      <option value="feature">feature</option>
-      <option value="other">other</option>
+      <option value="all" data-i18n="records.allTypes">All types</option>
+      <option value="lithic" data-i18n="type.lithic">lithic</option>
+      <option value="ceramic" data-i18n="type.ceramic">ceramic</option>
+      <option value="faunal" data-i18n="type.faunal">faunal</option>
+      <option value="metal" data-i18n="type.metal">metal</option>
+      <option value="glass" data-i18n="type.glass">glass</option>
+      <option value="groundstone" data-i18n="type.groundstone">groundstone</option>
+      <option value="TAR" data-i18n="type.tar">TAR</option>
+      <option value="feature" data-i18n="type.feature">feature</option>
+      <option value="other" data-i18n="type.other">other</option>
     </select>
-    <label for="recordDateFilter">Date (Local)</label>
+    <label for="recordDateFilter" data-i18n="records.dateLocal">Date (Local)</label>
     <input id="recordDateFilter" type="date">
-    <button id="clearRecordFiltersBtn" class="button nav-action-btn full" style="margin-top:10px">clear filters</button>
+    <button id="clearRecordFiltersBtn" class="button nav-action-btn full" style="margin-top:10px" data-i18n="records.clearFilters">clear filters</button>
     <div id="recordResultCount" class="helper" style="margin-top:12px">Showing 0 records</div>
   </div>
   <div id="recordList"></div>
@@ -390,12 +395,12 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="brand-block">
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
-        <h1 style="font-size:34px">Record</h1>
+        <h1 style="font-size:34px" data-i18n="detail.title">Record</h1>
         <div class="subtitle global-page-subtitle" id="detailSubtitle">project: —<br>user: —</div>
       </div>
     </div>
     <div class="topbar-actions">
-      <button id="backToRecordsBtn" class="button nav-action-btn">back</button>
+      <button id="backToRecordsBtn" class="button nav-action-btn" data-i18n="detail.back">back</button>
     </div>
   </div>
   <div id="detailContent"></div>
@@ -407,20 +412,20 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="brand-block">
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
-        <h1 style="font-size:36px">Relocate</h1>
+        <h1 style="font-size:36px" data-i18n="relocate.title">Relocate</h1>
         <div class="subtitle global-page-subtitle" id="relocateSubtitle">project: —<br>user: —</div>
       </div>
     </div>
     <div class="topbar-actions">
-      <button id="backToDetailFromRelocateBtn" class="button nav-action-btn">back</button>
+      <button id="backToDetailFromRelocateBtn" class="button nav-action-btn" data-i18n="detail.back">back</button>
     </div>
   </div>
   <div class="card">
-    <div class="field-row"><span>Record ID</span><span id="relocateRecordId">—</span></div>
-    <div class="field-row"><span>Type</span><span id="relocateType">—</span></div>
-    <div class="field-row"><span>Notes</span><span id="relocateNotes">—</span></div>
-    <div class="field-row"><span>Target GNSS error</span><span id="relocateTargetError">—</span></div>
-    <div class="field-row"><span>Current GNSS error</span><span id="relocateCurrentError">—</span></div>
+    <div class="field-row"><span data-i18n="detail.recordId">Record ID</span><span id="relocateRecordId">—</span></div>
+    <div class="field-row"><span data-i18n="detail.type">Type</span><span id="relocateType">—</span></div>
+    <div class="field-row"><span data-i18n="records.notes">Notes</span><span id="relocateNotes">—</span></div>
+    <div class="field-row"><span data-i18n="relocate.targetError">Target GNSS error</span><span id="relocateTargetError">—</span></div>
+    <div class="field-row"><span data-i18n="relocate.currentError">Current GNSS error</span><span id="relocateCurrentError">—</span></div>
     <div class="compass-wrap">
       <div class="compass-ring">
         <div class="ahead-indicator">AHEAD</div>
@@ -441,11 +446,11 @@ button{cursor:pointer;text-transform:lowercase}
     
     <!-- Relocate Declination & Startup Position Readout -->
     <div style="margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);">
-      <div class="field-row"><span>App open latitude</span><span id="relocateInitLat">acquiring...</span></div>
-      <div class="field-row"><span>App open longitude</span><span id="relocateInitLon">acquiring...</span></div>
-      <div class="field-row"><span>App open GNSS error</span><span id="relocateInitError">acquiring...</span></div>
-      <div class="field-row"><span>Declination</span><span id="relocateDeclinationVal">calculating...</span></div>
-      <div id="relocateDeclinationSource" class="field-row"><span>Declination source</span><span id="relocateDeclinationSourceVal">—</span></div>
+      <div class="field-row"><span data-i18n="relocate.appOpenLat">App open latitude</span><span id="relocateInitLat">acquiring...</span></div>
+      <div class="field-row"><span data-i18n="relocate.appOpenLon">App open longitude</span><span id="relocateInitLon">acquiring...</span></div>
+      <div class="field-row"><span data-i18n="relocate.appOpenError">App open GNSS error</span><span id="relocateInitError">acquiring...</span></div>
+      <div class="field-row"><span data-i18n="relocate.declination">Declination</span><span id="relocateDeclinationVal">calculating...</span></div>
+      <div id="relocateDeclinationSource" class="field-row"><span data-i18n="relocate.decSource">Declination source</span><span id="relocateDeclinationSourceVal">—</span></div>
       <div id="relocateDeclinationMsg" class="helper" style="margin-top:6px;font-size:11px;font-family:var(--mono);color:var(--red)"></div>
     </div>
   </div>
@@ -457,7 +462,7 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="brand-block">
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
-        <h1 style="font-size:38px">Settings</h1>
+        <h1 style="font-size:38px" data-i18n="settings.title">Settings</h1>
         <div class="subtitle global-page-subtitle" id="settingsSubtitle">project: —<br>user: —</div>
       </div>
     </div>
@@ -484,9 +489,9 @@ button{cursor:pointer;text-transform:lowercase}
 
   <div class="card">
     <div class="bg-btn-col">
-      <button id="bgTrackingToggleBtn" class="button nav-action-btn full bg-track-btn">background tracking</button>
-      <button id="updateTracksBtn" class="button nav-action-btn full">update tracks</button>
-      <button id="bgTrackingInfoBtn" class="button nav-action-btn full">background tracking info</button>
+      <button id="bgTrackingToggleBtn" class="button nav-action-btn full bg-track-btn" data-i18n="settings.bgTracking">background tracking</button>
+      <button id="updateTracksBtn" class="button nav-action-btn full" data-i18n="settings.updateTracks">update tracks</button>
+      <button id="bgTrackingInfoBtn" class="button nav-action-btn full" data-i18n="settings.bgInfo">background tracking information</button>
     </div>
     <input id="gnssLogFileInput" type="file" accept=".txt,.csv,text/plain,text/csv" style="display:none">
   </div>
@@ -506,7 +511,7 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
   <div class="card">
     <p class="about-desc" data-i18n="about.desc">
-      Point is an open archaeology, siteless survey app for efficient field analysis. Point is brought to you by the <a href="https://www.foragerarchaeology.org/" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="about.falLink">Forager Archaeology Lab</a> at the <a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="about.uwLink">University of Wyoming Department of Anthropology</a>.
+      Point is an open archaeology, siteless survey app for efficient archaeological field survey. Point is brought to you by the <a href="https://www.foragerarchaeology.org/" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="about.falLink">Forager Archaeology Lab</a> at the <a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="about.uwLink">University of Wyoming Department of Anthropology</a>.
     </p>
     <footer class="lab-footer" style="margin-top:20px;padding-top:16px;">
       <div class="lab-footer-row">
@@ -521,8 +526,6 @@ button{cursor:pointer;text-transform:lowercase}
           <a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="lab-logo-link" title="University of Wyoming Department of Anthropology">
             <img src="UWabbreviated_V_Anthropology_gold.png" alt="University of Wyoming Department of Anthropology Logo" class="lab-logo uw-logo">
           </a>
-          <div class="lab-name"><a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="lab-link" data-i18n="home.uwName">UW Anthropology</a></div>
-          <a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="lab-link">uwyo.edu/anthropology</a>
         </div>
       </div>
     </footer>
@@ -539,14 +542,14 @@ button{cursor:pointer;text-transform:lowercase}
 </div>
 <div id="reviewStickyFooter" class="sticky-bottom-bar" style="display:none">
   <div class="shell-inner">
-    <button id="recordsExportDataBtn" class="button nav-action-btn full">export data</button>
+    <button id="recordsExportDataBtn" class="button nav-action-btn full" data-i18n="home.exportData">export data</button>
   </div>
 </div>
 <div id="detailStickyFooter" class="sticky-bottom-bar" style="display:none">
   <div class="shell-inner">
     <div class="button-row">
-      <button id="detailStickyAddPhotoBtn" class="button nav-action-btn">add photo</button>
-      <button id="detailStickyRelocateBtn" class="button nav-action-btn">relocate</button>
+      <button id="detailStickyAddPhotoBtn" class="button nav-action-btn" data-i18n="detail.addPhoto">add photo</button>
+      <button id="detailStickyRelocateBtn" class="button nav-action-btn" data-i18n="detail.relocate">relocate</button>
     </div>
   </div>
 </div>
@@ -554,31 +557,31 @@ button{cursor:pointer;text-transform:lowercase}
 <!-- Global Horizontal Bottom Navigation Bar -->
 <nav class="bottom-nav-bar" aria-label="Main Navigation">
   <div class="bottom-nav-inner">
-    <button class="bottom-nav-btn active" data-nav="home" title="Home" aria-label="Home">
+    <button class="bottom-nav-btn active" data-nav="home" title="Home" aria-label="Home" data-i18n-title="nav.home" data-i18n-aria-label="nav.home">
       <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
-      <span>home</span>
+      <span data-i18n="nav.home">home</span>
     </button>
-    <button class="bottom-nav-btn" data-nav="survey" title="Survey" aria-label="Survey">
+    <button class="bottom-nav-btn" data-nav="survey" title="Survey" aria-label="Survey" data-i18n-title="nav.survey" data-i18n-aria-label="nav.survey">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="3" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="21" y2="12"/></svg>
-      <span>survey</span>
+      <span data-i18n="nav.survey">survey</span>
     </button>
     <button class="bottom-nav-btn" data-nav="review" title="Records" aria-label="Records">
       <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-      <span>records</span>
+      <span data-i18n="nav.records">records</span>
     </button>
-    <button class="bottom-nav-btn" data-nav="map" title="Map" aria-label="Map">
+    <button class="bottom-nav-btn" data-nav="map" title="Map" aria-label="Map" data-i18n-title="nav.map" data-i18n-aria-label="nav.map">
       <svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-      <span>map</span>
+      <span data-i18n="nav.map">map</span>
     </button>
-    <button class="bottom-nav-btn" data-nav="relocate" title="Relocate" aria-label="Relocate">
+    <button class="bottom-nav-btn" data-nav="relocate" title="Relocate" aria-label="Relocate" data-i18n-title="nav.relocate" data-i18n-aria-label="nav.relocate">
       <svg viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-      <span>relocate</span>
+      <span data-i18n="nav.relocate">relocate</span>
     </button>
-    <button class="bottom-nav-btn" data-nav="settings" title="Settings" aria-label="Settings">
+    <button class="bottom-nav-btn" data-nav="settings" title="Settings" aria-label="Settings" data-i18n-title="nav.settings" data-i18n-aria-label="nav.settings">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       <span data-i18n="nav.settings">settings</span>
     </button>
-    <button class="bottom-nav-btn" data-nav="about" title="About" aria-label="About">
+    <button class="bottom-nav-btn" data-nav="about" title="About" aria-label="About" data-i18n-title="nav.about" data-i18n-aria-label="nav.about">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
       <span data-i18n="nav.about">about</span>
     </button>
@@ -589,36 +592,36 @@ button{cursor:pointer;text-transform:lowercase}
 <div id="installAppModal" class="modal">
   <div class="install-modal-card">
     <div class="install-modal-title">
-      <span>📲 Install Point Locally</span>
+      <span data-i18n="install.title">📲 Install Point Locally</span>
     </div>
     <div class="install-modal-body">
-      For best results, install Point locally. With Point open in your browser, install as follows:
+      <span data-i18n="install.body">For best results, install Point locally. With Point open in your browser, install as follows:</span>
       <ul>
-        <li><strong>Firefox</strong>: browser menu (ellipsis in top corner) &gt; Add app to Home screen</li>
-        <li><strong>Chrome</strong>: browser menu (ellipsis in top corner) &gt; Install and create shortcut</li>
-        <li><strong>iPhone safari</strong>: share &gt; Add to Home Screen</li>
+        <li data-i18n="install.firefox"><strong>Firefox</strong>: browser menu (ellipsis in top corner) &gt; Add app to Home screen</li>
+        <li data-i18n="install.chrome"><strong>Chrome</strong>: browser menu (ellipsis in top corner) &gt; Install and create shortcut</li>
+        <li data-i18n="install.safari"><strong>iPhone safari</strong>: share &gt; Add to Home Screen</li>
       </ul>
     </div>
-    <button id="closeInstallModalBtn" class="button full" style="margin-top:18px">close</button>
+    <button id="closeInstallModalBtn" class="button full" style="margin-top:18px" data-i18n="common.close">close</button>
   </div>
 </div>
 
 <!-- Background Tracking Info Modal -->
 <div id="bgTrackingInfoModal" class="modal">
   <div class="modal-card" style="max-height:86vh;overflow-y:auto">
-    <p class="bg-info-text">The current version of Point does not track your location when Point is inactive. If your survey requires location tracking, background tracking is recommended to save battery life and minimize chances of data loss. To enable background tracking,</p>
+    <p class="bg-info-text" data-i18n="bgInfo.intro">The current version of Point does not track your location when Point is inactive. If your survey requires location tracking, background tracking is recommended to save battery life and minimize chances of data loss. To enable background tracking,</p>
     <ol class="bg-info-list">
-      <li>Click the <strong>background tracking</strong> button. This will prompt you to install or open Google GNSS logger via Google Play.</li>
-      <li>In the <strong>Home</strong> tab, disable all log settings except "GNSS Location" in order to minimize file size (optional).</li>
-      <li>On the <strong>Log</strong> tab, click <strong>Start Log</strong>.</li>
-      <li>Navigate back to Point.</li>
-      <li>At the end of your survey session, stop GNSSlogger background tracking.</li>
-      <li>Click <strong>update tracks</strong> to fill in any tracking gaps that were created while your device was inactive. This will open a file browser.</li>
-      <li>Select the "gnss_log_" file with the appropriate date.</li>
-      <li>You will be notified of any gaps filled in your tracks.</li>
+      <li data-i18n="bgInfo.step1">Click the <strong>background tracking</strong> button. This will prompt you to install or open Google GNSS logger via Google Play.</li>
+      <li data-i18n="bgInfo.step2">In the <strong>Home</strong> tab, disable all log settings except "GNSS Location" in order to minimize file size (optional).</li>
+      <li data-i18n="bgInfo.step3">On the <strong>Log</strong> tab, click <strong>Start Log</strong>.</li>
+      <li data-i18n="bgInfo.step4">Navigate back to Point.</li>
+      <li data-i18n="bgInfo.step5">At the end of your survey session, stop GNSSlogger background tracking.</li>
+      <li data-i18n="bgInfo.step6">Click <strong>update tracks</strong> to fill in any tracking gaps that were created while your device was inactive. This will open a file browser.</li>
+      <li data-i18n="bgInfo.step7">Select the "gnss_log_" file with the appropriate date.</li>
+      <li data-i18n="bgInfo.step8">You will be notified of any gaps filled in your tracks.</li>
     </ol>
     <div class="button-row" style="margin-top:14px">
-      <button id="closeBgTrackingInfoBtn" class="button full">close</button>
+      <button id="closeBgTrackingInfoBtn" class="button full" data-i18n="common.close">close</button>
     </div>
   </div>
 </div>
@@ -626,32 +629,32 @@ button{cursor:pointer;text-transform:lowercase}
 <!-- GNSSlogger File Selection Modal (shown on return from GNSSlogger) -->
 <div id="gnssPickModal" class="modal">
   <div class="modal-card">
-    <p class="bg-info-text">Select the "gnss_log_" file with the appropriate date.</p>
+    <p class="bg-info-text" data-i18n="bgInfo.step7">Select the "gnss_log_" file with the appropriate date.</p>
     <div class="button-row" style="margin-top:14px">
-      <button id="gnssPickCancelBtn" class="button nav-action-btn">cancel</button>
-      <button id="gnssPickSelectBtn" class="button">select log file</button>
+      <button id="gnssPickCancelBtn" class="button nav-action-btn" data-i18n="common.cancel">cancel</button>
+      <button id="gnssPickSelectBtn" class="button" data-i18n="common.selectLog">select log file</button>
     </div>
   </div>
 </div>
 
-<!-- V1xEn Stop Background Tracking Warning Modal (Requirement 3c) -->
+<!-- V1z Stop Background Tracking Warning Modal (Requirement 3c) -->
 <div id="gnssStopWarningModal" class="modal">
   <div class="modal-card" style="border:1px solid var(--ochre)">
     <h2 style="margin-bottom:8px;color:var(--ochre)">⚠️ Notice</h2>
-    <p class="helper" style="color:var(--text);font-size:14px;line-height:1.55">Stop background tracking to update tracks.</p>
+    <p class="helper" style="color:var(--text);font-size:14px;line-height:1.55" data-i18n="bg.stop">Stop background tracking to update tracks.</p>
     <div class="button-row" style="margin-top:16px">
-      <button id="closeGnssStopWarningBtn" class="button full">close</button>
+      <button id="closeGnssStopWarningBtn" class="button full" data-i18n="common.close">close</button>
     </div>
   </div>
 </div>
 
-<!-- V1xEn Gaps Filled Summary Modal (Requirement 3c) -->
+<!-- V1z Gaps Filled Summary Modal (Requirement 3c) -->
 <div id="gnssGapsSummaryModal" class="modal">
   <div class="modal-card">
     <h2 style="margin-bottom:8px;color:var(--green)">Tracks Updated</h2>
     <p id="gnssGapsSummaryMsg" class="helper" style="color:var(--text);font-size:14px;line-height:1.55"></p>
     <div class="button-row" style="margin-top:16px">
-      <button id="closeGnssGapsSummaryBtn" class="button full">ok</button>
+      <button id="closeGnssGapsSummaryBtn" class="button full" data-i18n="common.ok">ok</button>
     </div>
   </div>
 </div>
@@ -666,10 +669,10 @@ button{cursor:pointer;text-transform:lowercase}
     <img id="lightboxImg" class="lightbox-img" src="" alt="photo full view">
   </div>
   <div class="lightbox-zoom-bar">
-    <button id="lightboxZoomOutBtn" class="lightbox-zoom-btn" title="Zoom out">🔍−</button>
-    <button id="lightboxZoomResetBtn" class="lightbox-zoom-btn" title="Reset zoom">100%</button>
-    <button id="lightboxZoomInBtn" class="lightbox-zoom-btn" title="Zoom in">🔍+</button>
-    <button id="lightboxShareBtn" class="lightbox-share-btn" title="Share photo" data-i18n="lightbox.share">share ➦</button>
+    <button id="lightboxZoomOutBtn" class="lightbox-zoom-btn" title="Zoom out" data-i18n-title="lightbox.zoomOut" data-i18n-aria-label="lightbox.zoomOut">🔍−</button>
+    <button id="lightboxZoomResetBtn" class="lightbox-zoom-btn" title="Reset zoom" data-i18n-title="lightbox.zoomReset" data-i18n-aria-label="lightbox.zoomReset">100%</button>
+    <button id="lightboxZoomInBtn" class="lightbox-zoom-btn" title="Zoom in" data-i18n-title="lightbox.zoomIn" data-i18n-aria-label="lightbox.zoomIn">🔍+</button>
+    <button id="lightboxShareBtn" class="lightbox-share-btn" title="Share photo" data-i18n="lightbox.share" data-i18n-title="lightbox.share" data-i18n-aria-label="lightbox.share">share ➦</button>
   </div>
   <div class="lightbox-nav">
     <button id="lightboxPrevBtn" class="lightbox-btn" data-i18n="lightbox.prev">◀ prev</button>
@@ -707,8 +710,8 @@ button{cursor:pointer;text-transform:lowercase}
     <h2 style="color:var(--red);margin-bottom:8px">Delete Record</h2>
     <p>Are you sure you want to delete this record and its attached photos? This action cannot be undone.</p>
     <div class="button-row" style="margin-top:16px">
-      <button id="cancelDeleteRecordBtn" class="button nav-action-btn">cancel</button>
-      <button id="confirmDeleteRecordBtn" class="button danger-btn">delete</button>
+      <button id="cancelDeleteRecordBtn" class="button nav-action-btn" data-i18n="common.cancel">cancel</button>
+      <button id="confirmDeleteRecordBtn" class="button danger-btn" data-i18n="common.delete">delete</button>
     </div>
   </div>
 </div>
@@ -719,8 +722,8 @@ button{cursor:pointer;text-transform:lowercase}
     <h2 style="color:var(--red);margin-bottom:8px">Delete Project</h2>
     <p id="deleteProjectModalMsg">Are you sure you want to delete this project? All associated records, track points, and photos will be permanently deleted.</p>
     <div class="button-row" style="margin-top:16px">
-      <button id="cancelDeleteProjectBtn" class="button nav-action-btn">cancel</button>
-      <button id="confirmDeleteProjectBtn" class="button danger-btn">delete project</button>
+      <button id="cancelDeleteProjectBtn" class="button nav-action-btn" data-i18n="common.cancel">cancel</button>
+      <button id="confirmDeleteProjectBtn" class="button danger-btn" data-i18n="home.deleteProj">delete project</button>
     </div>
   </div>
 </div>
@@ -731,8 +734,8 @@ button{cursor:pointer;text-transform:lowercase}
     <h2>GNSS accuracy is low.</h2>
     <p>Do you want to record this point?</p>
     <div class="button-row">
-      <button id="cancelLowAccuracyBtn" class="button nav-action-btn">cancel</button>
-      <button id="confirmLowAccuracyBtn" class="button nav-action-btn">record</button>
+      <button id="cancelLowAccuracyBtn" class="button nav-action-btn" data-i18n="common.cancel">cancel</button>
+      <button id="confirmLowAccuracyBtn" class="button nav-action-btn" data-i18n="common.record">record</button>
     </div>
   </div>
 </div>
@@ -756,7 +759,7 @@ button{cursor:pointer;text-transform:lowercase}
   }
 </script>
 <script>
-/* Point V1y PWA application logic */
+/* Point V1z PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -944,7 +947,9 @@ async function checkPWAInstallationStatus(){
 function updateGlobalSubtitles(){
   const p = currentProject || "—";
   const u = currentUsername || "—";
-  const textHTML = `project: ${escapeHTML(p)}<br>user: ${escapeHTML(u)}`;
+  const projLabel = currentAppLanguage === "es" ? "proyecto" : "project";
+  const userLabel = currentAppLanguage === "es" ? "usuario" : "user";
+  const textHTML = `${projLabel}: ${escapeHTML(p)}<br>${userLabel}: ${escapeHTML(u)}`;
   
   ["surveySubtitle", "mapSubtitle", "reviewSubtitle", "detailSubtitle", "relocateSubtitle", "settingsSubtitle", "aboutSubtitle"].forEach(id=>{
     const elem = el(id);
@@ -1019,7 +1024,12 @@ function showToast(msg,dur=2000){
   toastTimer=setTimeout(()=>t.classList.remove("show"),dur);
 }
 
-function qualityLabel(e){if(e===null)return"No GNSS";if(e<=5)return"High";if(e<=10)return"Moderate";return"Low"}
+function qualityLabel(e){
+  if(e===null)return t("quality.noGnss");
+  if(e<=5)return t("quality.high");
+  if(e<=10)return t("quality.moderate");
+  return t("quality.low");
+}
 function qualityClass(e){if(e===null)return"neutral";if(e<=5)return"good";if(e<=10)return"moderate";return"poor"}
 function fixIsFresh(p=latestPosition){return!!p&&(Date.now()-p.fixMs)<=MAX_FIX_AGE_MS}
 
@@ -1203,13 +1213,13 @@ function renderGNSS(){
     const latLonText = formatLatLonDegrees(p.latitude, p.longitude);
     body=`<div class="utm-zone-sub">WGS 84</div>
 <div class="utm-prominent">${latLonText} ${errFmt}</div>
-<div>elevation: ${fmtDist(p.ellipsoidHt)} (ellipsoid height)</div>`;
+<div>${t("detail.elevation")}: ${fmtDist(p.ellipsoidHt)} (${t("detail.ellipsoid")})</div>`;
   }else{
     const eVal=Math.round(p.UTM_east);
     const nVal=Math.round(p.UTM_north);
     body=`<div class="utm-zone-sub">WGS 84 UTM Zone ${p.UTM_zone}</div>
 <div class="utm-prominent">E${eVal}${units} N${nVal}${units} ${errFmt}</div>
-<div>elevation: ${fmtDist(p.ellipsoidHt)} (ellipsoid height)</div>`;
+<div>${t("detail.elevation")}: ${fmtDist(p.ellipsoidHt)} (${t("detail.ellipsoid")})</div>`;
   }
 
   if(p.positionSource!==SRC_REAL)body+=`<div style="color:var(--yellow);margin-top:4px">(demo simulated position)</div>`;
@@ -1270,6 +1280,7 @@ function showPage(n){
   if(n==="settings")renderSettings();
   if(n==="relocate")setupRelocateView(relocateTargetRecord);
   if(n==="map"){
+    updateMapRecordsCount();
     if(!mapInstance) initMapLibre();
     else {
       fitMapToProjectRecords(false);
@@ -1315,6 +1326,8 @@ function bindEvents(){
       }else if(target==="settings"){
         if(!readIdentityFromHomeIfVisible())return;
         showPage("settings");
+      }else if(target==="about"){
+        showPage("about");
       }
     });
   });
@@ -1424,7 +1437,7 @@ function bindEvents(){
     openRelocate(selectedRecord["record.id"]);
   });
 
-  // V1xEn Background Tracking (GNSS Logger) bindings
+  // V1z Background Tracking (GNSS Logger) bindings
   el("bgTrackingInfoBtn").addEventListener("click", ()=>el("bgTrackingInfoModal").classList.add("active"));
   el("closeBgTrackingInfoBtn").addEventListener("click", ()=>el("bgTrackingInfoModal").classList.remove("active"));
   el("gnssPickCancelBtn").addEventListener("click", ()=>{ gnssPickPendingAt=0; el("gnssPickModal").classList.remove("active"); });
@@ -1790,13 +1803,14 @@ function getDeviceMakeModel(){
 
 
 /* =========================================================================
-   Point V1y: Internationalization (i18n) Engine & Translation Dictionaries
+   Point V1z: Internationalization (i18n) Engine & Translation Dictionaries
    ========================================================================= */
 const I18N_STORAGE_KEY = "point.language.v4";
 
+// PTA: piedra térmicamente alterada. Stored category code remains TAR.
 const TRANSLATIONS = {
-  en: {
-    "app.title": "Point V1y PWA",
+  "en": {
+    "app.title": "Point V1z PWA",
     "app.subtitle": "open archaeology<br>siteless survey",
     "home.project": "Project",
     "home.username": "Username",
@@ -1804,16 +1818,36 @@ const TRANSLATIONS = {
     "home.deleteProj": "delete project",
     "home.exportData": "export data",
     "home.importProj": "import project",
-    "home.checklist": "Checklist",
+    "home.checklistHeading": "Checklist",
+    "home.check1": "<strong>Airplane mode</strong> to maximize battery life.",
+    "home.check2": "Keep <strong>screen unlocked</strong> and <strong>Point visible</strong> for tracking.",
+    "home.check3": "Enable <strong>background tracking</strong> in settings if needed.",
+    "home.check4": "<strong>Export</strong> and <strong>download</strong> regularly.",
+    "home.check5": "Select a project and username to start survey.",
     "home.falName": "Forager Archaeology Lab",
-    "home.uwName": "UW Anthropology",
     "survey.recordsBtn": "records",
     "survey.acquiring": "acquiring position...",
+    "type.lithic": "lithic",
+    "type.ceramic": "ceramic",
+    "type.faunal": "faunal",
+    "type.metal": "metal",
+    "type.glass": "glass",
+    "type.groundstone": "groundstone",
+    "type.tar": "TAR",
+    "type.feature": "feature",
+    "type.other": "other",
+    "quality.high": "High",
+    "quality.low": "Low",
+    "quality.moderate": "Moderate",
+    "quality.noGnss": "No GNSS",
     "map.satellite": "Satellite",
     "map.topo": "Topo",
     "map.tracksOff": "Tracks Off",
     "map.tracksOn": "Tracks On",
+    "map.tracksOffEn": "Tracks Off",
+    "map.tracksOnEn": "Tracks On",
     "map.center": "Center ⌖",
+    "map.popupView": "view record",
     "records.search": "Search",
     "records.searchPlaceholder": "Search records...",
     "records.type": "Type",
@@ -1824,6 +1858,7 @@ const TRANSLATIONS = {
     "records.position": "Position",
     "records.notes": "Notes",
     "records.photos": "Photos",
+    "records.tapToReview": "Tap to review photos and details.",
     "detail.title": "Record",
     "detail.back": "back",
     "detail.recordId": "Record ID",
@@ -1838,11 +1873,18 @@ const TRANSLATIONS = {
     "detail.notesLabel": "Notes",
     "detail.saveNotes": "save notes",
     "detail.deleteRecord": "delete record",
+    "detail.photosHeading": "Photos ({count})",
     "detail.noPhotos": "No photos attached.",
     "detail.addPhoto": "add photo",
     "detail.relocate": "relocate",
     "relocate.title": "Relocate",
     "relocate.ahead": "AHEAD",
+    "relocate.targetError": "Target GNSS error",
+    "relocate.currentError": "Current GNSS error",
+    "relocate.bearingToTarget": "bearing to target",
+    "relocate.currentHeading": "current heading",
+    "relocate.topOfPhone": "top of phone",
+    "relocate.pointerInstruction": "pointer points directly to target",
     "relocate.appOpenLat": "App open latitude",
     "relocate.appOpenLon": "App open longitude",
     "relocate.appOpenError": "App open GNSS error",
@@ -1859,8 +1901,9 @@ const TRANSLATIONS = {
     "settings.save": "save settings",
     "settings.bgTracking": "background tracking",
     "settings.updateTracks": "update tracks",
-    "settings.bgInfo": "background tracking info",
+    "settings.bgInfo": "background tracking information",
     "about.title": "About",
+    "about.desc": "Point is an open archaeology, siteless survey app for efficient archaeological field survey. Point is brought to you by the <a href=\"https://www.foragerarchaeology.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">Forager Archaeology Lab</a> at the <a href=\"https://www.uwyo.edu/anthropology/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">University of Wyoming Department of Anthropology</a>.",
     "about.falLink": "Forager Archaeology Lab",
     "about.uwLink": "University of Wyoming Department of Anthropology",
     "nav.home": "home",
@@ -1870,6 +1913,9 @@ const TRANSLATIONS = {
     "nav.relocate": "relocate",
     "nav.settings": "settings",
     "nav.about": "about",
+    "tracking.on": "tracking",
+    "tracking.off": "tracking off",
+    "tracking.keepVisible": "Keep Point visible and screen unlocked.",
     "toast.pointSaved": "point saved",
     "toast.notesSaved": "notes saved",
     "toast.photoAttached": "photo attached",
@@ -1880,8 +1926,6 @@ const TRANSLATIONS = {
     "toast.selectProjectUser": "Select project and username.",
     "toast.cannotDeleteMisc": "Cannot delete 'miscellaneous' project.",
     "toast.trackingDisabledMisc": "tracking disabled for miscellaneous project",
-    "toast.trackingOn": "tracking",
-    "toast.trackingOff": "tracking off",
     "toast.localStorageFull": "Local storage full.",
     "toast.speedExceeded": "Tracking stopped: speed exceeded 5 m/s",
     "common.cancel": "cancel",
@@ -1889,6 +1933,7 @@ const TRANSLATIONS = {
     "common.delete": "delete",
     "common.record": "record",
     "common.ok": "ok",
+    "common.back": "back",
     "lightbox.close": "close ✕",
     "lightbox.prev": "◀ prev",
     "lightbox.next": "next ▶",
@@ -1903,95 +1948,147 @@ const TRANSLATIONS = {
     "install.body": "For best results, install Point locally. With Point open in your browser, install as follows:",
     "install.firefox": "<strong>Firefox</strong>: browser menu (ellipsis in top corner) &gt; Add app to Home screen",
     "install.chrome": "<strong>Chrome</strong>: browser menu (ellipsis in top corner) &gt; Install and create shortcut",
-    "install.safari": "<strong>iPhone safari</strong>: share &gt; Add to Home Screen"
+    "install.safari": "<strong>iPhone safari</strong>: share &gt; Add to Home Screen",
+    "bgInfo.title": "Background Tracking Info",
+    "bgInfo.intro": "The current version of Point does not track your location when Point is inactive. If your survey requires location tracking, background tracking is recommended to save battery life and minimize chances of data loss. To enable background tracking:",
+    "bgInfo.step1": "Click the background tracking button. This will prompt you to install or open Google GNSS logger via Google Play.",
+    "bgInfo.step2": "In the Home tab, disable all log settings except \"GNSS Location\" in order to minimize file size (optional).",
+    "bgInfo.step3": "On the Log tab, click &lt;Start Log&gt;",
+    "bgInfo.step4": "Navigate back to Point.",
+    "bgInfo.step5": "At the end of your survey session, stop GNSSlogger background tracking.",
+    "bgInfo.step6": "Click &lt;update tracks&gt; to fill in any tracking gaps that were created while your device was inactive. This will open a file browser.",
+    "bgInfo.step7": "Select the \"gnss_log_\" file with the appropriate date.",
+    "bgInfo.step8": "You will be notified of any gaps filled in your tracks.",
+    "detail.ellipsoid": "ellipsoid height",
+    "records.empty": "No records for this project yet. Tap survey to record points.",
+    "records.noMatch": "No records match your search or filter.",
+    "common.selectLog": "select log file",
+    "bg.stop": "Stop background tracking to update tracks.",
+    "common.notice": "⚠️ Notice",
+    "lightbox.zoomIn": "Zoom in",
+    "lightbox.zoomOut": "Zoom out",
+    "lightbox.zoomReset": "Reset zoom",
+    "map.data": "+/- data",
+    "survey.demo": "(demo simulated position)",
+    "survey.stale": "(GNSS fix is stale — move to open sky)"
   },
-  es: {
-    "app.title": "Point V1y PWA",
+  "es": {
+    "app.title": "Point V1z PWA",
     "app.subtitle": "arqueología abierta<br>prospección sin sitios",
-    "home.project": "Proyecto",
-    "home.username": "Usuario",
+    "home.project": "proyecto",
+    "home.username": "usuario",
     "home.survey": "prospección",
     "home.deleteProj": "eliminar proyecto",
     "home.exportData": "exportar datos",
     "home.importProj": "importar proyecto",
-    "home.checklist": "Lista de verificación",
+    "home.checklistHeading": "Lista de verificación",
+    "home.check1": "<strong>Modo avión</strong> para maximizar la duración de la batería.",
+    "home.check2": "Mantenga <strong>la pantalla desbloqueada</strong> y <strong>Point visible</strong> para registrar el recorrido.",
+    "home.check3": "Active el <strong>seguimiento en segundo plano</strong> en ajustes si es necesario.",
+    "home.check4": "<strong>Exporte</strong> y <strong>descargue</strong> periódicamente.",
+    "home.check5": "Seleccione un proyecto y un usuario para iniciar la prospección.",
     "home.falName": "Forager Archaeology Lab",
-    "home.uwName": "UW Antropología",
     "survey.recordsBtn": "registros",
     "survey.acquiring": "obteniendo posición...",
+    "type.lithic": "lítico",
+    "type.ceramic": "cerámica",
+    "type.faunal": "faunístico",
+    "type.metal": "metal",
+    "type.glass": "vidrio",
+    "type.groundstone": "piedra pulida",
+    "type.tar": "PTA",
+    "type.feature": "rasgo",
+    "type.other": "otro",
+    "quality.high": "alto",
+    "quality.low": "bajo",
+    "quality.moderate": "medio",
+    "quality.noGnss": "sin GNSS",
     "map.satellite": "Satélite",
     "map.topo": "Topográfico",
-    "map.tracksOff": "Recorridos ocultos",
-    "map.tracksOn": "Recorridos visibles",
+    "map.tracksOff": "no huellas",
+    "map.tracksOn": "huellas",
+    "map.tracksOffEn": "no huellas",
+    "map.tracksOnEn": "huellas",
     "map.center": "Centrar ⌖",
-    "records.search": "Buscar",
+    "map.popupView": "ver registro",
+    "records.search": "busca",
     "records.searchPlaceholder": "Buscar registros...",
-    "records.type": "Tipo",
-    "records.allTypes": "Todos los tipos",
-    "records.dateLocal": "Fecha (Local)",
+    "records.type": "tipo",
+    "records.allTypes": "todos los tipos",
+    "records.dateLocal": "fecha (local)",
     "records.clearFilters": "borrar filtros",
-    "records.timeLocal": "Hora (Local)",
-    "records.position": "Posición",
-    "records.notes": "Notas",
-    "records.photos": "Fotos",
+    "records.timeLocal": "hora (local)",
+    "records.position": "posición",
+    "records.notes": "notas",
+    "records.photos": "fotos",
+    "records.tapToReview": "Toque para ver fotos y detalles.",
     "detail.title": "Registro",
     "detail.back": "volver",
     "detail.recordId": "ID del registro",
-    "detail.type": "Tipo",
-    "detail.timeLocal": "Hora (Local)",
-    "detail.latitude": "Latitud",
-    "detail.longitude": "Longitud",
+    "detail.type": "tipo",
+    "detail.timeLocal": "hora (local)",
+    "detail.latitude": "latitud",
+    "detail.longitude": "longitud",
     "detail.utm": "UTM",
-    "detail.elevation": "Elevación",
-    "detail.errorM": "Error (m)",
-    "detail.posSource": "Fuente de posición",
-    "detail.notesLabel": "Notas",
+    "detail.elevation": "elevación",
+    "detail.errorM": "error.m",
+    "detail.posSource": "fuente de posición",
+    "detail.notesLabel": "notas",
     "detail.saveNotes": "guardar notas",
     "detail.deleteRecord": "eliminar registro",
+    "detail.photosHeading": "Fotos ({count})",
     "detail.noPhotos": "No hay fotos adjuntas.",
     "detail.addPhoto": "añadir foto",
-    "detail.relocate": "relocalizar",
-    "relocate.title": "Relocalizar",
+    "detail.relocate": "reubicar",
+    "relocate.title": "reubicar",
     "relocate.ahead": "AL FRENTE",
+    "relocate.targetError": "error GNSS objetivo",
+    "relocate.currentError": "error GNSS actual",
+    "relocate.bearingToTarget": "rumbo al objetivo",
+    "relocate.currentHeading": "rumbo actual",
+    "relocate.topOfPhone": "parte superior del teléfono",
+    "relocate.pointerInstruction": "La flacha apunta directamente al destino",
     "relocate.appOpenLat": "Latitud al abrir la aplicación",
     "relocate.appOpenLon": "Longitud al abrir la aplicación",
     "relocate.appOpenError": "Error GNSS al abrir la aplicación",
-    "relocate.declination": "Declinación",
+    "relocate.declination": "declinación",
     "relocate.decSource": "Fuente de declinación",
-    "settings.title": "Ajustes",
+    "settings.title": "ajustes",
     "settings.language": "Language / Idioma",
-    "settings.posFormat": "Formato de posición",
-    "settings.utm": "Coordenadas UTM",
-    "settings.polar": "Coordenadas geográficas (lat, lon)",
-    "settings.units": "Unidades de visualización",
-    "settings.meters": "Metros",
-    "settings.feet": "Pies",
+    "settings.posFormat": "formato de posición",
+    "settings.utm": "coordenadas UTM",
+    "settings.polar": "coordenadas geográficas (lat, lon)",
+    "settings.units": "unidades de visualización",
+    "settings.meters": "metros",
+    "settings.feet": "pies",
     "settings.save": "guardar ajustes",
-    "settings.bgTracking": "registro en segundo plano",
-    "settings.updateTracks": "actualizar recorridos",
-    "settings.bgInfo": "información del registro en segundo plano",
-    "about.title": "Acerca de",
+    "settings.bgTracking": "Seguimiento en segundo plano",
+    "settings.updateTracks": "actualizar huellas",
+    "settings.bgInfo": "información de seguimiento en segundo plano",
+    "about.title": "acerca de",
+    "about.desc": "Point es una aplicación de prospección arqueológica abierta y sin sitios para prospección eficiente en campo. Desarrollada por el <a href=\"https://www.foragerarchaeology.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">Forager Archaeology Lab</a> del <a href=\"https://www.uwyo.edu/anthropology/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">Departamento de Antropología de la Universidad de Wyoming</a>.",
     "about.falLink": "Forager Archaeology Lab",
     "about.uwLink": "Departamento de Antropología de la Universidad de Wyoming",
     "nav.home": "inicio",
     "nav.survey": "prospección",
     "nav.records": "registros",
     "nav.map": "mapa",
-    "nav.relocate": "relocalizar",
+    "nav.relocate": "reubicar",
     "nav.settings": "ajustes",
     "nav.about": "acerca de",
+    "tracking.on": "seguimiento activo",
+    "tracking.off": "seguimiento inactivo",
+    "tracking.keepVisible": "Mantenga Point visible y la pantalla desbloqueada.",
     "toast.pointSaved": "punto guardado",
     "toast.notesSaved": "notas guardadas",
     "toast.photoAttached": "foto adjuntada",
     "toast.recordDeleted": "registro eliminado",
     "toast.settingsSaved": "ajustes guardados",
     "toast.exported": "datos del proyecto exportados",
-    "toast.enableTrackingFirst": "Active el registro antes de activar el registro en segundo plano.",
+    "toast.enableTrackingFirst": "Active el registro antes de activar el seguimiento en segundo plano.",
     "toast.selectProjectUser": "Seleccione un proyecto y un usuario.",
     "toast.cannotDeleteMisc": "No se puede eliminar el proyecto 'miscellaneous'.",
     "toast.trackingDisabledMisc": "registro deshabilitado para el proyecto miscellaneous",
-    "toast.trackingOn": "registrando",
-    "toast.trackingOff": "registro desactivado",
     "toast.localStorageFull": "Almacenamiento local lleno.",
     "toast.speedExceeded": "Registro detenido: la velocidad superó 5 m/s",
     "common.cancel": "cancelar",
@@ -1999,6 +2096,7 @@ const TRANSLATIONS = {
     "common.delete": "eliminar",
     "common.record": "registrar",
     "common.ok": "aceptar",
+    "common.back": "volver",
     "lightbox.close": "cerrar ✕",
     "lightbox.prev": "◀ anterior",
     "lightbox.next": "siguiente ▶",
@@ -2013,7 +2111,29 @@ const TRANSLATIONS = {
     "install.body": "Para obtener mejores resultados, instale Point en su dispositivo. Con Point abierto en su navegador:",
     "install.firefox": "<strong>Firefox</strong>: menú &gt; Añadir a la pantalla de inicio",
     "install.chrome": "<strong>Chrome</strong>: menú &gt; Instalar y crear acceso directo",
-    "install.safari": "<strong>iPhone safari</strong>: compartir &gt; Añadir a la pantalla de inicio"
+    "install.safari": "<strong>iPhone safari</strong>: compartir &gt; Añadir a la pantalla de inicio",
+    "bgInfo.title": "Información de seguimiento en segundo plano",
+    "bgInfo.intro": "La versión actual de Point no rastrea su ubicación cuando Point está inactivo. Si su prospección requiere rastreo de ubicación, se recomienda el seguimiento en segundo plano para ahorrar batería y minimizar las posibilidades de pérdida de datos. Para habilitar el seguimiento en segundo plano:",
+    "bgInfo.step1": "Haga clic en el botón de seguimiento en segundo plano. Esto le pedirá instalar o abrir Google GNSS logger a través de Google Play.",
+    "bgInfo.step2": "En la pestaña Inicio, desactive todas las configuraciones de registro excepto \"GNSS Location\" para minimizar el tamaño del archivo (opcional).",
+    "bgInfo.step3": "En la pestaña Registro, haga clic en &lt;Iniciar registro&gt;",
+    "bgInfo.step4": "Regrese a Point.",
+    "bgInfo.step5": "Al final de su sesión de prospección, detenga el seguimiento en segundo plano en GNSSlogger.",
+    "bgInfo.step6": "Haga clic en &lt;actualizar huellas&gt; para rellenar los vacíos creados mientras su dispositivo estaba inactivo. Esto abrirá un explorador de archivos.",
+    "bgInfo.step7": "Seleccione el archivo \"gnss_log_\" con la fecha apropiada.",
+    "bgInfo.step8": "Se le notificará de cualquier vacío rellenado en sus huellas.",
+    "detail.ellipsoid": "altura elipsoidal",
+    "records.empty": "Este proyecto aún no tiene registros. Pulse prospección para registrar puntos.",
+    "records.noMatch": "Ningún registro coincide con la búsqueda o el filtro.",
+    "common.selectLog": "seleccionar archivo de registro",
+    "bg.stop": "Detenga el seguimiento en segundo plano para actualizar huellas.",
+    "common.notice": "⚠️ Aviso",
+    "lightbox.zoomIn": "Acercar",
+    "lightbox.zoomOut": "Alejar",
+    "lightbox.zoomReset": "Restablecer zoom",
+    "map.data": "+/- datos",
+    "survey.demo": "(posición simulada de demostración)",
+    "survey.stale": "(posición GNSS desactualizada — busque un lugar a cielo abierto)"
   }
 };
 
@@ -2038,7 +2158,7 @@ function t(key, params = {}){
   const dict = TRANSLATIONS[currentAppLanguage] || TRANSLATIONS.en;
   let str = dict[key] || TRANSLATIONS.en[key] || key;
   for(const [k, v] of Object.entries(params)){
-    str = str.replace(new RegExp(`\\{${k}\\}`, "g"), v);
+    str = str.split("{" + k + "}").join(String(v));
   }
   return str;
 }
@@ -2051,6 +2171,11 @@ function applyLanguageToUI(){
     }
   });
 
+  ["title", "aria-label", "placeholder"].forEach(attr => {
+    document.querySelectorAll("[data-i18n-" + attr + "]").forEach(elem => {
+      elem.setAttribute(attr, t(elem.getAttribute("data-i18n-" + attr)));
+    });
+  });
   const langSel = el("languageSelect");
   if(langSel && langSel.value !== currentAppLanguage){
     langSel.value = currentAppLanguage;
@@ -2062,8 +2187,27 @@ function applyLanguageToUI(){
   }
   const mapTrackBtn = el("mapTracksToggleBtn");
   if(mapTrackBtn){
-    mapTrackBtn.textContent = showSurveyTracksOnMap ? t("map.tracksOn") : t("map.tracksOff");
+    if(currentAppLanguage === "es"){
+      mapTrackBtn.textContent = showSurveyTracksOnMap ? "huellas" : "no huellas";
+    } else {
+      mapTrackBtn.textContent = showSurveyTracksOnMap ? "Tracks On" : "Tracks Off";
+    }
   }
+  renderTrackingButton();
+  updateGlobalSubtitles();
+  updateMapRecordsCount();
+  renderGNSS();
+  el("relocateType").textContent = displayRecordType(relocateTargetRecord && relocateTargetRecord.type);
+  updateRelocateStartupDisplay();
+  if(pages.review.classList.contains("active")) renderReview();
+  // Do not rebuild the detail editor here: it may contain unsaved notes.
+  if(mapInstance) refreshMapMarkers();
+}
+
+function displayRecordType(value){
+  const raw = String(value || "—");
+  const key = "type." + raw.toLowerCase();
+  return Object.prototype.hasOwnProperty.call(TRANSLATIONS.en, key) ? t(key) : raw;
 }
 
 function formatRecordPositionDisplay(r){
@@ -2505,7 +2649,7 @@ async function init(){
   updateGlobalSubtitles();
   applyLanguageToUI();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1y PWA demo";
+    el("versionBadge").textContent="V1z PWA demo";
     startDemoHeading();
   }
   startGNSS();
@@ -2522,7 +2666,7 @@ if("serviceWorker" in navigator){
   });
 }
 
-/* V1xEn Background Tracking & Speed Filter Logic
+/* V1z Background Tracking & Speed Filter Logic
    - Maximum allowed survey tracking speed: 5.0 m/s (accounting for position error).
    - If Point's speed exceeds 5.0 m/s, Point's tracking stops automatically (Requirement 4).
    - Background tracking via Google GNSS Logger (Android):
@@ -2897,18 +3041,20 @@ function renderTrackingButton(){
   if(isMiscellaneousProject()){
     trackingActive=false;
     releaseWakeLock();
-    b.innerHTML="tracking disabled for miscellaneous project";
+    b.innerHTML=t("toast.trackingDisabledMisc");
     b.className="tracking-btn tracking-disabled";
     return;
   }
   b.classList.remove("tracking-disabled");
   if(trackingActive){
-    b.innerHTML=`<span>tracking</span><span class="tracking-btn-sub">Keep Point visible and screen unlocked.</span>`;
+    const mainTxt = t("tracking.on");
+    const subTxt = t("tracking.keepVisible");
+    b.innerHTML=`<span>${mainTxt}</span><span class="tracking-btn-sub">${subTxt}</span>`;
     b.classList.remove("tracking-off");
     b.classList.add("tracking-on");
     acquireWakeLock();
   }else{
-    b.innerHTML="tracking off";
+    b.innerHTML=t("tracking.off");
     b.classList.remove("tracking-on");
     b.classList.add("tracking-off");
     releaseWakeLock();
@@ -2938,7 +3084,7 @@ function buildProjectMetadataText(projName){
     deviceMakeModel:getDeviceMakeModel(),
     createdAtUTC:new Date().toISOString()
   };
-  return `Point: Open archaeology siteless survey App V1y\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
+  return `Point: Open archaeology siteless survey App V1z\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
 }
 
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
@@ -3334,9 +3480,9 @@ function filteredProjectRecords(){
 async function renderReview(){
   updateGlobalSubtitles();
   const x=filteredProjectRecords();
-  el("recordResultCount").textContent=`Showing ${x.filtered.length} of ${x.projectRecords.length} records`;
-  if(!x.projectRecords.length){el("recordList").innerHTML=`<div class="empty">No records for this project yet. Tap survey to record points.</div>`;return}
-  if(!x.filtered.length){el("recordList").innerHTML=`<div class="empty">No records match your search or filter.</div>`;return}
+  el("recordResultCount").textContent = currentAppLanguage === "es" ? `mostrando ${x.filtered.length} de ${x.projectRecords.length} registros` : `Showing ${x.filtered.length} of ${x.projectRecords.length} records`;
+  if(!x.projectRecords.length){el("recordList").innerHTML=`<div class="empty">${t("records.empty")}</div>`;return}
+  if(!x.filtered.length){el("recordList").innerHTML=`<div class="empty">${t("records.noMatch")}</div>`;return}
   const allPhotos = await dbGetPhotos();
   const photoCounts = {};
   allPhotos.forEach(p=>{
@@ -3349,14 +3495,14 @@ async function renderReview(){
     const localTime = getRecordLocalDisplayTime(r);
     return `<article class="record-card" data-record-id="${escapeHTML(r["record.id"])}" tabindex="0" role="button">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <strong style="font-size:18px;text-transform:lowercase;color:var(--ochre)">${escapeHTML(r.type||"artifact")}</strong>
+        <strong style="font-size:18px;text-transform:none;color:var(--ochre)">${escapeHTML(displayRecordType(r.type))}</strong>
         <span class="pill neutral">${escapeHTML(r["record.id"])}</span>
       </div>
-      <div class="field-row"><span>Time (Local)</span><span>${escapeHTML(localTime)}</span></div>
+      <div class="field-row"><span>${t("records.timeLocal")}</span><span>${escapeHTML(localTime)}</span></div>
       <div class="field-row"><span>${t("records.position")}</span><span>${escapeHTML(formatRecordPositionDisplay(r))}</span></div>
-      <div class="field-row"><span>Notes</span><span>${escapeHTML(r.notes||"—")}</span></div>
-      <div class="field-row"><span>Photos</span><span>${count}</span></div>
-      <p class="helper" style="margin:10px 0 0">Tap to review photos and details.</p>
+      <div class="field-row"><span>${t("records.notes")}</span><span>${escapeHTML(r.notes||"—")}</span></div>
+      <div class="field-row"><span>${t("records.photos")}</span><span>${count}</span></div>
+      <p class="helper" style="margin:10px 0 0">${t("records.tapToReview")}</p>
     </article>`;
   }).join("");
   document.querySelectorAll(".record-card").forEach(c=>{
@@ -3382,22 +3528,22 @@ async function renderDetail(){
   const localTime = getRecordLocalDisplayTime(r);
 
   el("detailContent").innerHTML=`<div class="card">
-    <div class="field-row"><span>Record ID</span><span>${escapeHTML(r["record.id"])}</span></div>
-    <div class="field-row"><span>Type</span><span>${escapeHTML(r.type||"—")}</span></div>
-    <div class="field-row"><span>Time (Local)</span><span>${escapeHTML(localTime)}</span></div>
+    <div class="field-row"><span>${t("detail.recordId")}</span><span>${escapeHTML(r["record.id"])}</span></div>
+    <div class="field-row"><span>${t("detail.type")}</span><span>${escapeHTML(displayRecordType(r.type))}</span></div>
+    <div class="field-row"><span>${t("records.timeLocal")}</span><span>${escapeHTML(localTime)}</span></div>
     <div class="field-row"><span>${t("detail.latitude")}</span><span>${escapeHTML(num(r.latitude) !== null ? Number(r.latitude).toFixed(6) : (r.latitude || "—"))}</span></div>
     <div class="field-row"><span>${t("detail.longitude")}</span><span>${escapeHTML(num(r.longitude) !== null ? Number(r.longitude).toFixed(6) : (r.longitude || "—"))}</span></div>
     <div class="field-row"><span>${t("detail.utm")}</span><span>${escapeHTML(formatDetailUTMDisplay(r))}</span></div>
-    <div class="field-row"><span>Elevation</span><span>${m(recordField(r,"ellipsoidHt"))} (ellipsoid height)</span></div>
-    <div class="field-row"><span>error.m</span><span>${m(recordField(r,"error.m"))}</span></div>
-    <div class="field-row"><span>positionSource</span><span>${escapeHTML(recordField(r,"positionSource"))}</span></div>
-    <label for="detailNotes">Notes</label>
+    <div class="field-row"><span>${t("detail.elevation")}</span><span>${m(recordField(r,"ellipsoidHt"))} (${t("detail.ellipsoid")})</span></div>
+    <div class="field-row"><span>${t("detail.errorM")}</span><span>${m(recordField(r,"error.m"))}</span></div>
+    <div class="field-row"><span>${t("detail.posSource")}</span><span>${escapeHTML(recordField(r,"positionSource"))}</span></div>
+    <label for="detailNotes">${t("detail.notesLabel")}</label>
     <textarea id="detailNotes">${escapeHTML(r.notes||"")}</textarea>
-    <button id="saveNotesBtn" class="button nav-action-btn full" style="margin-top:10px">save notes</button>
-    <button id="deleteRecordBtn" class="button danger-btn full" style="margin-top:12px">delete record</button>
+    <button id="saveNotesBtn" class="button nav-action-btn full" style="margin-top:10px">${t("detail.saveNotes")}</button>
+    <button id="deleteRecordBtn" class="button danger-btn full" style="margin-top:12px">${t("detail.deleteRecord")}</button>
     
-    <h3 style="margin-top:20px">Photos (${currentRecordPhotos.length})</h3>
-    ${currentRecordPhotos.length?`<div class="photo-grid">${currentRecordPhotos.map((p,idx)=>`<div class="photo-thumb" data-photo-idx="${idx}" title="${escapeHTML(p["photo.file"])}"><img src="${photoSrc(p)}" alt="${escapeHTML(p["photo.file"])}"></div>`).join("")}</div>`:`<div class="empty">No photos attached.</div>`}
+    <h3 style="margin-top:20px">${t("records.photos")} (${currentRecordPhotos.length})</h3>
+    ${currentRecordPhotos.length?`<div class="photo-grid">${currentRecordPhotos.map((p,idx)=>`<div class="photo-thumb" data-photo-idx="${idx}" title="${escapeHTML(p["photo.file"])}"><img src="${photoSrc(p)}" alt="${escapeHTML(p["photo.file"])}"></div>`).join("")}</div>`:`<div class="empty">${t("detail.noPhotos")}</div>`}
   </div>`;
   el("saveNotesBtn").addEventListener("click",saveDetailNotes);
   el("deleteRecordBtn").addEventListener("click",()=>{
@@ -3494,7 +3640,7 @@ function targetError(t){const e=num(t["error.m"]??t["accuracy.m"]??t["GNSS.error
 function setupRelocateView(target){
   relocateTargetRecord=target||{...DEFAULT_RELOCATE_TARGET};
   el("relocateRecordId").textContent=relocateTargetRecord["record.id"]||"—";
-  el("relocateType").textContent=relocateTargetRecord.type||"—";
+  el("relocateType").textContent=displayRecordType(relocateTargetRecord.type);
   el("relocateNotes").textContent=relocateTargetRecord.notes||"—";
   el("relocateTargetError").textContent=formatRelocateErrorUnits(targetError(relocateTargetRecord));
   updateRelocateDisplay();
@@ -3570,7 +3716,8 @@ function updateRelocateDisplay(){
   const b=bearingDegrees(p.latitude,p.longitude,tLat,tLon);
 
   el("relocateDistance").textContent=`${metersToDisplay(d).toFixed(1)} ${unitLabel()}`;
-  el("relocateBearing").textContent=`Bearing to target: ${b.toFixed(0)}° TN`;
+  const bearingLabel = currentAppLanguage === "es" ? "rumbo al objetivo" : "Bearing to target";
+  el("relocateBearing").textContent=`${bearingLabel}: ${b.toFixed(0)}° TN`;
   el("relocateCurrentError").textContent=formatRelocateErrorUnits(p.GNSS_error_m);
 
   let rot=b,northRot=0,headingStr="acquiring...";
@@ -3583,7 +3730,10 @@ function updateRelocateDisplay(){
   setPointerAngle(rot);
   setNorthAngle(northRot);
 
-  let msg = `current heading (top of phone): ${headingStr}<br>Pointer points directly to target.`;
+  const curHeadLabel = t("relocate.currentHeading");
+  const topPhoneLabel = t("relocate.topOfPhone");
+  const ptrInstruct = t("relocate.pointerInstruction");
+  let msg = `${curHeadLabel} (${topPhoneLabel}): ${headingStr}<br>${ptrInstruct}.`;
   if(headingDemo) msg = `[DEMO HEADING: ${magneticHeading.toFixed(0)}°]<br>` + msg;
   if(p.positionSource!==SRC_REAL) msg += "<br>(Position is simulated demo)";
   else if(!fixIsFresh(p)) msg += "<br>(GNSS fix is stale)";
@@ -3773,13 +3923,27 @@ function updateMapUserLocation(){
   }
 }
 
+
+function updateMapRecordsCount(){
+  const projRecords = getRecords().filter(r => r.project === currentProject);
+  const pill = el("mapRecordCount");
+  if(pill){
+    const count = projRecords.length;
+    if(currentAppLanguage === "es"){
+      pill.textContent = `${count} ${count === 1 ? "registro" : "registros"}`;
+    } else {
+      pill.textContent = `${count} record${count === 1 ? "" : "s"}`;
+    }
+  }
+}
+
 function refreshMapMarkers(){
   if(!mapInstance || typeof maplibregl === "undefined") return;
   mapMarkers.forEach(m => m.remove());
   mapMarkers = [];
 
   const projRecords = getRecords().filter(r => r.project === currentProject);
-  el("mapStatusPill").textContent = `${projRecords.length} record${projRecords.length===1?"":"s"}`;
+  updateMapRecordsCount();
 
   projRecords.forEach(r => {
     const lat = num(r.latitude);
@@ -3792,10 +3956,10 @@ function refreshMapMarkers(){
     markerEl.innerHTML = SYMBOL_SVGS_LC[typeKey] || SYMBOL_SVGS_LC.other;
 
     const popupHTML = `
-      <div class="map-popup-title">${escapeHTML(r.type || "Artifact")}</div>
+      <div class="map-popup-title">${escapeHTML(displayRecordType(r.type))}</div>
       <div class="map-popup-meta">ID: ${escapeHTML(r["record.id"])}</div>
       <div class="map-popup-meta">Time: ${escapeHTML(getRecordLocalDisplayTime(r))}</div>
-      <button class="map-popup-btn" onclick="window.openDetailFromMap('${escapeHTML(r["record.id"])}')">view record</button>
+      <button class="map-popup-btn" onclick="window.openDetailFromMap('${escapeHTML(r["record.id"])}')">${t("map.popupView")}</button>
     `;
 
     const popup = new maplibregl.Popup({offset: 14, closeButton: false})
@@ -3865,7 +4029,7 @@ async function buildNativePointZipBlob(){
   const manifest = {
     format: "point-zip-bundle",
     app: "Point",
-    version: "V1y",
+    version: "V1z",
     exportedAtUTC: new Date().toISOString(),
     project: currentProject,
     metadata: metadata,

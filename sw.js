@@ -1,10 +1,10 @@
-/* Point V1y service worker — cache-first / stale-while-revalidate.
+/* Point V1z service worker — cache-first / stale-while-revalidate.
  * Tiles are cached only when requested: no bulk downloading or prefetching.
  * Cached maps remain usable while offline, subject to browser storage eviction.
  * Deploy next to index.html over HTTPS (or localhost).
  */
 'use strict';
-const APP_CACHE = 'point-app-v1y';
+const APP_CACHE = 'point-app-v1z-r2';
 // Stable provider caches survive app-shell version updates.
 const TOPO_CACHE = 'point-tiles-opentopo-v1';
 const ESRI_CACHE = 'point-tiles-esri-v1';
