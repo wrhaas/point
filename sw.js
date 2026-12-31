@@ -1,10 +1,10 @@
-/* Point V1xEn service worker — cache-first / stale-while-revalidate.
+/* Point V1y service worker — cache-first / stale-while-revalidate.
  * Tiles are cached only when requested: no bulk downloading or prefetching.
  * Cached maps remain usable while offline, subject to browser storage eviction.
  * Deploy next to index.html over HTTPS (or localhost).
  */
 'use strict';
-const APP_CACHE = 'point-app-v1xen';
+const APP_CACHE = 'point-app-v1y';
 // Stable provider caches survive app-shell version updates.
 const TOPO_CACHE = 'point-tiles-opentopo-v1';
 const ESRI_CACHE = 'point-tiles-esri-v1';
@@ -13,7 +13,7 @@ const ROOT = self.registration.scope;
 const local = path => new URL(path, ROOT).href;
 const SHELL = [
   'index.html', 'manifest.webmanifest', 'jszip.min.js',
-  'WMPcompass.png', 'fal_logo.png',
+  'WMPcompass.png', 'fal_logo.png', 'UWabbreviated_V_Anthropology_gold.png',
   'mapLibre/maplibre-gl.mjs', 'mapLibre/maplibre-gl.css',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'
 ].map(local);
@@ -65,17 +65,13 @@ function saveTile(target, response) {
 }
 
 function tileFetch(event, target) {
-  // Begin the cache lookup and network refresh concurrently. A cache hit is
-  // returned immediately, without waiting for the network or a cache write.
   const cached = caches.open(target.cache).then(c => c.match(target.key)).catch(() => undefined);
   const network = fetch(event.request).catch(() => null);
   const saved = network.then(async response => {
-    // Opaque no-CORS images have status 0; Cache.put supports these responses.
     if (response && (response.ok || response.type === 'opaque')) {
       await saveTile(target, response.clone());
     }
   });
-  // Keep background refresh AND writes alive after returning a cached response.
   event.waitUntil(saved);
   event.respondWith((async () => {
     const hit = await cached;
@@ -92,7 +88,6 @@ self.addEventListener('fetch', event => {
   const target = tileTarget(url);
   if (target) { tileFetch(event, target); return; }
 
-  // Do not intercept unrelated cross-origin APIs or arbitrary local resources.
   const key = request.mode === 'navigate' &&
     (url.pathname === new URL(ROOT).pathname || url.pathname === new URL(local('index.html')).pathname)
       ? local('index.html') : url.href;

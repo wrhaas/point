@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1xEn PWA</title>
+<title>Point V1y PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -102,6 +102,20 @@ button{cursor:pointer;text-transform:lowercase}
 .photo-thumb:hover{border-color:var(--ochre)}
 .photo-thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 
+
+.map-status-top-left{top:12px;left:12px;bottom:auto}
+.lab-footer-row{display:flex;justify-content:center;align-items:flex-start;gap:24px;width:100%;max-width:380px;margin:0 auto}
+.lab-footer-col{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.uw-logo{max-width:110px;height:auto}
+.about-desc{color:var(--text);font-size:15px;line-height:1.6;margin:0 0 12px}
+.inline-link{color:var(--ochre);text-decoration:underline;font-weight:700}
+.inline-link:hover{color:#f5c270}
+.lightbox-zoom-bar{display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:8px}
+.lightbox-zoom-btn{background:#2a2014;color:var(--ochre);border:1px solid rgba(229,168,74,.4);border-radius:10px;padding:6px 14px;font-weight:900;font-size:14px}
+.lightbox-zoom-btn:active{background:#352a1b}
+.lightbox-share-btn{background:#2a2014;color:var(--green);border:1px solid rgba(57,217,138,.4);border-radius:10px;padding:6px 14px;font-weight:900;font-size:14px}
+.lightbox-share-btn:active{background:#163d27}
+
 /* Lightbox & Photo Viewer */
 .lightbox-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;flex-direction:column;align-items:center;justify-content:space-between;padding:16px;touch-action:pan-y}
 .lightbox-modal.active{display:flex}
@@ -188,7 +202,7 @@ button{cursor:pointer;text-transform:lowercase}
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1xEn PWA</span>
+      <span id="versionBadge" class="pill neutral">V1y PWA</span>
     </div>
   </div>
   <div class="card">
@@ -209,17 +223,28 @@ button{cursor:pointer;text-transform:lowercase}
       <ul>
         <li><strong>Airplane mode</strong> to maximize battery life.</li>
         <li>Keep <strong>screen unlocked</strong> and <strong>Point visible</strong> for tracking.</li>
-        <li><strong>Enable background tracking</strong> in settings if needed.</li>
+        <li>Enable <strong>background tracking</strong> in settings if needed.</li>
         <li><strong>Export</strong> and <strong>download</strong> regularly.</li>
         <li>Select a project and username to start survey.</li>
       </ul>
     </div>
     <footer class="lab-footer">
-      <a href="https://www.foragerarchaeology.org" target="_blank" rel="noopener noreferrer" class="lab-logo-link">
-        <img src="fal_logo.png" alt="Forager Archaeology Lab Logo" class="lab-logo">
-      </a>
-      <div class="lab-name">Forager Archaeology Lab</div>
-      <a href="https://www.foragerarchaeology.org" target="_blank" rel="noopener noreferrer" class="lab-link">www.foragerarchaeology.org</a>
+      <div class="lab-footer-row">
+        <div class="lab-footer-col">
+          <a href="https://www.foragerarchaeology.org/" target="_blank" rel="noopener noreferrer" class="lab-logo-link" title="Forager Archaeology Lab">
+            <img src="fal_logo.png" alt="Forager Archaeology Lab Logo" class="lab-logo">
+          </a>
+          <div class="lab-name"><a href="https://www.foragerarchaeology.org/" target="_blank" rel="noopener noreferrer" class="lab-link" data-i18n="home.falName">Forager Archaeology Lab</a></div>
+          <a href="https://www.foragerarchaeology.org/" target="_blank" rel="noopener noreferrer" class="lab-link">www.foragerarchaeology.org</a>
+        </div>
+        <div class="lab-footer-col">
+          <a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="lab-logo-link" title="University of Wyoming Department of Anthropology">
+            <img src="UWabbreviated_V_Anthropology_gold.png" alt="University of Wyoming Department of Anthropology Logo" class="lab-logo uw-logo">
+          </a>
+          <div class="lab-name"><a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="lab-link" data-i18n="home.uwName">UW Anthropology</a></div>
+          <a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="lab-link">uwyo.edu/anthropology</a>
+        </div>
+      </div>
     </footer>
   </div>
 </section>
@@ -312,12 +337,14 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
   <div id="mapContainerWrapper">
     <div id="mapView"></div>
+    <div id="mapStatusPill" class="map-status-pill map-status-top-left">0 records</div>
     <div class="map-controls-overlay">
-      <button id="mapBasemapToggleBtn" class="map-ctrl-btn">Satellite</button>
-      <button id="mapTracksToggleBtn" class="map-ctrl-btn">Tracks Off</button>
-      <button id="mapCenterUserBtn" class="map-ctrl-btn">Center ⌖</button>
+      <button id="mapBasemapToggleBtn" class="map-ctrl-btn" data-i18n="map.satellite">Satellite</button>
+      <button id="mapTracksToggleBtn" class="map-ctrl-btn" data-i18n="map.tracksOff">Tracks Off</button>
+      <button id="mapCustomDataBtn" class="map-ctrl-btn">+/- data</button>
+      <button id="mapCenterUserBtn" class="map-ctrl-btn" data-i18n="map.center">Center ⌖</button>
     </div>
-    <div id="mapStatusPill" class="map-status-pill">0 records</div>
+    <input id="mapCustomDataFileInput" type="file" accept=".geojson,.json,.shp,.zip,application/json,application/geo+json,application/zip" style="display:none">
   </div>
 </section>
 
@@ -437,17 +464,22 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="topbar-actions"></div>
   </div>
   <div class="card">
-    <label for="positionFormatSelect">Position Format</label>
+    <label for="languageSelect" data-i18n="settings.language">Language / Idioma</label>
+    <select id="languageSelect">
+      <option value="en">English</option>
+      <option value="es">Español</option>
+    </select>
+    <label for="positionFormatSelect" data-i18n="settings.posFormat">Position Format</label>
     <select id="positionFormatSelect">
-      <option value="utm">UTM grid</option>
-      <option value="polar">Polar grid (lat, lon)</option>
+      <option value="utm" data-i18n="settings.utm">UTM grid</option>
+      <option value="polar" data-i18n="settings.polar">Polar grid (lat, lon)</option>
     </select>
-    <label for="unitsSelect">Display Units</label>
+    <label for="unitsSelect" data-i18n="settings.units">Display Units</label>
     <select id="unitsSelect">
-      <option value="meters">Meters</option>
-      <option value="feet">Feet</option>
+      <option value="meters" data-i18n="settings.meters">Meters</option>
+      <option value="feet" data-i18n="settings.feet">Feet</option>
     </select>
-    <button id="saveSettingsBtn" class="button nav-action-btn full" style="margin-top:14px">save settings</button>
+    <button id="saveSettingsBtn" class="button nav-action-btn full" style="margin-top:14px" data-i18n="settings.save">save settings</button>
   </div>
 
   <div class="card">
@@ -457,6 +489,43 @@ button{cursor:pointer;text-transform:lowercase}
       <button id="bgTrackingInfoBtn" class="button nav-action-btn full">background tracking info</button>
     </div>
     <input id="gnssLogFileInput" type="file" accept=".txt,.csv,text/plain,text/csv" style="display:none">
+  </div>
+</section>
+
+<!-- About Page -->
+<section id="aboutPage" class="page">
+  <div class="topbar">
+    <div class="brand-block">
+      <img src="WMPcompass.png" alt="point logo" class="page-logo">
+      <div class="page-title-block">
+        <h1 style="font-size:38px" data-i18n="about.title">About</h1>
+        <div class="subtitle global-page-subtitle" id="aboutSubtitle">project: —<br>user: —</div>
+      </div>
+    </div>
+    <div class="topbar-actions"></div>
+  </div>
+  <div class="card">
+    <p class="about-desc" data-i18n="about.desc">
+      Point is an open archaeology, siteless survey app for efficient field analysis. Point is brought to you by the <a href="https://www.foragerarchaeology.org/" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="about.falLink">Forager Archaeology Lab</a> at the <a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="about.uwLink">University of Wyoming Department of Anthropology</a>.
+    </p>
+    <footer class="lab-footer" style="margin-top:20px;padding-top:16px;">
+      <div class="lab-footer-row">
+        <div class="lab-footer-col">
+          <a href="https://www.foragerarchaeology.org/" target="_blank" rel="noopener noreferrer" class="lab-logo-link" title="Forager Archaeology Lab">
+            <img src="fal_logo.png" alt="Forager Archaeology Lab Logo" class="lab-logo">
+          </a>
+          <div class="lab-name"><a href="https://www.foragerarchaeology.org/" target="_blank" rel="noopener noreferrer" class="lab-link" data-i18n="home.falName">Forager Archaeology Lab</a></div>
+          <a href="https://www.foragerarchaeology.org/" target="_blank" rel="noopener noreferrer" class="lab-link">www.foragerarchaeology.org</a>
+        </div>
+        <div class="lab-footer-col">
+          <a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="lab-logo-link" title="University of Wyoming Department of Anthropology">
+            <img src="UWabbreviated_V_Anthropology_gold.png" alt="University of Wyoming Department of Anthropology Logo" class="lab-logo uw-logo">
+          </a>
+          <div class="lab-name"><a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="lab-link" data-i18n="home.uwName">UW Anthropology</a></div>
+          <a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="lab-link">uwyo.edu/anthropology</a>
+        </div>
+      </div>
+    </footer>
   </div>
 </section>
 
@@ -507,7 +576,11 @@ button{cursor:pointer;text-transform:lowercase}
     </button>
     <button class="bottom-nav-btn" data-nav="settings" title="Settings" aria-label="Settings">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      <span>settings</span>
+      <span data-i18n="nav.settings">settings</span>
+    </button>
+    <button class="bottom-nav-btn" data-nav="about" title="About" aria-label="About">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span data-i18n="nav.about">about</span>
     </button>
   </div>
 </nav>
@@ -583,18 +656,48 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
 </div>
 
-<!-- Lightbox Modal for Photo Swipe & Full-view -->
+<!-- Lightbox Modal for Photo Swipe & Full-view with Zoom & Share -->
 <div id="lightboxModal" class="lightbox-modal">
   <div class="lightbox-header">
     <span id="lightboxCounter">1 / 1</span>
-    <button id="lightboxCloseBtn" class="lightbox-close-btn">close ✕</button>
+    <button id="lightboxCloseBtn" class="lightbox-close-btn" data-i18n="lightbox.close">close ✕</button>
   </div>
   <div id="lightboxStage" class="lightbox-stage">
     <img id="lightboxImg" class="lightbox-img" src="" alt="photo full view">
   </div>
+  <div class="lightbox-zoom-bar">
+    <button id="lightboxZoomOutBtn" class="lightbox-zoom-btn" title="Zoom out">🔍−</button>
+    <button id="lightboxZoomResetBtn" class="lightbox-zoom-btn" title="Reset zoom">100%</button>
+    <button id="lightboxZoomInBtn" class="lightbox-zoom-btn" title="Zoom in">🔍+</button>
+    <button id="lightboxShareBtn" class="lightbox-share-btn" title="Share photo" data-i18n="lightbox.share">share ➦</button>
+  </div>
   <div class="lightbox-nav">
-    <button id="lightboxPrevBtn" class="lightbox-btn">◀ prev</button>
-    <button id="lightboxNextBtn" class="lightbox-btn">next ▶</button>
+    <button id="lightboxPrevBtn" class="lightbox-btn" data-i18n="lightbox.prev">◀ prev</button>
+    <button id="lightboxNextBtn" class="lightbox-btn" data-i18n="lightbox.next">next ▶</button>
+  </div>
+</div>
+
+<!-- Custom Map Data Action Modal (Requirement 14b) -->
+<div id="mapDataActionModal" class="modal">
+  <div class="modal-card">
+    <h2 style="margin-bottom:8px;color:var(--ochre)" data-i18n="mapData.manageTitle">Manage Map Data</h2>
+    <p class="helper" style="color:var(--text);font-size:14px;line-height:1.55" data-i18n="mapData.manageMsg">Custom map data layer is currently loaded. What would you like to do?</p>
+    <div class="button-row" style="margin-top:16px">
+      <button id="mapDataRemoveBtn" class="button danger-btn" data-i18n="mapData.remove">remove data</button>
+      <button id="mapDataReplaceBtn" class="button nav-action-btn" data-i18n="mapData.replace">add / replace</button>
+      <button id="mapDataCancelBtn" class="button nav-action-btn" data-i18n="common.cancel">cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Map Data Error Modal (Requirement 14c) -->
+<div id="mapDataErrorModal" class="modal">
+  <div class="modal-card" style="border:1px solid var(--red)">
+    <h2 style="margin-bottom:8px;color:var(--red)" data-i18n="mapData.errorTitle">Format Requirement Error</h2>
+    <p class="helper" style="color:var(--text);font-size:14px;line-height:1.55" data-i18n="mapData.errorMsg">Your file does not meet current format requirements. Your file must be in geojson or shapefile format and must reference either WGS84 geodetic or WGS84 UTM coordinate reference systems.</p>
+    <div class="button-row" style="margin-top:16px">
+      <button id="closeMapDataErrorBtn" class="button full" data-i18n="common.close">close</button>
+    </div>
   </div>
 </div>
 
@@ -653,7 +756,7 @@ button{cursor:pointer;text-transform:lowercase}
   }
 </script>
 <script>
-/* Point V1xEn PWA application logic */
+/* Point V1y PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -704,13 +807,13 @@ let declinationCalculationStarted = false;
 
 /* MapLibre State, Basemap Definitions & Survey Tracks Toggle */
 let mapInstance = null;
-let mapCurrentStyle = "hiking"; // "hiking" | "satellite"
+let mapCurrentStyle = "topo"; // "topo" | "satellite"
 let mapMarkers = [];
 let userLocationMarker = null;
 let showSurveyTracksOnMap = false;
 
 const BASEMAP_STYLES = {
-  hiking: {
+  topo: {
     version: 8,
     sources: {
       "opentopo": {
@@ -792,10 +895,11 @@ const pages = {
   detail: document.getElementById("detailPage"),
   map: document.getElementById("mapPage"),
   relocate: document.getElementById("relocatePage"),
-  settings: document.getElementById("settingsPage")
+  settings: document.getElementById("settingsPage"),
+  about: document.getElementById("aboutPage")
 };
 
-const PAGE_ORDER = ["home", "survey", "review", "map", "relocate", "settings"];
+const PAGE_ORDER = ["home", "survey", "review", "map", "relocate", "settings", "about"];
 
 function el(id){return document.getElementById(id)}
 
@@ -842,7 +946,7 @@ function updateGlobalSubtitles(){
   const u = currentUsername || "—";
   const textHTML = `project: ${escapeHTML(p)}<br>user: ${escapeHTML(u)}`;
   
-  ["surveySubtitle", "mapSubtitle", "reviewSubtitle", "detailSubtitle", "relocateSubtitle", "settingsSubtitle"].forEach(id=>{
+  ["surveySubtitle", "mapSubtitle", "reviewSubtitle", "detailSubtitle", "relocateSubtitle", "settingsSubtitle", "aboutSubtitle"].forEach(id=>{
     const elem = el(id);
     if(elem) elem.innerHTML = textHTML;
   });
@@ -1171,6 +1275,7 @@ function showPage(n){
       fitMapToProjectRecords(false);
       refreshMapMarkers();
       renderMapTracksLayer();
+      renderCustomDataMapLayers();
       updateMapUserLocation();
       setTimeout(()=>{ if(mapInstance) mapInstance.resize(); }, 150);
     }
@@ -1332,6 +1437,40 @@ function bindEvents(){
   });
   el("closeGnssGapsSummaryBtn").addEventListener("click", ()=>{
     el("gnssGapsSummaryModal").classList.remove("active");
+  });
+
+  
+  // Language Selector Binding (Requirement 4)
+  el("languageSelect").addEventListener("change", e => {
+    setAppLanguage(e.target.value);
+  });
+
+  // Lightbox Zoom & Share Bindings (Requirement 6 & 7)
+  el("lightboxZoomInBtn").addEventListener("click", zoomInLightbox);
+  el("lightboxZoomOutBtn").addEventListener("click", zoomOutLightbox);
+  el("lightboxZoomResetBtn").addEventListener("click", resetLightboxZoom);
+  el("lightboxShareBtn").addEventListener("click", shareCurrentLightboxPhoto);
+
+  // Map Custom Data Bindings (Requirement 14)
+  el("mapCustomDataBtn").addEventListener("click", handleCustomMapDataBtnClick);
+  el("mapCustomDataFileInput").addEventListener("change", async e => {
+    const f = e.target.files && e.target.files[0];
+    if(f) await loadCustomMapDataFile(f);
+    e.target.value = "";
+  });
+  el("mapDataRemoveBtn").addEventListener("click", () => {
+    removeCustomMapData();
+    el("mapDataActionModal").classList.remove("active");
+  });
+  el("mapDataReplaceBtn").addEventListener("click", () => {
+    el("mapDataActionModal").classList.remove("active");
+    el("mapCustomDataFileInput").click();
+  });
+  el("mapDataCancelBtn").addEventListener("click", () => {
+    el("mapDataActionModal").classList.remove("active");
+  });
+  el("closeMapDataErrorBtn").addEventListener("click", () => {
+    el("mapDataErrorModal").classList.remove("active");
   });
 
   el("bgTrackingToggleBtn").addEventListener("click", handleBgTrackingToggleClick);
@@ -1649,16 +1788,724 @@ function getDeviceMakeModel(){
   return"Generic Device";
 }
 
+
+/* =========================================================================
+   Point V1y: Internationalization (i18n) Engine & Translation Dictionaries
+   ========================================================================= */
+const I18N_STORAGE_KEY = "point.language.v4";
+
+const TRANSLATIONS = {
+  en: {
+    "app.title": "Point V1y PWA",
+    "app.subtitle": "open archaeology<br>siteless survey",
+    "home.project": "Project",
+    "home.username": "Username",
+    "home.survey": "survey",
+    "home.deleteProj": "delete project",
+    "home.exportData": "export data",
+    "home.importProj": "import project",
+    "home.checklist": "Checklist",
+    "home.falName": "Forager Archaeology Lab",
+    "home.uwName": "UW Anthropology",
+    "survey.recordsBtn": "records",
+    "survey.acquiring": "acquiring position...",
+    "map.satellite": "Satellite",
+    "map.topo": "Topo",
+    "map.tracksOff": "Tracks Off",
+    "map.tracksOn": "Tracks On",
+    "map.center": "Center ⌖",
+    "records.search": "Search",
+    "records.searchPlaceholder": "Search records...",
+    "records.type": "Type",
+    "records.allTypes": "All types",
+    "records.dateLocal": "Date (Local)",
+    "records.clearFilters": "clear filters",
+    "records.timeLocal": "Time (Local)",
+    "records.position": "Position",
+    "records.notes": "Notes",
+    "records.photos": "Photos",
+    "detail.title": "Record",
+    "detail.back": "back",
+    "detail.recordId": "Record ID",
+    "detail.type": "Type",
+    "detail.timeLocal": "Time (Local)",
+    "detail.latitude": "Latitude",
+    "detail.longitude": "Longitude",
+    "detail.utm": "UTM",
+    "detail.elevation": "Elevation",
+    "detail.errorM": "error.m",
+    "detail.posSource": "positionSource",
+    "detail.notesLabel": "Notes",
+    "detail.saveNotes": "save notes",
+    "detail.deleteRecord": "delete record",
+    "detail.noPhotos": "No photos attached.",
+    "detail.addPhoto": "add photo",
+    "detail.relocate": "relocate",
+    "relocate.title": "Relocate",
+    "relocate.ahead": "AHEAD",
+    "relocate.appOpenLat": "App open latitude",
+    "relocate.appOpenLon": "App open longitude",
+    "relocate.appOpenError": "App open GNSS error",
+    "relocate.declination": "Declination",
+    "relocate.decSource": "Declination source",
+    "settings.title": "Settings",
+    "settings.language": "Language / Idioma",
+    "settings.posFormat": "Position Format",
+    "settings.utm": "UTM grid",
+    "settings.polar": "Polar grid (lat, lon)",
+    "settings.units": "Display Units",
+    "settings.meters": "Meters",
+    "settings.feet": "Feet",
+    "settings.save": "save settings",
+    "settings.bgTracking": "background tracking",
+    "settings.updateTracks": "update tracks",
+    "settings.bgInfo": "background tracking info",
+    "about.title": "About",
+    "about.falLink": "Forager Archaeology Lab",
+    "about.uwLink": "University of Wyoming Department of Anthropology",
+    "nav.home": "home",
+    "nav.survey": "survey",
+    "nav.records": "records",
+    "nav.map": "map",
+    "nav.relocate": "relocate",
+    "nav.settings": "settings",
+    "nav.about": "about",
+    "toast.pointSaved": "point saved",
+    "toast.notesSaved": "notes saved",
+    "toast.photoAttached": "photo attached",
+    "toast.recordDeleted": "record deleted",
+    "toast.settingsSaved": "settings saved",
+    "toast.exported": "project data exported",
+    "toast.enableTrackingFirst": "Enable tracking before enabling background tracking.",
+    "toast.selectProjectUser": "Select project and username.",
+    "toast.cannotDeleteMisc": "Cannot delete 'miscellaneous' project.",
+    "toast.trackingDisabledMisc": "tracking disabled for miscellaneous project",
+    "toast.trackingOn": "tracking",
+    "toast.trackingOff": "tracking off",
+    "toast.localStorageFull": "Local storage full.",
+    "toast.speedExceeded": "Tracking stopped: speed exceeded 5 m/s",
+    "common.cancel": "cancel",
+    "common.close": "close",
+    "common.delete": "delete",
+    "common.record": "record",
+    "common.ok": "ok",
+    "lightbox.close": "close ✕",
+    "lightbox.prev": "◀ prev",
+    "lightbox.next": "next ▶",
+    "lightbox.share": "share ➦",
+    "mapData.manageTitle": "Manage Map Data",
+    "mapData.manageMsg": "Custom map data layer is currently loaded. What would you like to do?",
+    "mapData.remove": "remove data",
+    "mapData.replace": "add / replace",
+    "mapData.errorTitle": "Format Requirement Error",
+    "mapData.errorMsg": "Your file does not meet current format requirements. Your file must be in geojson or shapefile format and must reference either WGS84 geodetic or WGS84 UTM coordinate reference systems.",
+    "install.title": "📲 Install Point Locally",
+    "install.body": "For best results, install Point locally. With Point open in your browser, install as follows:",
+    "install.firefox": "<strong>Firefox</strong>: browser menu (ellipsis in top corner) &gt; Add app to Home screen",
+    "install.chrome": "<strong>Chrome</strong>: browser menu (ellipsis in top corner) &gt; Install and create shortcut",
+    "install.safari": "<strong>iPhone safari</strong>: share &gt; Add to Home Screen"
+  },
+  es: {
+    "app.title": "Point V1y PWA",
+    "app.subtitle": "arqueología abierta<br>prospección sin sitios",
+    "home.project": "Proyecto",
+    "home.username": "Usuario",
+    "home.survey": "prospección",
+    "home.deleteProj": "eliminar proyecto",
+    "home.exportData": "exportar datos",
+    "home.importProj": "importar proyecto",
+    "home.checklist": "Lista de verificación",
+    "home.falName": "Forager Archaeology Lab",
+    "home.uwName": "UW Antropología",
+    "survey.recordsBtn": "registros",
+    "survey.acquiring": "obteniendo posición...",
+    "map.satellite": "Satélite",
+    "map.topo": "Topográfico",
+    "map.tracksOff": "Recorridos ocultos",
+    "map.tracksOn": "Recorridos visibles",
+    "map.center": "Centrar ⌖",
+    "records.search": "Buscar",
+    "records.searchPlaceholder": "Buscar registros...",
+    "records.type": "Tipo",
+    "records.allTypes": "Todos los tipos",
+    "records.dateLocal": "Fecha (Local)",
+    "records.clearFilters": "borrar filtros",
+    "records.timeLocal": "Hora (Local)",
+    "records.position": "Posición",
+    "records.notes": "Notas",
+    "records.photos": "Fotos",
+    "detail.title": "Registro",
+    "detail.back": "volver",
+    "detail.recordId": "ID del registro",
+    "detail.type": "Tipo",
+    "detail.timeLocal": "Hora (Local)",
+    "detail.latitude": "Latitud",
+    "detail.longitude": "Longitud",
+    "detail.utm": "UTM",
+    "detail.elevation": "Elevación",
+    "detail.errorM": "Error (m)",
+    "detail.posSource": "Fuente de posición",
+    "detail.notesLabel": "Notas",
+    "detail.saveNotes": "guardar notas",
+    "detail.deleteRecord": "eliminar registro",
+    "detail.noPhotos": "No hay fotos adjuntas.",
+    "detail.addPhoto": "añadir foto",
+    "detail.relocate": "relocalizar",
+    "relocate.title": "Relocalizar",
+    "relocate.ahead": "AL FRENTE",
+    "relocate.appOpenLat": "Latitud al abrir la aplicación",
+    "relocate.appOpenLon": "Longitud al abrir la aplicación",
+    "relocate.appOpenError": "Error GNSS al abrir la aplicación",
+    "relocate.declination": "Declinación",
+    "relocate.decSource": "Fuente de declinación",
+    "settings.title": "Ajustes",
+    "settings.language": "Language / Idioma",
+    "settings.posFormat": "Formato de posición",
+    "settings.utm": "Coordenadas UTM",
+    "settings.polar": "Coordenadas geográficas (lat, lon)",
+    "settings.units": "Unidades de visualización",
+    "settings.meters": "Metros",
+    "settings.feet": "Pies",
+    "settings.save": "guardar ajustes",
+    "settings.bgTracking": "registro en segundo plano",
+    "settings.updateTracks": "actualizar recorridos",
+    "settings.bgInfo": "información del registro en segundo plano",
+    "about.title": "Acerca de",
+    "about.falLink": "Forager Archaeology Lab",
+    "about.uwLink": "Departamento de Antropología de la Universidad de Wyoming",
+    "nav.home": "inicio",
+    "nav.survey": "prospección",
+    "nav.records": "registros",
+    "nav.map": "mapa",
+    "nav.relocate": "relocalizar",
+    "nav.settings": "ajustes",
+    "nav.about": "acerca de",
+    "toast.pointSaved": "punto guardado",
+    "toast.notesSaved": "notas guardadas",
+    "toast.photoAttached": "foto adjuntada",
+    "toast.recordDeleted": "registro eliminado",
+    "toast.settingsSaved": "ajustes guardados",
+    "toast.exported": "datos del proyecto exportados",
+    "toast.enableTrackingFirst": "Active el registro antes de activar el registro en segundo plano.",
+    "toast.selectProjectUser": "Seleccione un proyecto y un usuario.",
+    "toast.cannotDeleteMisc": "No se puede eliminar el proyecto 'miscellaneous'.",
+    "toast.trackingDisabledMisc": "registro deshabilitado para el proyecto miscellaneous",
+    "toast.trackingOn": "registrando",
+    "toast.trackingOff": "registro desactivado",
+    "toast.localStorageFull": "Almacenamiento local lleno.",
+    "toast.speedExceeded": "Registro detenido: la velocidad superó 5 m/s",
+    "common.cancel": "cancelar",
+    "common.close": "cerrar",
+    "common.delete": "eliminar",
+    "common.record": "registrar",
+    "common.ok": "aceptar",
+    "lightbox.close": "cerrar ✕",
+    "lightbox.prev": "◀ anterior",
+    "lightbox.next": "siguiente ▶",
+    "lightbox.share": "compartir ➦",
+    "mapData.manageTitle": "Gestionar datos del mapa",
+    "mapData.manageMsg": "La capa de datos espaciales está cargada. ¿Qué desea hacer?",
+    "mapData.remove": "eliminar datos",
+    "mapData.replace": "añadir / reemplazar",
+    "mapData.errorTitle": "Error de formato de archivo",
+    "mapData.errorMsg": "Su archivo no cumple con los requisitos de formato actuales. El archivo debe estar en formato geojson o shapefile y debe hacer referencia a sistemas de coordenadas WGS84 geodésicas o WGS84 UTM.",
+    "install.title": "📲 Instalar Point en el dispositivo",
+    "install.body": "Para obtener mejores resultados, instale Point en su dispositivo. Con Point abierto en su navegador:",
+    "install.firefox": "<strong>Firefox</strong>: menú &gt; Añadir a la pantalla de inicio",
+    "install.chrome": "<strong>Chrome</strong>: menú &gt; Instalar y crear acceso directo",
+    "install.safari": "<strong>iPhone safari</strong>: compartir &gt; Añadir a la pantalla de inicio"
+  }
+};
+
+let currentAppLanguage = "en";
+
+function getCurrentLanguage(){
+  const saved = localStorage.getItem(I18N_STORAGE_KEY);
+  if(saved === "en" || saved === "es") return saved;
+  const navLang = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+  return navLang.startsWith("es") ? "es" : "en";
+}
+
+function setAppLanguage(lang){
+  if(lang !== "en" && lang !== "es") lang = "en";
+  currentAppLanguage = lang;
+  localStorage.setItem(I18N_STORAGE_KEY, lang);
+  document.documentElement.lang = lang;
+  applyLanguageToUI();
+}
+
+function t(key, params = {}){
+  const dict = TRANSLATIONS[currentAppLanguage] || TRANSLATIONS.en;
+  let str = dict[key] || TRANSLATIONS.en[key] || key;
+  for(const [k, v] of Object.entries(params)){
+    str = str.replace(new RegExp(`\\{${k}\\}`, "g"), v);
+  }
+  return str;
+}
+
+function applyLanguageToUI(){
+  document.querySelectorAll("[data-i18n]").forEach(elem => {
+    const key = elem.getAttribute("data-i18n");
+    if(key){
+      elem.innerHTML = t(key);
+    }
+  });
+
+  const langSel = el("languageSelect");
+  if(langSel && langSel.value !== currentAppLanguage){
+    langSel.value = currentAppLanguage;
+  }
+
+  const mapBaseBtn = el("mapBasemapToggleBtn");
+  if(mapBaseBtn){
+    mapBaseBtn.textContent = mapCurrentStyle === "topo" ? t("map.satellite") : t("map.topo");
+  }
+  const mapTrackBtn = el("mapTracksToggleBtn");
+  if(mapTrackBtn){
+    mapTrackBtn.textContent = showSurveyTracksOnMap ? t("map.tracksOn") : t("map.tracksOff");
+  }
+}
+
+function formatRecordPositionDisplay(r){
+  if(r["UTM.zone"] && num(r["UTM.east"]) !== null && num(r["UTM.north"]) !== null){
+    const e = Number(r["UTM.east"]).toFixed(2);
+    const n = Number(r["UTM.north"]).toFixed(2);
+    return `UTM ${r["UTM.zone"]}: ${e}m E, ${n}m N`;
+  }
+  const lat = num(r.latitude) !== null ? Number(r.latitude).toFixed(6) : (r.latitude || "—");
+  const lon = num(r.longitude) !== null ? Number(r.longitude).toFixed(6) : (r.longitude || "—");
+  return `${lat}, ${lon}`;
+}
+
+function formatDetailUTMDisplay(r){
+  if(r["UTM.zone"] && num(r["UTM.east"]) !== null && num(r["UTM.north"]) !== null){
+    const e = Number(r["UTM.east"]).toFixed(2);
+    const n = Number(r["UTM.north"]).toFixed(2);
+    return `Zone ${r["UTM.zone"]}, ${e} m E, ${n} m N`;
+  }
+  return "—";
+}
+
+/* Photo Lightbox Zoom and Share */
+let lightboxZoomScale = 1.0;
+
+function updateLightboxZoom(){
+  const img = el("lightboxImg");
+  if(img){
+    img.style.transform = `scale(${lightboxZoomScale})`;
+  }
+  const resetBtn = el("lightboxZoomResetBtn");
+  if(resetBtn){
+    resetBtn.textContent = `${Math.round(lightboxZoomScale * 100)}%`;
+  }
+}
+
+function zoomInLightbox(){
+  lightboxZoomScale = Math.min(4.0, lightboxZoomScale + 0.25);
+  updateLightboxZoom();
+}
+
+function zoomOutLightbox(){
+  lightboxZoomScale = Math.max(0.5, lightboxZoomScale - 0.25);
+  updateLightboxZoom();
+}
+
+function resetLightboxZoom(){
+  lightboxZoomScale = 1.0;
+  updateLightboxZoom();
+}
+
+async function shareCurrentLightboxPhoto(){
+  if(!currentRecordPhotos.length || currentPhotoIndex < 0 || currentPhotoIndex >= currentRecordPhotos.length) return;
+  const photo = currentRecordPhotos[currentPhotoIndex];
+  const blob = photoBlob(photo);
+  const fn = String(photo["photo.file"] || `point_photo_${currentPhotoIndex + 1}.jpg`).replace(/^photos\//, "");
+
+  if(!blob){
+    showToast("Photo data unavailable for sharing.", 2500);
+    return;
+  }
+
+  try {
+    const file = new File([blob], fn, { type: blob.type || "image/jpeg" });
+    if(navigator.canShare && navigator.canShare({ files: [file] })){
+      await navigator.share({
+        files: [file],
+        title: `Point Photo - ${selectedRecord ? selectedRecord["record.id"] : "Artifact"}`,
+        text: `Photo from Point archaeology survey record ${selectedRecord ? selectedRecord["record.id"] : ""}`
+      });
+      return;
+    }
+  } catch(err){
+    if(err.name !== "AbortError"){
+      console.warn("navigator.share with files failed, attempting fallback...", err);
+    } else {
+      return;
+    }
+  }
+
+  // Fallback: direct download
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = fn;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+  showToast("Photo downloaded", 2000);
+}
+
+/* GeoJSON Exporters */
+function buildProjectRecordsGeoJSON(){
+  const rows = getRecords().filter(r => r.project === currentProject);
+  const features = rows.map(r => {
+    const lat = num(r.latitude);
+    const lon = num(r.longitude);
+    if(lat === null || lon === null) return null;
+    return {
+      type: "Feature",
+      geometry: {
+        type: "Point",
+        coordinates: [lon, lat]
+      },
+      properties: {
+        "record.id": r["record.id"] || "",
+        "project": r.project || "",
+        "username": r.username || "",
+        "type": r.type || "",
+        "latitude": lat,
+        "longitude": lon,
+        "UTM.zone": r["UTM.zone"] || "",
+        "UTM.east": r["UTM.east"] || "",
+        "UTM.north": r["UTM.north"] || "",
+        "ellipsoidHt": recordField(r, "ellipsoidHt") ?? "NA",
+        "error.m": recordField(r, "error.m") ?? "NA",
+        "positionSource": recordField(r, "positionSource") ?? "",
+        "date.time": r["date.time"] || "",
+        "date.time.local": getRecordLocalDisplayTime(r),
+        "notes": r.notes || ""
+      }
+    };
+  }).filter(Boolean);
+
+  return JSON.stringify({
+    type: "FeatureCollection",
+    name: "records",
+    crs: {
+      type: "name",
+      properties: { name: "urn:ogc:def:crs:OGC:1.3:CRS84" }
+    },
+    features: features
+  }, null, 2);
+}
+
+function buildProjectTrackingGeoJSON(){
+  const rows = getTrackPoints().filter(p => p.project === currentProject);
+  const validPts = rows.map(p => {
+    const lat = num(p.latitude);
+    const lon = num(p.longitude);
+    if(lat === null || lon === null) return null;
+    const tMs = Date.parse(p["time.utc"] || "");
+    return {
+      lon,
+      lat,
+      timeUtc: p["time.utc"] || "",
+      tMs: Number.isFinite(tMs) ? tMs : 0,
+      ellipsoidHt: recordField(p, "ellipsoidHt") ?? "NA",
+      errorM: recordField(p, "error.m") ?? "NA",
+      positionSource: recordField(p, "positionSource") ?? ""
+    };
+  }).filter(Boolean);
+
+  const lines = [];
+  let curSegment = [];
+
+  for(let i = 0; i < validPts.length; i++){
+    const pt = validPts[i];
+    if(curSegment.length === 0){
+      curSegment.push(pt);
+      continue;
+    }
+
+    const prevPt = curSegment[curSegment.length - 1];
+    const distM = haversineDistanceMeters(prevPt.lat, prevPt.lon, pt.lat, pt.lon);
+    const dtMs = Math.abs(pt.tMs - prevPt.tMs);
+
+    if(distM > 10 || dtMs > 600000){
+      if(curSegment.length >= 2){
+        lines.push(curSegment);
+      }
+      curSegment = [pt];
+    } else {
+      curSegment.push(pt);
+    }
+  }
+  if(curSegment.length >= 2){
+    lines.push(curSegment);
+  }
+
+  const features = lines.map((seg, idx) => ({
+    type: "Feature",
+    geometry: {
+      type: "LineString",
+      coordinates: seg.map(p => [p.lon, p.lat])
+    },
+    properties: {
+      segment_index: idx + 1,
+      start_time: seg[0].timeUtc,
+      end_time: seg[seg.length - 1].timeUtc,
+      point_count: seg.length
+    }
+  }));
+
+  return JSON.stringify({
+    type: "FeatureCollection",
+    name: "tracking",
+    crs: {
+      type: "name",
+      properties: { name: "urn:ogc:def:crs:OGC:1.3:CRS84" }
+    },
+    features: features
+  }, null, 2);
+}
+
+/* Custom Vector Map Data (+/- data) with WGS84 UTM inverse conversion */
+let customMapGeoJSON = null;
+const CUSTOM_DATA_STORAGE_KEY = "point.custom_map_data.v4";
+
+function utmToLatLon(east, north, zoneNumber, isNorthernHemi = true){
+  const a = 6378137.0;
+  const f = 1 / 298.257223563;
+  const k0 = 0.9996;
+  const eSq = f * (2 - f);
+  const ePrimeSq = eSq / (1 - eSq);
+  const e1 = (1 - Math.sqrt(1 - eSq)) / (1 + Math.sqrt(1 - eSq));
+
+  const x = east - 500000.0;
+  let y = north;
+  if(!isNorthernHemi) y -= 10000000.0;
+
+  const m = y / k0;
+  const mu = m / (a * (1 - eSq / 4 - 3 * eSq * eSq / 64 - 5 * eSq * eSq * eSq / 256));
+
+  const phi1 = mu + (3 * e1 / 2 - 27 * e1**3 / 32) * Math.sin(2 * mu)
+             + (21 * e1**2 / 16 - 55 * e1**4 / 32) * Math.sin(4 * mu)
+             + (151 * e1**3 / 96) * Math.sin(6 * mu)
+             + (1097 * e1**4 / 512) * Math.sin(8 * mu);
+
+  const sinPhi1 = Math.sin(phi1);
+  const cosPhi1 = Math.cos(phi1);
+  const tanPhi1 = Math.tan(phi1);
+
+  const n1 = a / Math.sqrt(1 - eSq * sinPhi1 * sinPhi1);
+  const t1 = tanPhi1 * tanPhi1;
+  const c1 = ePrimeSq * cosPhi1 * cosPhi1;
+  const r1 = a * (1 - eSq) / Math.pow(1 - eSq * sinPhi1 * sinPhi1, 1.5);
+  const d = x / (n1 * k0);
+
+  const lat = phi1 - (n1 * tanPhi1 / r1) * (d * d / 2 - (5 + 3 * t1 + 10 * c1 - 4 * c1 * c1 - 9 * ePrimeSq) * d**4 / 24 + (61 + 90 * t1 + 298 * c1 + 45 * t1 * t1 - 252 * ePrimeSq - 3 * c1 * c1) * d**6 / 720);
+  const lon0 = degToRad((zoneNumber - 1) * 6 - 180 + 3);
+  const lon = lon0 + (d - (1 + 2 * t1 + c1) * d**3 / 6 + (5 - 2 * c1 + 28 * t1 - 3 * c1 * c1 + 8 * ePrimeSq + 24 * t1 * t1) * d**5 / 120) / cosPhi1;
+
+  return { latitude: radToDeg(lat), longitude: radToDeg(lon) };
+}
+
+function convertCoordsUtmToWgs84(coords, zoneNum, isNorth){
+  if(typeof coords[0] === "number" && typeof coords[1] === "number"){
+    const pt = utmToLatLon(coords[0], coords[1], zoneNum, isNorth);
+    return [pt.longitude, pt.latitude];
+  }
+  if(Array.isArray(coords[0])){
+    return coords.map(c => convertCoordsUtmToWgs84(c, zoneNum, isNorth));
+  }
+  return coords;
+}
+
+function transformGeoJsonUtmToWgs84(geojson, zoneNum, isNorth){
+  const clone = JSON.parse(JSON.stringify(geojson));
+  function convertGeom(geom){
+    if(!geom || !geom.coordinates) return;
+    geom.coordinates = convertCoordsUtmToWgs84(geom.coordinates, zoneNum, isNorth);
+  }
+  if(clone.type === "FeatureCollection" && Array.isArray(clone.features)){
+    clone.features.forEach(f => convertGeom(f.geometry));
+  } else if(clone.type === "Feature"){
+    convertGeom(clone.geometry);
+  } else if(clone.coordinates){
+    convertGeom(clone);
+  }
+  return clone;
+}
+
+function detectCRSAndValidate(geojsonOrText){
+  let obj = typeof geojsonOrText === "string" ? JSON.parse(geojsonOrText) : geojsonOrText;
+  let isUtm = false;
+  let zoneNum = 12;
+  let isNorth = true;
+
+  let crsName = "";
+  if(obj.crs && obj.crs.properties && obj.crs.properties.name){
+    crsName = String(obj.crs.properties.name).toLowerCase();
+  }
+
+  if(crsName.includes("utm") || crsName.includes("epsg:326") || crsName.includes("epsg:327")){
+    isUtm = true;
+    const matchZone = crsName.match(/(?:zone\s*|epsg:32[67])(\d{1,2})/i);
+    if(matchZone) zoneNum = parseInt(matchZone[1], 10);
+    isNorth = !crsName.includes("epsg:327") && !crsName.includes("south");
+  }
+
+  let sampleCoord = null;
+  function findSample(geom){
+    if(!geom || !geom.coordinates) return;
+    let c = geom.coordinates;
+    while(Array.isArray(c) && Array.isArray(c[0])) c = c[0];
+    if(Array.isArray(c) && typeof c[0] === "number") sampleCoord = c;
+  }
+
+  if(obj.type === "FeatureCollection" && Array.isArray(obj.features)){
+    for(const f of obj.features){ findSample(f.geometry); if(sampleCoord) break; }
+  } else if(obj.geometry){
+    findSample(obj.geometry);
+  }
+
+  if(!sampleCoord){
+    throw new Error("No spatial coordinates found");
+  }
+
+  if(Math.abs(sampleCoord[0]) > 180 || Math.abs(sampleCoord[1]) > 90){
+    isUtm = true;
+    obj = transformGeoJsonUtmToWgs84(obj, zoneNum, isNorth);
+  }
+
+  return obj;
+}
+
+function handleCustomMapDataBtnClick(){
+  if(customMapGeoJSON){
+    el("mapDataActionModal").classList.add("active");
+  } else {
+    el("mapCustomDataFileInput").click();
+  }
+}
+
+async function loadCustomMapDataFile(file){
+  if(!file) return;
+  const fn = file.name.toLowerCase();
+
+  try {
+    let geojsonData = null;
+
+    if(fn.endsWith(".geojson") || fn.endsWith(".json")){
+      const text = await file.text();
+      geojsonData = detectCRSAndValidate(text);
+    } else if(fn.endsWith(".zip") || fn.endsWith(".shp")){
+      showToast("Shapefile ZIP support requires GeoJSON conversion.", 3500);
+      throw new Error("Invalid shapefile archive");
+    } else {
+      throw new Error("Unsupported format");
+    }
+
+    customMapGeoJSON = geojsonData;
+    try {
+      localStorage.setItem(CUSTOM_DATA_STORAGE_KEY, JSON.stringify(customMapGeoJSON));
+    } catch(e){}
+
+    renderCustomDataMapLayers();
+    showToast("Map data layer loaded", 2500);
+  } catch(err){
+    console.warn("Custom map data format error:", err);
+    el("mapDataErrorModal").classList.add("active");
+  }
+}
+
+function removeCustomMapData(){
+  customMapGeoJSON = null;
+  localStorage.removeItem(CUSTOM_DATA_STORAGE_KEY);
+  if(mapInstance && mapInstance.isStyleLoaded()){
+    ["point-custom-data-points", "point-custom-data-lines", "point-custom-data-polygons"].forEach(id => {
+      if(mapInstance.getLayer(id)) mapInstance.removeLayer(id);
+    });
+    if(mapInstance.getSource("point-custom-data-source")){
+      mapInstance.removeSource("point-custom-data-source");
+    }
+  }
+  showToast("Map data removed", 2000);
+}
+
+function renderCustomDataMapLayers(){
+  if(!mapInstance || typeof maplibregl === "undefined") return;
+  if(!mapInstance.isStyleLoaded() || !customMapGeoJSON) return;
+
+  const sourceId = "point-custom-data-source";
+  const ptsLayerId = "point-custom-data-points";
+  const linesLayerId = "point-custom-data-lines";
+  const polysLayerId = "point-custom-data-polygons";
+
+  if(mapInstance.getSource(sourceId)){
+    mapInstance.getSource(sourceId).setData(customMapGeoJSON);
+  } else {
+    const beforeId = mapInstance.getLayer("point-survey-tracks-layer") ? "point-survey-tracks-layer" : undefined;
+
+    mapInstance.addSource(sourceId, {
+      type: "geojson",
+      data: customMapGeoJSON
+    });
+
+    mapInstance.addLayer({
+      id: polysLayerId,
+      type: "line",
+      source: sourceId,
+      filter: ["==", "$type", "Polygon"],
+      paint: {
+        "line-color": "#39d98a",
+        "line-width": 2,
+        "line-opacity": 0.95
+      }
+    }, beforeId);
+
+    mapInstance.addLayer({
+      id: linesLayerId,
+      type: "line",
+      source: sourceId,
+      filter: ["==", "$type", "LineString"],
+      paint: {
+        "line-color": "#39d98a",
+        "line-width": 2,
+        "line-opacity": 0.95
+      }
+    }, beforeId);
+
+    mapInstance.addLayer({
+      id: ptsLayerId,
+      type: "circle",
+      source: sourceId,
+      filter: ["==", "$type", "Point"],
+      paint: {
+        "circle-radius": 4,
+        "circle-color": "#39d98a",
+        "circle-opacity": 0.95
+      }
+    }, beforeId);
+  }
+}
+
 async function init(){
   await initDB();
   ensureDefaults();
+  currentAppLanguage = getCurrentLanguage();
+  document.documentElement.lang = currentAppLanguage;
+  try {
+    const savedCustom = localStorage.getItem(CUSTOM_DATA_STORAGE_KEY);
+    if(savedCustom) customMapGeoJSON = JSON.parse(savedCustom);
+  } catch(e){}
   setupRelocateView(DEFAULT_RELOCATE_TARGET);
   renderOpening();
   bindEvents();
   renderTrackingButton();
   updateGlobalSubtitles();
+  applyLanguageToUI();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1xEn PWA demo";
+    el("versionBadge").textContent="V1y PWA demo";
     startDemoHeading();
   }
   startGNSS();
@@ -1756,6 +2603,11 @@ function closeTrackingWindow(){
 
 /* Background tracking button: toggles state and opens Google GNSSlogger */
 function handleBgTrackingToggleClick(){
+  // This feature minimizes accidental updating of tracks during non-tracking periods of time.
+  if(!getBgTrackingActive() && !trackingActive){
+    showToast(t("toast.enableTrackingFirst") || "Enable tracking before enabling background tracking.", 3500);
+    return;
+  }
   setBgTrackingActive(!getBgTrackingActive());
   renderBgTrackingStatusUI();
   if(gnssIsAndroid()) openGnssLoggerAppDirect();
@@ -1792,16 +2644,8 @@ function handleUpdateTracksClick(){
     el("gnssStopWarningModal").classList.add("active");
     return;
   }
-  gnssPickPendingAt = Date.now();
-  if(gnssIsAndroid()){
-    openGnssLoggerAppDirect();
-    clearTimeout(gnssPickTimer);
-    gnssPickTimer = setTimeout(()=>{
-      if(gnssPickPendingAt && document.visibilityState === "visible") showGnssPickPrompt();
-    }, 2500);
-  } else {
-    showGnssPickPrompt();
-  }
+  // Requirement 5: Open file browser directly without launching GNSSlogger
+  el("gnssLogFileInput").click();
 }
 document.addEventListener("visibilitychange", ()=>{
   if(document.visibilityState === "visible" && gnssPickPendingAt && (Date.now()-gnssPickPendingAt) < GNSS_PICK_WINDOW_MS) showGnssPickPrompt();
@@ -2094,7 +2938,7 @@ function buildProjectMetadataText(projName){
     deviceMakeModel:getDeviceMakeModel(),
     createdAtUTC:new Date().toISOString()
   };
-  return `Point: Open archaeology siteless survey App V1xEn\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
+  return `Point: Open archaeology siteless survey App V1y\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
 }
 
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
@@ -2509,7 +3353,7 @@ async function renderReview(){
         <span class="pill neutral">${escapeHTML(r["record.id"])}</span>
       </div>
       <div class="field-row"><span>Time (Local)</span><span>${escapeHTML(localTime)}</span></div>
-      <div class="field-row"><span>Position</span><span>${escapeHTML(r["UTM.zone"]?`UTM ${r["UTM.zone"]}: ${r["UTM.east"]}m E, ${r["UTM.north"]}m N`:`${r.latitude}, ${r.longitude}`)}</span></div>
+      <div class="field-row"><span>${t("records.position")}</span><span>${escapeHTML(formatRecordPositionDisplay(r))}</span></div>
       <div class="field-row"><span>Notes</span><span>${escapeHTML(r.notes||"—")}</span></div>
       <div class="field-row"><span>Photos</span><span>${count}</span></div>
       <p class="helper" style="margin:10px 0 0">Tap to review photos and details.</p>
@@ -2541,9 +3385,9 @@ async function renderDetail(){
     <div class="field-row"><span>Record ID</span><span>${escapeHTML(r["record.id"])}</span></div>
     <div class="field-row"><span>Type</span><span>${escapeHTML(r.type||"—")}</span></div>
     <div class="field-row"><span>Time (Local)</span><span>${escapeHTML(localTime)}</span></div>
-    <div class="field-row"><span>Latitude</span><span>${escapeHTML(r.latitude)}</span></div>
-    <div class="field-row"><span>Longitude</span><span>${escapeHTML(r.longitude)}</span></div>
-    <div class="field-row"><span>UTM</span><span>Zone ${escapeHTML(r["UTM.zone"])}, ${escapeHTML(r["UTM.east"])} m E, ${escapeHTML(r["UTM.north"])} m N</span></div>
+    <div class="field-row"><span>${t("detail.latitude")}</span><span>${escapeHTML(num(r.latitude) !== null ? Number(r.latitude).toFixed(6) : (r.latitude || "—"))}</span></div>
+    <div class="field-row"><span>${t("detail.longitude")}</span><span>${escapeHTML(num(r.longitude) !== null ? Number(r.longitude).toFixed(6) : (r.longitude || "—"))}</span></div>
+    <div class="field-row"><span>${t("detail.utm")}</span><span>${escapeHTML(formatDetailUTMDisplay(r))}</span></div>
     <div class="field-row"><span>Elevation</span><span>${m(recordField(r,"ellipsoidHt"))} (ellipsoid height)</span></div>
     <div class="field-row"><span>error.m</span><span>${m(recordField(r,"error.m"))}</span></div>
     <div class="field-row"><span>positionSource</span><span>${escapeHTML(recordField(r,"positionSource"))}</span></div>
@@ -2781,6 +3625,7 @@ function initMapLibre(){
       fitMapToProjectRecords(false);
       refreshMapMarkers();
       renderMapTracksLayer();
+      renderCustomDataMapLayers();
       updateMapUserLocation();
     });
   } catch(e) {
@@ -2795,8 +3640,8 @@ function toggleMapBasemap(){
     return;
   }
   if(!mapInstance) return;
-  mapCurrentStyle = mapCurrentStyle === "hiking" ? "satellite" : "hiking";
-  el("mapBasemapToggleBtn").textContent = mapCurrentStyle === "hiking" ? "Satellite" : "Hiking";
+  mapCurrentStyle = mapCurrentStyle === "topo" ? "satellite" : "topo";
+  el("mapBasemapToggleBtn").textContent = mapCurrentStyle === "topo" ? t("map.satellite") : t("map.topo");
   mapInstance.setStyle(BASEMAP_STYLES[mapCurrentStyle]);
   mapInstance.once("style.load", ()=>{
     refreshMapMarkers();
@@ -3020,7 +3865,7 @@ async function buildNativePointZipBlob(){
   const manifest = {
     format: "point-zip-bundle",
     app: "Point",
-    version: "V1xEn",
+    version: "V1y",
     exportedAtUTC: new Date().toISOString(),
     project: currentProject,
     metadata: metadata,
@@ -3049,6 +3894,8 @@ async function exportProjectDataZip(){
   zip.file("records.csv",buildProjectRecordsCSV());
   zip.file("photos.csv",await buildProjectPhotosCSV());
   zip.file("tracking.csv",buildProjectTrackingCSV());
+  zip.file("records.geojson",buildProjectRecordsGeoJSON());
+  zip.file("tracking.geojson",buildProjectTrackingGeoJSON());
   zip.file("projectMetadata.txt",buildProjectMetadataText(currentProject));
   
   // Package native ZIP-based .point archive inside the master ZIP bundle
