@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1aa PWA</title>
+<title>Point V1ab PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -106,7 +106,7 @@ button{cursor:pointer;text-transform:lowercase}
 
 .lab-footer-row{display:flex;justify-content:center;align-items:flex-start;gap:24px;width:100%;max-width:380px;margin:0 auto}
 .lab-footer-col{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
-.uw-logo{width:auto;max-width:145px;height:68px;object-fit:contain;display:block;margin:auto}
+.uw-logo{width:auto;max-width:240px;height:120px;object-fit:contain;display:block;margin:auto}
 .uw-footer-col{display:flex;justify-content:center;align-items:center;align-self:center}
 .about-desc{color:var(--text);font-size:15px;line-height:1.6;margin:0 0 12px}
 .inline-link{color:var(--ochre);text-decoration:underline;font-weight:700}
@@ -173,9 +173,9 @@ button{cursor:pointer;text-transform:lowercase}
 .lab-footer{margin-top:24px;padding-top:18px;border-top:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
 .lab-logo-link{display:inline-block;transition:transform .15s}
 .lab-logo-link:hover{transform:scale(1.05)}
-.lab-logo{width:auto;max-width:100px;height:52px;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}
-.lab-name{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--text);text-transform:uppercase}
-.lab-link{font-size:12px;color:var(--ochre);text-decoration:none;font-family:var(--mono)}
+.lab-logo{width:auto;max-width:180px;height:96px;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}
+.lab-name{font-size:10px;font-weight:800;letter-spacing:.02em;color:var(--text);text-transform:uppercase;margin-top:2px}
+.lab-link{font-size:9.5px;color:var(--ochre);text-decoration:none;font-family:var(--mono);word-break:break-all}
 .lab-link:hover{text-decoration:underline}
 
 /* Global Bottom Navigation Bar */
@@ -192,7 +192,7 @@ button{cursor:pointer;text-transform:lowercase}
 #mapContainerWrapper .map-record-count{position:absolute;top:12px;left:12px;right:auto;bottom:auto;width:max-content;max-width:calc(100% - 130px);height:auto;z-index:10;background:rgba(13,11,8,.85);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-family:var(--mono);font-size:11px;color:var(--text);pointer-events:none}
 .type-btn-label,.map-popup-title{ text-transform:none; }
 #bgTrackingToggleBtn{ text-transform:none; }
-.uw-logo{width:auto;max-width:145px;height:68px;object-fit:contain;display:block;margin:auto}
+.uw-logo{width:auto;max-width:240px;height:120px;object-fit:contain;display:block;margin:auto}
 </style>
 </head>
 <body>
@@ -209,7 +209,7 @@ button{cursor:pointer;text-transform:lowercase}
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1aa PWA</span>
+      <span id="versionBadge" class="pill neutral">V1ab PWA</span>
     </div>
   </div>
   <div class="card">
@@ -511,7 +511,7 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
   <div class="card">
     <p class="about-desc" data-i18n="about.desc">
-      Point is an open archaeology, siteless survey app for efficient archaeological field survey. Point is brought to you by the <a href="https://www.foragerarchaeology.org/" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="about.falLink">Forager Archaeology Lab</a> at the <a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="about.uwLink">University of Wyoming Department of Anthropology</a>.
+      Point is an open archaeology, siteless survey app for efficient archaeological field survey. Point is brought to you by the <a href="https://www.foragerarchaeology.org/" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="about.falLink">Forager Archaeology Lab</a> at the <a href="https://www.uwyo.edu/anthropology/" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="about.uwLink">University of Wyoming Department of Anthropology</a>. More information about Point can be found at <a href="https://github.com/wrhaas/point" target="_blank" rel="noopener noreferrer" class="inline-link">https://github.com/wrhaas/point</a>.
     </p>
     <footer class="lab-footer" style="margin-top:20px;padding-top:16px;">
       <div class="lab-footer-row">
@@ -637,7 +637,7 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
 </div>
 
-<!-- V1aa Stop Background Tracking Warning Modal (Requirement 3c) -->
+<!-- V1ab Stop Background Tracking Warning Modal (Requirement 3c) -->
 <div id="gnssStopWarningModal" class="modal">
   <div class="modal-card" style="border:1px solid var(--ochre)">
     <h2 style="margin-bottom:8px;color:var(--ochre)">⚠️ Notice</h2>
@@ -648,7 +648,7 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
 </div>
 
-<!-- V1aa Gaps Filled Summary Modal (Requirement 3c) -->
+<!-- V1ab Gaps Filled Summary Modal (Requirement 3c) -->
 <div id="gnssGapsSummaryModal" class="modal">
   <div class="modal-card">
     <h2 style="margin-bottom:8px;color:var(--green)">Tracks Updated</h2>
@@ -759,7 +759,7 @@ button{cursor:pointer;text-transform:lowercase}
   }
 </script>
 <script>
-/* Point V1aa PWA application logic */
+/* Point V1ab PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -1431,7 +1431,7 @@ function bindEvents(){
     openRelocate(selectedRecord["record.id"]);
   });
 
-  // V1aa Background Tracking (GNSS Logger) bindings
+  // V1ab Background Tracking (GNSS Logger) bindings
   el("bgTrackingInfoBtn").addEventListener("click", ()=>el("bgTrackingInfoModal").classList.add("active"));
   el("closeBgTrackingInfoBtn").addEventListener("click", ()=>el("bgTrackingInfoModal").classList.remove("active"));
   el("gnssPickCancelBtn").addEventListener("click", ()=>{ gnssPickPendingAt=0; el("gnssPickModal").classList.remove("active"); });
@@ -1797,16 +1797,17 @@ function getDeviceMakeModel(){
 
 
 /* =========================================================================
-   Point V1aa: Internationalization (i18n) Engine & Translation Dictionaries
+   Point V1ab: Internationalization (i18n) Engine & Translation Dictionaries
    ========================================================================= */
 const I18N_STORAGE_KEY = "point.language.v4";
 
 // PTA: piedra térmicamente alterada. Stored category code remains TAR.
 // PTA: piedra térmicamente alterada. Stored category code remains TAR.
 // PTA: piedra térmicamente alterada. Stored category code remains TAR.
+// PTA: piedra térmicamente alterada. Stored category code remains TAR.
 const TRANSLATIONS = {
   "en": {
-    "app.title": "Point V1aa PWA",
+    "app.title": "Point V1ab PWA",
     "app.subtitle": "open archaeology<br>siteless survey",
     "home.project": "Project",
     "home.username": "Username",
@@ -1899,7 +1900,7 @@ const TRANSLATIONS = {
     "settings.updateTracks": "update tracks",
     "settings.bgInfo": "background tracking information",
     "about.title": "about",
-    "about.desc": "Point is an open archaeology, siteless survey app for efficient archaeological field survey. Point is brought to you by the <a href=\"https://www.foragerarchaeology.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">Forager Archaeology Lab</a> at the <a href=\"https://www.uwyo.edu/anthropology/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">University of Wyoming Department of Anthropology</a>.",
+    "about.desc": "Point is an open archaeology, siteless survey app for efficient archaeological field survey. Point is brought to you by the <a href=\"https://www.foragerarchaeology.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">Forager Archaeology Lab</a> at the <a href=\"https://www.uwyo.edu/anthropology/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">University of Wyoming Department of Anthropology</a>. More information about Point can be found at <a href=\"https://github.com/wrhaas/point\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">https://github.com/wrhaas/point</a>.",
     "about.falLink": "Forager Archaeology Lab",
     "about.uwLink": "University of Wyoming Department of Anthropology",
     "nav.home": "home",
@@ -1970,7 +1971,7 @@ const TRANSLATIONS = {
     "app.homeTitle": "Point"
   },
   "es": {
-    "app.title": "Punta V1aa PWA",
+    "app.title": "Punta V1ab PWA",
     "app.subtitle": "arqueología abierta<br>prospección sin sitios",
     "home.project": "proyecto",
     "home.username": "usuario",
@@ -2063,7 +2064,7 @@ const TRANSLATIONS = {
     "settings.updateTracks": "actualizar huellas",
     "settings.bgInfo": "información de seguimiento en segundo plano",
     "about.title": "acerca de",
-    "about.desc": "Punta es una aplicación de arqueología abierta y prospección sin sitios para una prospección arqueológica de campo eficiente. Punta es presentada por el <a href=\"https://www.foragerarchaeology.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">Forager Archaeology Lab</a> en el <a href=\"https://www.uwyo.edu/anthropology/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">University of Wyoming Department of Anthropology</a>.",
+    "about.desc": "Punta es una aplicación de arqueología abierta y prospección sin sitios para una prospección arqueológica de campo eficiente. Punta es presentada por el <a href=\"https://www.foragerarchaeology.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">Forager Archaeology Lab</a> en el <a href=\"https://www.uwyo.edu/anthropology/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">University of Wyoming Department of Anthropology</a>. Más información sobre Punta se puede encontrar en <a href=\"https://github.com/wrhaas/point\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">https://github.com/wrhaas/point</a>.",
     "about.falLink": "Forager Archaeology Lab",
     "about.uwLink": "Departamento de Antropología de la Universidad de Wyoming",
     "nav.home": "inicio",
@@ -2410,7 +2411,7 @@ function buildProjectTrackingGeoJSON(){
   }, null, 2);
 }
 
-/* Custom Vector Map Data (+/- data) with WGS84 UTM inverse conversion */
+/* Custom Vector Map Data (+/- data) with GeoJSON CRS URNs and Shapefile / PRJ (ESRI WKT) Parser */
 let customMapGeoJSON = null;
 const CUSTOM_DATA_STORAGE_KEY = "point.custom_map_data.v4";
 
@@ -2469,8 +2470,8 @@ function transformGeoJsonUtmToWgs84(geojson, zoneNum, isNorth){
     geom.coordinates = convertCoordsUtmToWgs84(geom.coordinates, zoneNum, isNorth);
   }
   if(clone.type === "FeatureCollection" && Array.isArray(clone.features)){
-    clone.features.forEach(f => convertGeom(f.geometry));
-  } else if(clone.type === "Feature"){
+    clone.features.forEach(f => { if(f && f.geometry) convertGeom(f.geometry); });
+  } else if(clone.type === "Feature" && clone.geometry){
     convertGeom(clone.geometry);
   } else if(clone.coordinates){
     convertGeom(clone);
@@ -2478,7 +2479,63 @@ function transformGeoJsonUtmToWgs84(geojson, zoneNum, isNorth){
   return clone;
 }
 
-function detectCRSAndValidate(geojsonOrText){
+/* Parse Named CRS URNs & ESRI / OGC WKT strings */
+function parseCrsInformation(crsTextOrObj){
+  let str = "";
+  if(typeof crsTextOrObj === "string"){
+    str = crsTextOrObj.toLowerCase();
+  } else if(crsTextOrObj && typeof crsTextOrObj === "object"){
+    if(crsTextOrObj.properties && crsTextOrObj.properties.name){
+      str = String(crsTextOrObj.properties.name).toLowerCase();
+    } else if(crsTextOrObj.name){
+      str = String(crsTextOrObj.name).toLowerCase();
+    }
+  }
+
+  // Check for standard WGS84 Geodetic URNs or EPSG codes
+  if(str.includes("crs84") || str.includes("4326") || str.includes("wgs_1984") && !str.includes("utm") && !str.includes("projcs")){
+    return { isGeodetic: true, isUtm: false };
+  }
+
+  // Check for UTM EPSG codes: EPSG::32601..32660 (North) or EPSG::32701..32760 (South)
+  const epsgMatch = str.match(/(?:epsg:{1,2}|epsg::?)(32[67](\d{2}))/i);
+  if(epsgMatch){
+    const fullCode = parseInt(epsgMatch[1], 10);
+    const zNum = parseInt(epsgMatch[2], 10);
+    const isN = fullCode < 32700;
+    return { isGeodetic: false, isUtm: true, zone: zNum, isNorth: isN };
+  }
+
+  // Check for WKT / URN UTM Zone names: e.g. "UTM Zone 13N", "UTM_Zone_13N", "Zone 13"
+  const utmMatch = str.match(/utm(?:_|\s+)?zone(?:_|\s+)?(\d{1,2})\s*([ns]?)/i) || str.match(/zone\s+(\d{1,2})\s*([ns]?)/i);
+  if(utmMatch){
+    const zNum = parseInt(utmMatch[1], 10);
+    const hemiChar = (utmMatch[2] || "").toLowerCase();
+    const isS = hemiChar === "s" || str.includes("south");
+    return { isGeodetic: false, isUtm: true, zone: zNum, isNorth: !isS };
+  }
+
+  // Check for ESRI WKT PROJCS / GEOGCS
+  if(str.includes("projcs") || str.includes("transverse_mercator")){
+    // Try to extract central meridian to determine UTM zone
+    const cmMatch = str.match(/central_meridian[",\s]+([-\d\.]+)/i);
+    if(cmMatch){
+      const cm = parseFloat(cmMatch[1]);
+      const calcZone = Math.floor((cm + 180) / 6) + 1;
+      const isS = str.includes("south");
+      return { isGeodetic: false, isUtm: true, zone: calcZone, isNorth: !isS };
+    }
+    return { isGeodetic: false, isUtm: true, zone: 12, isNorth: true };
+  }
+
+  if(str.includes("geogcs") || str.includes("wgs84") || str.includes("wgs 84")){
+    return { isGeodetic: true, isUtm: false };
+  }
+
+  return { isGeodetic: false, isUtm: false };
+}
+
+function detectCRSAndValidate(geojsonOrText, optionalPrjText = ""){
   let obj = typeof geojsonOrText === "string" ? JSON.parse(geojsonOrText) : geojsonOrText;
   if(!obj || typeof obj !== "object") throw new Error("Invalid GeoJSON object");
 
@@ -2492,20 +2549,12 @@ function detectCRSAndValidate(geojsonOrText){
     throw new Error("GeoJSON must be a FeatureCollection or Feature");
   }
 
-  let isUtm = false;
-  let zoneNum = 12;
-  let isNorth = true;
-
-  let crsName = "";
-  if(obj.crs && obj.crs.properties && obj.crs.properties.name){
-    crsName = String(obj.crs.properties.name).toLowerCase();
-  }
-
-  if(crsName.includes("utm") || crsName.includes("epsg:326") || crsName.includes("epsg:327") || crsName.includes("epsg::326") || crsName.includes("epsg::327")){
-    isUtm = true;
-    const matchZone = crsName.match(/(?:zone\s*|epsg:{1,2}32[67])(\d{1,2})/i);
-    if(matchZone) zoneNum = parseInt(matchZone[1], 10);
-    isNorth = !crsName.includes("epsg:327") && !crsName.includes("epsg::327") && !crsName.includes("south");
+  let crsInfo = { isGeodetic: false, isUtm: false, zone: 12, isNorth: true };
+  
+  if(optionalPrjText){
+    crsInfo = parseCrsInformation(optionalPrjText);
+  } else if(obj.crs){
+    crsInfo = parseCrsInformation(obj.crs);
   }
 
   let sampleCoord = null;
@@ -2529,11 +2578,97 @@ function detectCRSAndValidate(geojsonOrText){
     throw new Error("No spatial coordinates found in GeoJSON features");
   }
 
-  if(Math.abs(sampleCoord[0]) > 180 || Math.abs(sampleCoord[1]) > 90 || isUtm){
-    obj = transformGeoJsonUtmToWgs84(obj, zoneNum, isNorth);
+  const isOutOfLatLonBounds = Math.abs(sampleCoord[0]) > 180 || Math.abs(sampleCoord[1]) > 90;
+
+  if(isOutOfLatLonBounds || crsInfo.isUtm){
+    const zone = crsInfo.zone || 12;
+    const isNorth = crsInfo.isNorth !== undefined ? crsInfo.isNorth : true;
+    obj = transformGeoJsonUtmToWgs84(obj, zone, isNorth);
   }
 
   return obj;
+}
+
+/* Binary Shapefile (.shp) Parser with pure JS */
+function parseShapefileBuffer(buffer){
+  const view = new DataView(buffer);
+  const fileCode = view.getInt32(0, false); // Big endian 9994
+  if(fileCode !== 9994){
+    throw new Error("Invalid Shapefile header code (expected 9994)");
+  }
+  const shapeType = view.getInt32(32, true); // Little endian
+
+  const features = [];
+  let offset = 100; // Header length is 100 bytes
+  const totalLength = buffer.byteLength;
+
+  while(offset < totalLength - 8){
+    const recordNumber = view.getInt32(offset, false);
+    const contentLengthWords = view.getInt32(offset + 4, false);
+    const recordBytes = contentLengthWords * 2;
+    const recOffset = offset + 8;
+
+    if(recOffset >= totalLength) break;
+
+    const recShapeType = view.getInt32(recOffset, true);
+
+    if(recShapeType === 1 || recShapeType === 11 || recShapeType === 21){ // Point, PointZ, PointM
+      const x = view.getFloat64(recOffset + 4, true);
+      const y = view.getFloat64(recOffset + 12, true);
+      features.push({
+        type: "Feature",
+        properties: { id: recordNumber },
+        geometry: { type: "Point", coordinates: [x, y] }
+      });
+    } else if(recShapeType === 3 || recShapeType === 13 || recShapeType === 23 || recShapeType === 5 || recShapeType === 15 || recShapeType === 25){
+      // PolyLine (3) or Polygon (5)
+      const isPolygon = (recShapeType === 5 || recShapeType === 15 || recShapeType === 25);
+      const numParts = view.getInt32(recOffset + 36, true);
+      const numPoints = view.getInt32(recOffset + 40, true);
+
+      const parts = [];
+      for(let p = 0; p < numParts; p++){
+        parts.push(view.getInt32(recOffset + 44 + p * 4, true));
+      }
+
+      const pointsStart = recOffset + 44 + numParts * 4;
+      const allPoints = [];
+      for(let i = 0; i < numPoints; i++){
+        const px = view.getFloat64(pointsStart + i * 16, true);
+        const py = view.getFloat64(pointsStart + i * 16 + 8, true);
+        allPoints.push([px, py]);
+      }
+
+      const rings = [];
+      for(let p = 0; p < numParts; p++){
+        const start = parts[p];
+        const end = (p < numParts - 1) ? parts[p + 1] : numPoints;
+        const ring = allPoints.slice(start, end);
+        if(ring.length > 0) rings.push(ring);
+      }
+
+      if(isPolygon){
+        features.push({
+          type: "Feature",
+          properties: { id: recordNumber },
+          geometry: { type: rings.length > 1 ? "Polygon" : "Polygon", coordinates: rings }
+        });
+      } else {
+        features.push({
+          type: "Feature",
+          properties: { id: recordNumber },
+          geometry: { type: rings.length > 1 ? "MultiLineString" : "LineString", coordinates: rings.length > 1 ? rings : (rings[0] || []) }
+        });
+      }
+    }
+
+    offset += 8 + recordBytes;
+  }
+
+  return {
+    type: "FeatureCollection",
+    features: features
+  };
 }
 
 function handleCustomMapDataBtnClick(){
@@ -2553,9 +2688,29 @@ async function loadCustomMapDataFile(file){
     if(fn.endsWith(".geojson") || fn.endsWith(".json")){
       const text = await file.text();
       geojsonData = detectCRSAndValidate(text);
-    } else if(fn.endsWith(".zip") || fn.endsWith(".shp")){
-      showToast("Shapefile ZIP support requires GeoJSON conversion.", 3500);
-      throw new Error("Invalid shapefile archive");
+    } else if(fn.endsWith(".zip")){
+      if(typeof JSZip === "undefined"){
+        throw new Error("JSZip required to parse shapefile zip");
+      }
+      const zip = await JSZip.loadAsync(file);
+      const shpFile = Object.keys(zip.files).find(k => k.toLowerCase().endsWith(".shp") && !k.startsWith("__MACOSX"));
+      if(!shpFile){
+        throw new Error("ZIP does not contain a .shp file");
+      }
+      const shpBuffer = await zip.file(shpFile).async("arraybuffer");
+      const parsedGeo = parseShapefileBuffer(shpBuffer);
+
+      const prjFile = Object.keys(zip.files).find(k => k.toLowerCase().endsWith(".prj") && !k.startsWith("__MACOSX"));
+      let prjText = "";
+      if(prjFile){
+        prjText = await zip.file(prjFile).async("string");
+      }
+
+      geojsonData = detectCRSAndValidate(parsedGeo, prjText);
+    } else if(fn.endsWith(".shp")){
+      const buffer = await file.arrayBuffer();
+      const parsedGeo = parseShapefileBuffer(buffer);
+      geojsonData = detectCRSAndValidate(parsedGeo);
     } else {
       throw new Error("Unsupported format");
     }
@@ -2672,7 +2827,7 @@ async function init(){
   updateGlobalSubtitles();
   applyLanguageToUI();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1aa PWA demo";
+    el("versionBadge").textContent="V1ab PWA demo";
     startDemoHeading();
   }
   startGNSS();
@@ -2689,7 +2844,7 @@ if("serviceWorker" in navigator){
   });
 }
 
-/* V1aa Background Tracking & Speed Filter Logic
+/* V1ab Background Tracking & Speed Filter Logic
    - Maximum allowed survey tracking speed: 5.0 m/s (accounting for position error).
    - If Point's speed exceeds 5.0 m/s, Point's tracking stops automatically (Requirement 4).
    - Background tracking via Google GNSS Logger (Android):
@@ -3107,7 +3262,7 @@ function buildProjectMetadataText(projName){
     deviceMakeModel:getDeviceMakeModel(),
     createdAtUTC:new Date().toISOString()
   };
-  return `Point: Open archaeology siteless survey App V1aa\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
+  return `Point: Open archaeology siteless survey App V1ab\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
 }
 
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
@@ -3828,7 +3983,11 @@ function toggleMapTracks(){
   showSurveyTracksOnMap = !showSurveyTracksOnMap;
   const btn = el("mapTracksToggleBtn");
   if(btn){
-    btn.textContent = showSurveyTracksOnMap ? "Tracks On" : "Tracks Off";
+    if(currentAppLanguage === "es"){
+      btn.textContent = showSurveyTracksOnMap ? "huellas" : "no huellas";
+    } else {
+      btn.textContent = showSurveyTracksOnMap ? "tracks on" : "tracks off";
+    }
     btn.classList.toggle("active", showSurveyTracksOnMap);
   }
   renderMapTracksLayer();
@@ -4055,7 +4214,7 @@ async function buildNativePointZipBlob(){
   const manifest = {
     format: "point-zip-bundle",
     app: "Point",
-    version: "V1aa",
+    version: "V1ab",
     exportedAtUTC: new Date().toISOString(),
     project: currentProject,
     metadata: metadata,
