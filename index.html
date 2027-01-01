@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1z PWA</title>
+<title>Point V1aa PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -106,7 +106,7 @@ button{cursor:pointer;text-transform:lowercase}
 
 .lab-footer-row{display:flex;justify-content:center;align-items:flex-start;gap:24px;width:100%;max-width:380px;margin:0 auto}
 .lab-footer-col{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
-.uw-logo{max-width:125px;height:auto;margin:auto 0}
+.uw-logo{width:auto;max-width:145px;height:68px;object-fit:contain;display:block;margin:auto}
 .uw-footer-col{display:flex;justify-content:center;align-items:center;align-self:center}
 .about-desc{color:var(--text);font-size:15px;line-height:1.6;margin:0 0 12px}
 .inline-link{color:var(--ochre);text-decoration:underline;font-weight:700}
@@ -170,10 +170,10 @@ button{cursor:pointer;text-transform:lowercase}
 @keyframes trackingBlink{0%,100%{opacity:1}50%{opacity:.35}}
 .sticky-bottom-bar{position:fixed;bottom:64px;left:0;right:0;background:rgba(17,16,13,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px;z-index:90;display:flex;justify-content:center}
 .shell-inner{width:min(480px,100%)}
-.lab-footer{margin-top:28px;padding-top:18px;border-top:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.lab-footer{margin-top:24px;padding-top:18px;border-top:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
 .lab-logo-link{display:inline-block;transition:transform .15s}
 .lab-logo-link:hover{transform:scale(1.05)}
-.lab-logo{width:54px;height:auto;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}
+.lab-logo{width:auto;max-width:100px;height:52px;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}
 .lab-name{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--text);text-transform:uppercase}
 .lab-link{font-size:12px;color:var(--ochre);text-decoration:none;font-family:var(--mono)}
 .lab-link:hover{text-decoration:underline}
@@ -192,7 +192,7 @@ button{cursor:pointer;text-transform:lowercase}
 #mapContainerWrapper .map-record-count{position:absolute;top:12px;left:12px;right:auto;bottom:auto;width:max-content;max-width:calc(100% - 130px);height:auto;z-index:10;background:rgba(13,11,8,.85);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-family:var(--mono);font-size:11px;color:var(--text);pointer-events:none}
 .type-btn-label,.map-popup-title{ text-transform:none; }
 #bgTrackingToggleBtn{ text-transform:none; }
-.uw-logo{width:100%;max-width:125px;height:auto;object-fit:contain}
+.uw-logo{width:auto;max-width:145px;height:68px;object-fit:contain;display:block;margin:auto}
 </style>
 </head>
 <body>
@@ -204,12 +204,12 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="brand-block">
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
-        <h1>Point</h1>
+        <h1 data-i18n="app.homeTitle">Point</h1>
         <div class="subtitle" data-i18n="app.subtitle">open archaeology<br>siteless survey</div>
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1z PWA</span>
+      <span id="versionBadge" class="pill neutral">V1aa PWA</span>
     </div>
   </div>
   <div class="card">
@@ -260,7 +260,7 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="brand-block">
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
-        <h1 data-i18n="nav.survey">Survey</h1>
+        <h1 data-i18n="nav.survey">survey</h1>
         <div class="subtitle global-page-subtitle" id="surveySubtitle">project: —<br>user: —</div>
       </div>
     </div>
@@ -334,7 +334,7 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="brand-block">
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
-        <h1 style="font-size:38px" data-i18n="nav.map">Map</h1>
+        <h1 style="font-size:38px" data-i18n="nav.map">map</h1>
         <div class="subtitle global-page-subtitle" id="mapSubtitle">project: —<br>user: —</div>
       </div>
     </div>
@@ -344,10 +344,10 @@ button{cursor:pointer;text-transform:lowercase}
     <div id="mapView"></div>
     <div id="mapRecordCount" class="map-record-count" role="status" aria-live="polite">0 records</div>
     <div class="map-controls-overlay">
-      <button id="mapBasemapToggleBtn" class="map-ctrl-btn" data-i18n="map.satellite">Satellite</button>
+      <button id="mapBasemapToggleBtn" class="map-ctrl-btn" data-i18n="map.satellite">satellite</button>
       <button id="mapTracksToggleBtn" class="map-ctrl-btn" data-i18n="map.tracksOff">Tracks Off</button>
       <button id="mapCustomDataBtn" class="map-ctrl-btn" data-i18n="map.data">+/- data</button>
-      <button id="mapCenterUserBtn" class="map-ctrl-btn" data-i18n="map.center">Center ⌖</button>
+      <button id="mapCenterUserBtn" class="map-ctrl-btn" data-i18n="map.center">center ⌖</button>
     </div>
     <input id="mapCustomDataFileInput" type="file" accept=".geojson,.json,.shp,.zip,application/json,application/geo+json,application/zip" style="display:none">
   </div>
@@ -359,7 +359,7 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="brand-block">
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
-        <h1 style="font-size:38px" data-i18n="nav.records">Records</h1>
+        <h1 style="font-size:38px" data-i18n="nav.records">records</h1>
         <div class="subtitle global-page-subtitle" id="reviewSubtitle">project: —<br>user: —</div>
       </div>
     </div>
@@ -395,7 +395,7 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="brand-block">
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
-        <h1 style="font-size:34px" data-i18n="detail.title">Record</h1>
+        <h1 style="font-size:34px" data-i18n="detail.title">record</h1>
         <div class="subtitle global-page-subtitle" id="detailSubtitle">project: —<br>user: —</div>
       </div>
     </div>
@@ -412,12 +412,12 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="brand-block">
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
-        <h1 style="font-size:36px" data-i18n="relocate.title">Relocate</h1>
+        <h1 style="font-size:36px" data-i18n="relocate.title">relocate</h1>
         <div class="subtitle global-page-subtitle" id="relocateSubtitle">project: —<br>user: —</div>
       </div>
     </div>
     <div class="topbar-actions">
-      <button id="backToDetailFromRelocateBtn" class="button nav-action-btn" data-i18n="detail.back">back</button>
+      
     </div>
   </div>
   <div class="card">
@@ -462,7 +462,7 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="brand-block">
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
-        <h1 style="font-size:38px" data-i18n="settings.title">Settings</h1>
+        <h1 style="font-size:38px" data-i18n="settings.title">settings</h1>
         <div class="subtitle global-page-subtitle" id="settingsSubtitle">project: —<br>user: —</div>
       </div>
     </div>
@@ -503,7 +503,7 @@ button{cursor:pointer;text-transform:lowercase}
     <div class="brand-block">
       <img src="WMPcompass.png" alt="point logo" class="page-logo">
       <div class="page-title-block">
-        <h1 style="font-size:38px" data-i18n="about.title">About</h1>
+        <h1 style="font-size:38px" data-i18n="about.title">about</h1>
         <div class="subtitle global-page-subtitle" id="aboutSubtitle">project: —<br>user: —</div>
       </div>
     </div>
@@ -609,7 +609,7 @@ button{cursor:pointer;text-transform:lowercase}
 <!-- Background Tracking Info Modal -->
 <div id="bgTrackingInfoModal" class="modal">
   <div class="modal-card" style="max-height:86vh;overflow-y:auto">
-    <p class="bg-info-text" data-i18n="bgInfo.intro">The current version of Point does not track your location when Point is inactive. If your survey requires location tracking, background tracking is recommended to save battery life and minimize chances of data loss. To enable background tracking,</p>
+    <p class="bg-info-text" data-i18n="bgInfo.intro">The current version of Point does not track your location when Point is inactive. If your survey requires location tracking, background tracking is recommended to save battery life and minimize chances of data loss. Background tracking is only available on Android--not on Apple due to OS constraints. To enable background tracking,</p>
     <ol class="bg-info-list">
       <li data-i18n="bgInfo.step1">Click the <strong>background tracking</strong> button. This will prompt you to install or open Google GNSS logger via Google Play.</li>
       <li data-i18n="bgInfo.step2">In the <strong>Home</strong> tab, disable all log settings except "GNSS Location" in order to minimize file size (optional).</li>
@@ -637,7 +637,7 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
 </div>
 
-<!-- V1z Stop Background Tracking Warning Modal (Requirement 3c) -->
+<!-- V1aa Stop Background Tracking Warning Modal (Requirement 3c) -->
 <div id="gnssStopWarningModal" class="modal">
   <div class="modal-card" style="border:1px solid var(--ochre)">
     <h2 style="margin-bottom:8px;color:var(--ochre)">⚠️ Notice</h2>
@@ -648,7 +648,7 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
 </div>
 
-<!-- V1z Gaps Filled Summary Modal (Requirement 3c) -->
+<!-- V1aa Gaps Filled Summary Modal (Requirement 3c) -->
 <div id="gnssGapsSummaryModal" class="modal">
   <div class="modal-card">
     <h2 style="margin-bottom:8px;color:var(--green)">Tracks Updated</h2>
@@ -759,7 +759,7 @@ button{cursor:pointer;text-transform:lowercase}
   }
 </script>
 <script>
-/* Point V1z PWA application logic */
+/* Point V1aa PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -1406,13 +1406,7 @@ function bindEvents(){
   el("mapCenterUserBtn").addEventListener("click", centerMapOnUser);
 
   el("backToRecordsBtn").addEventListener("click",()=>showPage("review"));
-  el("backToDetailFromRelocateBtn").addEventListener("click",()=>{
-    if(selectedRecord){
-      showPage("detail");
-    }else{
-      showPage("review");
-    }
-  });
+
 
   el("recordsExportDataBtn").addEventListener("click",exportProjectDataZip);
   el("trackingToggleBtn").addEventListener("click",()=>{
@@ -1437,7 +1431,7 @@ function bindEvents(){
     openRelocate(selectedRecord["record.id"]);
   });
 
-  // V1z Background Tracking (GNSS Logger) bindings
+  // V1aa Background Tracking (GNSS Logger) bindings
   el("bgTrackingInfoBtn").addEventListener("click", ()=>el("bgTrackingInfoModal").classList.add("active"));
   el("closeBgTrackingInfoBtn").addEventListener("click", ()=>el("bgTrackingInfoModal").classList.remove("active"));
   el("gnssPickCancelBtn").addEventListener("click", ()=>{ gnssPickPendingAt=0; el("gnssPickModal").classList.remove("active"); });
@@ -1803,14 +1797,16 @@ function getDeviceMakeModel(){
 
 
 /* =========================================================================
-   Point V1z: Internationalization (i18n) Engine & Translation Dictionaries
+   Point V1aa: Internationalization (i18n) Engine & Translation Dictionaries
    ========================================================================= */
 const I18N_STORAGE_KEY = "point.language.v4";
 
 // PTA: piedra térmicamente alterada. Stored category code remains TAR.
+// PTA: piedra térmicamente alterada. Stored category code remains TAR.
+// PTA: piedra térmicamente alterada. Stored category code remains TAR.
 const TRANSLATIONS = {
   "en": {
-    "app.title": "Point V1z PWA",
+    "app.title": "Point V1aa PWA",
     "app.subtitle": "open archaeology<br>siteless survey",
     "home.project": "Project",
     "home.username": "Username",
@@ -1833,20 +1829,20 @@ const TRANSLATIONS = {
     "type.metal": "metal",
     "type.glass": "glass",
     "type.groundstone": "groundstone",
-    "type.tar": "TAR",
+    "type.tar": "tar",
     "type.feature": "feature",
     "type.other": "other",
     "quality.high": "High",
     "quality.low": "Low",
     "quality.moderate": "Moderate",
     "quality.noGnss": "No GNSS",
-    "map.satellite": "Satellite",
-    "map.topo": "Topo",
-    "map.tracksOff": "Tracks Off",
-    "map.tracksOn": "Tracks On",
-    "map.tracksOffEn": "Tracks Off",
-    "map.tracksOnEn": "Tracks On",
-    "map.center": "Center ⌖",
+    "map.satellite": "satellite",
+    "map.topo": "topo",
+    "map.tracksOff": "tracks off",
+    "map.tracksOn": "tracks on",
+    "map.tracksOffEn": "tracks off",
+    "map.tracksOnEn": "tracks on",
+    "map.center": "center ⌖",
     "map.popupView": "view record",
     "records.search": "Search",
     "records.searchPlaceholder": "Search records...",
@@ -1859,7 +1855,7 @@ const TRANSLATIONS = {
     "records.notes": "Notes",
     "records.photos": "Photos",
     "records.tapToReview": "Tap to review photos and details.",
-    "detail.title": "Record",
+    "detail.title": "record",
     "detail.back": "back",
     "detail.recordId": "Record ID",
     "detail.type": "Type",
@@ -1877,7 +1873,7 @@ const TRANSLATIONS = {
     "detail.noPhotos": "No photos attached.",
     "detail.addPhoto": "add photo",
     "detail.relocate": "relocate",
-    "relocate.title": "Relocate",
+    "relocate.title": "relocate",
     "relocate.ahead": "AHEAD",
     "relocate.targetError": "Target GNSS error",
     "relocate.currentError": "Current GNSS error",
@@ -1890,7 +1886,7 @@ const TRANSLATIONS = {
     "relocate.appOpenError": "App open GNSS error",
     "relocate.declination": "Declination",
     "relocate.decSource": "Declination source",
-    "settings.title": "Settings",
+    "settings.title": "settings",
     "settings.language": "Language / Idioma",
     "settings.posFormat": "Position Format",
     "settings.utm": "UTM grid",
@@ -1902,7 +1898,7 @@ const TRANSLATIONS = {
     "settings.bgTracking": "background tracking",
     "settings.updateTracks": "update tracks",
     "settings.bgInfo": "background tracking information",
-    "about.title": "About",
+    "about.title": "about",
     "about.desc": "Point is an open archaeology, siteless survey app for efficient archaeological field survey. Point is brought to you by the <a href=\"https://www.foragerarchaeology.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">Forager Archaeology Lab</a> at the <a href=\"https://www.uwyo.edu/anthropology/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">University of Wyoming Department of Anthropology</a>.",
     "about.falLink": "Forager Archaeology Lab",
     "about.uwLink": "University of Wyoming Department of Anthropology",
@@ -1950,7 +1946,7 @@ const TRANSLATIONS = {
     "install.chrome": "<strong>Chrome</strong>: browser menu (ellipsis in top corner) &gt; Install and create shortcut",
     "install.safari": "<strong>iPhone safari</strong>: share &gt; Add to Home Screen",
     "bgInfo.title": "Background Tracking Info",
-    "bgInfo.intro": "The current version of Point does not track your location when Point is inactive. If your survey requires location tracking, background tracking is recommended to save battery life and minimize chances of data loss. To enable background tracking:",
+    "bgInfo.intro": "The current version of Point does not track your location when Point is inactive. If your survey requires location tracking, background tracking is recommended to save battery life and minimize chances of data loss. Background tracking is only available on Android--not on Apple due to OS constraints. To enable background tracking,",
     "bgInfo.step1": "Click the background tracking button. This will prompt you to install or open Google GNSS logger via Google Play.",
     "bgInfo.step2": "In the Home tab, disable all log settings except \"GNSS Location\" in order to minimize file size (optional).",
     "bgInfo.step3": "On the Log tab, click &lt;Start Log&gt;",
@@ -1970,10 +1966,11 @@ const TRANSLATIONS = {
     "lightbox.zoomReset": "Reset zoom",
     "map.data": "+/- data",
     "survey.demo": "(demo simulated position)",
-    "survey.stale": "(GNSS fix is stale — move to open sky)"
+    "survey.stale": "(GNSS fix is stale — move to open sky)",
+    "app.homeTitle": "Point"
   },
   "es": {
-    "app.title": "Point V1z PWA",
+    "app.title": "Punta V1aa PWA",
     "app.subtitle": "arqueología abierta<br>prospección sin sitios",
     "home.project": "proyecto",
     "home.username": "usuario",
@@ -1983,8 +1980,8 @@ const TRANSLATIONS = {
     "home.importProj": "importar proyecto",
     "home.checklistHeading": "Lista de verificación",
     "home.check1": "<strong>Modo avión</strong> para maximizar la duración de la batería.",
-    "home.check2": "Mantenga <strong>la pantalla desbloqueada</strong> y <strong>Point visible</strong> para registrar el recorrido.",
-    "home.check3": "Active el <strong>seguimiento en segundo plano</strong> en ajustes si es necesario.",
+    "home.check2": "Mantenga <strong>la pantalla desbloqueada</strong> y <strong>Punta visible</strong> para registrar el recorrido.",
+    "home.check3": "Activa el <strong>seguimiento en segundo plano</strong> en ajustes si es necesario.",
     "home.check4": "<strong>Exporte</strong> y <strong>descargue</strong> periódicamente.",
     "home.check5": "Seleccione un proyecto y un usuario para iniciar la prospección.",
     "home.falName": "Forager Archaeology Lab",
@@ -1996,20 +1993,20 @@ const TRANSLATIONS = {
     "type.metal": "metal",
     "type.glass": "vidrio",
     "type.groundstone": "piedra pulida",
-    "type.tar": "PTA",
+    "type.tar": "pta",
     "type.feature": "rasgo",
     "type.other": "otro",
     "quality.high": "alto",
     "quality.low": "bajo",
     "quality.moderate": "medio",
     "quality.noGnss": "sin GNSS",
-    "map.satellite": "Satélite",
-    "map.topo": "Topográfico",
+    "map.satellite": "satélite",
+    "map.topo": "topográfico",
     "map.tracksOff": "no huellas",
     "map.tracksOn": "huellas",
     "map.tracksOffEn": "no huellas",
-    "map.tracksOnEn": "huellas",
-    "map.center": "Centrar ⌖",
+    "map.tracksOnEn": "tracks on",
+    "map.center": "centrar ⌖",
     "map.popupView": "ver registro",
     "records.search": "busca",
     "records.searchPlaceholder": "Buscar registros...",
@@ -2022,7 +2019,7 @@ const TRANSLATIONS = {
     "records.notes": "notas",
     "records.photos": "fotos",
     "records.tapToReview": "Toque para ver fotos y detalles.",
-    "detail.title": "Registro",
+    "detail.title": "registro",
     "detail.back": "volver",
     "detail.recordId": "ID del registro",
     "detail.type": "tipo",
@@ -2062,11 +2059,11 @@ const TRANSLATIONS = {
     "settings.meters": "metros",
     "settings.feet": "pies",
     "settings.save": "guardar ajustes",
-    "settings.bgTracking": "Seguimiento en segundo plano",
+    "settings.bgTracking": "seguimiento en segundo plano",
     "settings.updateTracks": "actualizar huellas",
     "settings.bgInfo": "información de seguimiento en segundo plano",
     "about.title": "acerca de",
-    "about.desc": "Point es una aplicación de prospección arqueológica abierta y sin sitios para prospección eficiente en campo. Desarrollada por el <a href=\"https://www.foragerarchaeology.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">Forager Archaeology Lab</a> del <a href=\"https://www.uwyo.edu/anthropology/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">Departamento de Antropología de la Universidad de Wyoming</a>.",
+    "about.desc": "Punta es una aplicación de arqueología abierta y prospección sin sitios para una prospección arqueológica de campo eficiente. Punta es presentada por el <a href=\"https://www.foragerarchaeology.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">Forager Archaeology Lab</a> en el <a href=\"https://www.uwyo.edu/anthropology/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-link\">University of Wyoming Department of Anthropology</a>.",
     "about.falLink": "Forager Archaeology Lab",
     "about.uwLink": "Departamento de Antropología de la Universidad de Wyoming",
     "nav.home": "inicio",
@@ -2078,7 +2075,7 @@ const TRANSLATIONS = {
     "nav.about": "acerca de",
     "tracking.on": "seguimiento activo",
     "tracking.off": "seguimiento inactivo",
-    "tracking.keepVisible": "Mantenga Point visible y la pantalla desbloqueada.",
+    "tracking.keepVisible": "Mantenga Punta visible y la pantalla desbloqueada.",
     "toast.pointSaved": "punto guardado",
     "toast.notesSaved": "notas guardadas",
     "toast.photoAttached": "foto adjuntada",
@@ -2107,17 +2104,17 @@ const TRANSLATIONS = {
     "mapData.replace": "añadir / reemplazar",
     "mapData.errorTitle": "Error de formato de archivo",
     "mapData.errorMsg": "Su archivo no cumple con los requisitos de formato actuales. El archivo debe estar en formato geojson o shapefile y debe hacer referencia a sistemas de coordenadas WGS84 geodésicas o WGS84 UTM.",
-    "install.title": "📲 Instalar Point en el dispositivo",
-    "install.body": "Para obtener mejores resultados, instale Point en su dispositivo. Con Point abierto en su navegador:",
+    "install.title": "📲 Instalar Punta localmente",
+    "install.body": "Para obtener mejores resultados, instale Punta localmente. Con Punta abierta en su navegador, instale de la siguiente manera:",
     "install.firefox": "<strong>Firefox</strong>: menú &gt; Añadir a la pantalla de inicio",
     "install.chrome": "<strong>Chrome</strong>: menú &gt; Instalar y crear acceso directo",
     "install.safari": "<strong>iPhone safari</strong>: compartir &gt; Añadir a la pantalla de inicio",
     "bgInfo.title": "Información de seguimiento en segundo plano",
-    "bgInfo.intro": "La versión actual de Point no rastrea su ubicación cuando Point está inactivo. Si su prospección requiere rastreo de ubicación, se recomienda el seguimiento en segundo plano para ahorrar batería y minimizar las posibilidades de pérdida de datos. Para habilitar el seguimiento en segundo plano:",
+    "bgInfo.intro": "La versión actual de Punta no rastrea su ubicación cuando Punta está inactiva. Si su prospección requiere seguimiento de ubicación, se recomienda el seguimiento en segundo plano para ahorrar batería y minimizar las posibilidades de pérdida de datos. El seguimiento en segundo plano solo está disponible en Android, no en Apple debido a restricciones del sistema operativo. Para activar el seguimiento en segundo plano,",
     "bgInfo.step1": "Haga clic en el botón de seguimiento en segundo plano. Esto le pedirá instalar o abrir Google GNSS logger a través de Google Play.",
     "bgInfo.step2": "En la pestaña Inicio, desactive todas las configuraciones de registro excepto \"GNSS Location\" para minimizar el tamaño del archivo (opcional).",
     "bgInfo.step3": "En la pestaña Registro, haga clic en &lt;Iniciar registro&gt;",
-    "bgInfo.step4": "Regrese a Point.",
+    "bgInfo.step4": "Regrese a Punta.",
     "bgInfo.step5": "Al final de su sesión de prospección, detenga el seguimiento en segundo plano en GNSSlogger.",
     "bgInfo.step6": "Haga clic en &lt;actualizar huellas&gt; para rellenar los vacíos creados mientras su dispositivo estaba inactivo. Esto abrirá un explorador de archivos.",
     "bgInfo.step7": "Seleccione el archivo \"gnss_log_\" con la fecha apropiada.",
@@ -2133,7 +2130,8 @@ const TRANSLATIONS = {
     "lightbox.zoomReset": "Restablecer zoom",
     "map.data": "+/- datos",
     "survey.demo": "(posición simulada de demostración)",
-    "survey.stale": "(posición GNSS desactualizada — busque un lugar a cielo abierto)"
+    "survey.stale": "(posición GNSS desactualizada — busque un lugar a cielo abierto)",
+    "app.homeTitle": "Punta"
   }
 };
 
@@ -2214,7 +2212,7 @@ function formatRecordPositionDisplay(r){
   if(r["UTM.zone"] && num(r["UTM.east"]) !== null && num(r["UTM.north"]) !== null){
     const e = Number(r["UTM.east"]).toFixed(2);
     const n = Number(r["UTM.north"]).toFixed(2);
-    return `UTM ${r["UTM.zone"]}: ${e}m E, ${n}m N`;
+    return `UTM ${r["UTM.zone"]}: E${e}m N${n}m`;
   }
   const lat = num(r.latitude) !== null ? Number(r.latitude).toFixed(6) : (r.latitude || "—");
   const lon = num(r.longitude) !== null ? Number(r.longitude).toFixed(6) : (r.longitude || "—");
@@ -2225,7 +2223,7 @@ function formatDetailUTMDisplay(r){
   if(r["UTM.zone"] && num(r["UTM.east"]) !== null && num(r["UTM.north"]) !== null){
     const e = Number(r["UTM.east"]).toFixed(2);
     const n = Number(r["UTM.north"]).toFixed(2);
-    return `Zone ${r["UTM.zone"]}, ${e} m E, ${n} m N`;
+    return `UTM ${r["UTM.zone"]}: E${e}m N${n}m`;
   }
   return "—";
 }
@@ -2482,6 +2480,18 @@ function transformGeoJsonUtmToWgs84(geojson, zoneNum, isNorth){
 
 function detectCRSAndValidate(geojsonOrText){
   let obj = typeof geojsonOrText === "string" ? JSON.parse(geojsonOrText) : geojsonOrText;
+  if(!obj || typeof obj !== "object") throw new Error("Invalid GeoJSON object");
+
+  if(obj.type === "Feature"){
+    obj = { type: "FeatureCollection", features: [obj] };
+  } else if(obj.type && obj.coordinates){
+    obj = { type: "FeatureCollection", features: [{ type: "Feature", properties: {}, geometry: obj }] };
+  }
+
+  if(obj.type !== "FeatureCollection" || !Array.isArray(obj.features)){
+    throw new Error("GeoJSON must be a FeatureCollection or Feature");
+  }
+
   let isUtm = false;
   let zoneNum = 12;
   let isNorth = true;
@@ -2491,33 +2501,35 @@ function detectCRSAndValidate(geojsonOrText){
     crsName = String(obj.crs.properties.name).toLowerCase();
   }
 
-  if(crsName.includes("utm") || crsName.includes("epsg:326") || crsName.includes("epsg:327")){
+  if(crsName.includes("utm") || crsName.includes("epsg:326") || crsName.includes("epsg:327") || crsName.includes("epsg::326") || crsName.includes("epsg::327")){
     isUtm = true;
-    const matchZone = crsName.match(/(?:zone\s*|epsg:32[67])(\d{1,2})/i);
+    const matchZone = crsName.match(/(?:zone\s*|epsg:{1,2}32[67])(\d{1,2})/i);
     if(matchZone) zoneNum = parseInt(matchZone[1], 10);
-    isNorth = !crsName.includes("epsg:327") && !crsName.includes("south");
+    isNorth = !crsName.includes("epsg:327") && !crsName.includes("epsg::327") && !crsName.includes("south");
   }
 
   let sampleCoord = null;
   function findSample(geom){
     if(!geom || !geom.coordinates) return;
     let c = geom.coordinates;
-    while(Array.isArray(c) && Array.isArray(c[0])) c = c[0];
-    if(Array.isArray(c) && typeof c[0] === "number") sampleCoord = c;
+    while(Array.isArray(c) && c.length > 0 && Array.isArray(c[0])) c = c[0];
+    if(Array.isArray(c) && c.length >= 2 && typeof c[0] === "number" && typeof c[1] === "number"){
+      sampleCoord = c;
+    }
   }
 
-  if(obj.type === "FeatureCollection" && Array.isArray(obj.features)){
-    for(const f of obj.features){ findSample(f.geometry); if(sampleCoord) break; }
-  } else if(obj.geometry){
-    findSample(obj.geometry);
+  for(const f of obj.features){
+    if(f && f.geometry){
+      findSample(f.geometry);
+      if(sampleCoord) break;
+    }
   }
 
   if(!sampleCoord){
-    throw new Error("No spatial coordinates found");
+    throw new Error("No spatial coordinates found in GeoJSON features");
   }
 
-  if(Math.abs(sampleCoord[0]) > 180 || Math.abs(sampleCoord[1]) > 90){
-    isUtm = true;
+  if(Math.abs(sampleCoord[0]) > 180 || Math.abs(sampleCoord[1]) > 90 || isUtm){
     obj = transformGeoJsonUtmToWgs84(obj, zoneNum, isNorth);
   }
 
@@ -2535,10 +2547,9 @@ function handleCustomMapDataBtnClick(){
 async function loadCustomMapDataFile(file){
   if(!file) return;
   const fn = file.name.toLowerCase();
+  let geojsonData = null;
 
   try {
-    let geojsonData = null;
-
     if(fn.endsWith(".geojson") || fn.endsWith(".json")){
       const text = await file.text();
       geojsonData = detectCRSAndValidate(text);
@@ -2548,7 +2559,13 @@ async function loadCustomMapDataFile(file){
     } else {
       throw new Error("Unsupported format");
     }
+  } catch(err){
+    console.warn("Custom map data format validation error:", err);
+    el("mapDataErrorModal").classList.add("active");
+    return;
+  }
 
+  try {
     customMapGeoJSON = geojsonData;
     try {
       localStorage.setItem(CUSTOM_DATA_STORAGE_KEY, JSON.stringify(customMapGeoJSON));
@@ -2556,9 +2573,9 @@ async function loadCustomMapDataFile(file){
 
     renderCustomDataMapLayers();
     showToast("Map data layer loaded", 2500);
-  } catch(err){
-    console.warn("Custom map data format error:", err);
-    el("mapDataErrorModal").classList.add("active");
+  } catch(renderErr){
+    console.error("Custom map data rendering error:", renderErr);
+    showToast("Layer loaded with map display warning", 3000);
   }
 }
 
@@ -2585,16 +2602,18 @@ function renderCustomDataMapLayers(){
   const linesLayerId = "point-custom-data-lines";
   const polysLayerId = "point-custom-data-polygons";
 
-  if(mapInstance.getSource(sourceId)){
-    mapInstance.getSource(sourceId).setData(customMapGeoJSON);
-  } else {
-    const beforeId = mapInstance.getLayer("point-survey-tracks-layer") ? "point-survey-tracks-layer" : undefined;
-
+  if(!mapInstance.getSource(sourceId)){
     mapInstance.addSource(sourceId, {
       type: "geojson",
       data: customMapGeoJSON
     });
+  } else {
+    mapInstance.getSource(sourceId).setData(customMapGeoJSON);
+  }
 
+  const beforeId = mapInstance.getLayer("point-survey-tracks-layer") ? "point-survey-tracks-layer" : undefined;
+
+  if(!mapInstance.getLayer(polysLayerId)){
     mapInstance.addLayer({
       id: polysLayerId,
       type: "line",
@@ -2606,7 +2625,9 @@ function renderCustomDataMapLayers(){
         "line-opacity": 0.95
       }
     }, beforeId);
+  }
 
+  if(!mapInstance.getLayer(linesLayerId)){
     mapInstance.addLayer({
       id: linesLayerId,
       type: "line",
@@ -2618,7 +2639,9 @@ function renderCustomDataMapLayers(){
         "line-opacity": 0.95
       }
     }, beforeId);
+  }
 
+  if(!mapInstance.getLayer(ptsLayerId)){
     mapInstance.addLayer({
       id: ptsLayerId,
       type: "circle",
@@ -2649,7 +2672,7 @@ async function init(){
   updateGlobalSubtitles();
   applyLanguageToUI();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1z PWA demo";
+    el("versionBadge").textContent="V1aa PWA demo";
     startDemoHeading();
   }
   startGNSS();
@@ -2666,7 +2689,7 @@ if("serviceWorker" in navigator){
   });
 }
 
-/* V1z Background Tracking & Speed Filter Logic
+/* V1aa Background Tracking & Speed Filter Logic
    - Maximum allowed survey tracking speed: 5.0 m/s (accounting for position error).
    - If Point's speed exceeds 5.0 m/s, Point's tracking stops automatically (Requirement 4).
    - Background tracking via Google GNSS Logger (Android):
@@ -3084,7 +3107,7 @@ function buildProjectMetadataText(projName){
     deviceMakeModel:getDeviceMakeModel(),
     createdAtUTC:new Date().toISOString()
   };
-  return `Point: Open archaeology siteless survey App V1z\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
+  return `Point: Open archaeology siteless survey App V1aa\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
 }
 
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
@@ -3794,8 +3817,9 @@ function toggleMapBasemap(){
   el("mapBasemapToggleBtn").textContent = mapCurrentStyle === "topo" ? t("map.satellite") : t("map.topo");
   mapInstance.setStyle(BASEMAP_STYLES[mapCurrentStyle]);
   mapInstance.once("style.load", ()=>{
-    refreshMapMarkers();
+    renderCustomDataMapLayers();
     renderMapTracksLayer();
+    refreshMapMarkers();
     updateMapUserLocation();
   });
 }
@@ -3834,14 +3858,16 @@ function renderMapTracksLayer(){
     features: showSurveyTracksOnMap ? geojsonFeatures : []
   };
 
-  if(mapInstance.getSource(sourceId)){
-    mapInstance.getSource(sourceId).setData(geojsonData);
-  } else {
+  if(!mapInstance.getSource(sourceId)){
     mapInstance.addSource(sourceId, {
       type: "geojson",
       data: geojsonData
     });
+  } else {
+    mapInstance.getSource(sourceId).setData(geojsonData);
+  }
 
+  if(!mapInstance.getLayer(layerId)){
     mapInstance.addLayer({
       id: layerId,
       type: "circle",
@@ -4029,7 +4055,7 @@ async function buildNativePointZipBlob(){
   const manifest = {
     format: "point-zip-bundle",
     app: "Point",
-    version: "V1z",
+    version: "V1aa",
     exportedAtUTC: new Date().toISOString(),
     project: currentProject,
     metadata: metadata,

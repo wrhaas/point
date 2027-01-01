@@ -1,10 +1,10 @@
-/* Point V1z service worker — cache-first / stale-while-revalidate.
+/* Point V1aa service worker — cache-first / stale-while-revalidate.
  * Tiles are cached only when requested: no bulk downloading or prefetching.
  * Cached maps remain usable while offline, subject to browser storage eviction.
  * Deploy next to index.html over HTTPS (or localhost).
  */
 'use strict';
-const APP_CACHE = 'point-app-v1z-r2';
+const APP_CACHE = 'point-app-v1aa';
 // Stable provider caches survive app-shell version updates.
 const TOPO_CACHE = 'point-tiles-opentopo-v1';
 const ESRI_CACHE = 'point-tiles-esri-v1';
@@ -20,9 +20,7 @@ const SHELL = [
 const SHELL_SET = new Set(SHELL);
 
 self.addEventListener('install', event => {
-  // Fail installation if the offline shell is incomplete; retain the old worker.
   event.waitUntil(caches.open(APP_CACHE).then(cache => cache.addAll(SHELL)));
-  // No skipWaiting: do not replace the worker during a running survey.
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
@@ -38,20 +36,17 @@ function tileTarget(url) {
   let m;
   if (/^(?:[abc]\.)?tile\.opentopomap\.org$/.test(url.hostname) &&
       (m = url.pathname.match(/^\/(\d+)\/(\d+)\/(\d+)\.png$/))) {
-    // All OpenTopoMap subdomains address the same z/x/y tile.
     return { cache: TOPO_CACHE,
       key: 'https://a.tile.opentopomap.org/' + m.slice(1).join('/') + '.png' + url.search };
   }
   if (['server.arcgisonline.com', 'services.arcgisonline.com'].includes(url.hostname) &&
       (m = url.pathname.match(/^\/ArcGIS\/rest\/services\/World_Imagery\/MapServer\/tile\/(\d+)\/(\d+)\/(\d+)\/?$/i))) {
-    // Esri uses z/y/x order. Normalize the two equivalent hosts.
     return { cache: ESRI_CACHE,
       key: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/' + m.slice(1).join('/') + url.search };
   }
   return null;
 }
 
-// Serialize writes/evictions per provider to prevent concurrent trim races.
 const queues = new Map();
 function saveTile(target, response) {
   const next = (queues.get(target.cache) || Promise.resolve()).then(async () => {
