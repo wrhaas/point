@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Point V1ab PWA</title>
+<title>Point V1ac PWA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#11100d">
 <meta name="application-name" content="Point">
@@ -193,6 +193,11 @@ button{cursor:pointer;text-transform:lowercase}
 .type-btn-label,.map-popup-title{ text-transform:none; }
 #bgTrackingToggleBtn{ text-transform:none; }
 .uw-logo{width:auto;max-width:240px;height:120px;object-fit:contain;display:block;margin:auto}
+/* CARI: same displayed height as FAL; responsive, uncropped aspect ratio. */
+.cari-footer-row{width:100%;text-align:center;margin-top:14px}
+.cari-logo{height:96px;width:auto;max-width:100%;object-fit:contain;display:block;margin:auto}
+.lightbox-stage{overflow:hidden;touch-action:none}
+.lightbox-img{user-select:none;-webkit-user-drag:none}
 </style>
 </head>
 <body>
@@ -209,7 +214,7 @@ button{cursor:pointer;text-transform:lowercase}
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="versionBadge" class="pill neutral">V1ab PWA</span>
+      <span id="versionBadge" class="pill neutral">V1ac PWA</span>
     </div>
   </div>
   <div class="card">
@@ -250,6 +255,8 @@ button{cursor:pointer;text-transform:lowercase}
           </a>
         </div>
       </div>
+      <div class="cari-footer-row"><a href="https://www.cariperu.org/" target="_blank" rel="noopener noreferrer"><img src="CARI.png" class="cari-logo" alt="Collasuyo Archaeological Research Institute"></a></div>
+
     </footer>
   </div>
 </section>
@@ -528,6 +535,8 @@ button{cursor:pointer;text-transform:lowercase}
           </a>
         </div>
       </div>
+      <div class="cari-footer-row"><a href="https://www.cariperu.org/" target="_blank" rel="noopener noreferrer"><img src="CARI.png" class="cari-logo" alt="Collasuyo Archaeological Research Institute"></a></div>
+
     </footer>
   </div>
 </section>
@@ -637,7 +646,7 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
 </div>
 
-<!-- V1ab Stop Background Tracking Warning Modal (Requirement 3c) -->
+<!-- V1ac Stop Background Tracking Warning Modal (Requirement 3c) -->
 <div id="gnssStopWarningModal" class="modal">
   <div class="modal-card" style="border:1px solid var(--ochre)">
     <h2 style="margin-bottom:8px;color:var(--ochre)">⚠️ Notice</h2>
@@ -648,7 +657,7 @@ button{cursor:pointer;text-transform:lowercase}
   </div>
 </div>
 
-<!-- V1ab Gaps Filled Summary Modal (Requirement 3c) -->
+<!-- V1ac Gaps Filled Summary Modal (Requirement 3c) -->
 <div id="gnssGapsSummaryModal" class="modal">
   <div class="modal-card">
     <h2 style="margin-bottom:8px;color:var(--green)">Tracks Updated</h2>
@@ -697,7 +706,7 @@ button{cursor:pointer;text-transform:lowercase}
 <div id="mapDataErrorModal" class="modal">
   <div class="modal-card" style="border:1px solid var(--red)">
     <h2 style="margin-bottom:8px;color:var(--red)" data-i18n="mapData.errorTitle">Format Requirement Error</h2>
-    <p class="helper" style="color:var(--text);font-size:14px;line-height:1.55" data-i18n="mapData.errorMsg">Your file does not meet current format requirements. Your file must be in geojson or shapefile format and must reference either WGS84 geodetic or WGS84 UTM coordinate reference systems.</p>
+    <p id="mapDataErrorMsg" class="helper" style="color:var(--text);font-size:14px;line-height:1.55">Your file does not meet current format requirements. Your file must be in geojson or shapefile format and must reference either WGS84 geodetic or WGS84 UTM coordinate reference systems.</p>
     <div class="button-row" style="margin-top:16px">
       <button id="closeMapDataErrorBtn" class="button full" data-i18n="common.close">close</button>
     </div>
@@ -759,7 +768,7 @@ button{cursor:pointer;text-transform:lowercase}
   }
 </script>
 <script>
-/* Point V1ab PWA application logic */
+/* Point V1ac PWA application logic */
 const STORAGE = {
   records: "point.records.v4",
   projects: "point.projects.v4",
@@ -1431,7 +1440,7 @@ function bindEvents(){
     openRelocate(selectedRecord["record.id"]);
   });
 
-  // V1ab Background Tracking (GNSS Logger) bindings
+  // V1ac Background Tracking (GNSS Logger) bindings
   el("bgTrackingInfoBtn").addEventListener("click", ()=>el("bgTrackingInfoModal").classList.add("active"));
   el("closeBgTrackingInfoBtn").addEventListener("click", ()=>el("bgTrackingInfoModal").classList.remove("active"));
   el("gnssPickCancelBtn").addEventListener("click", ()=>{ gnssPickPendingAt=0; el("gnssPickModal").classList.remove("active"); });
@@ -1499,6 +1508,31 @@ function bindEvents(){
   el("lightboxNextBtn").addEventListener("click", lightboxNext);
 
   const stage = el("lightboxStage");
+  stage.style.touchAction = "none";
+  el("lightboxImg").draggable = false;
+  let pan = null, panTouch = false;
+  stage.addEventListener("pointerdown", e => {
+    if(lightboxZoomScale <= 1 || (e.pointerType === "mouse" && e.button !== 0)) return;
+    pan = {id:e.pointerId, x:e.clientX, y:e.clientY, px:photoPanX, py:photoPanY};
+    stage.setPointerCapture(e.pointerId);
+    el("lightboxImg").style.transition = "none";
+    e.preventDefault();
+  });
+  stage.addEventListener("pointermove", e => {
+    if(!pan || e.pointerId !== pan.id) return;
+    photoPanX = pan.px + e.clientX - pan.x;
+    photoPanY = pan.py + e.clientY - pan.y;
+    updateLightboxZoom();
+  });
+  const stopPan = () => { pan = null; el("lightboxImg").style.transition = ""; };
+  ["pointerup","pointercancel","lostpointercapture"].forEach(type => stage.addEventListener(type, stopPan));
+  stage.addEventListener("touchstart", e => {
+    panTouch = lightboxZoomScale > 1;
+    if(panTouch) e.stopImmediatePropagation();
+  }, {capture:true,passive:true});
+  stage.addEventListener("touchend", e => {
+    if(panTouch){ panTouch = false; e.stopImmediatePropagation(); }
+  }, {capture:true,passive:true});
   stage.addEventListener("touchstart", e => {
     touchStartX = e.changedTouches[0].screenX;
   }, {passive:true});
@@ -1781,23 +1815,38 @@ function getDeviceId(){
   return id;
 }
 
+let deviceHints = {};
+async function refreshDeviceInformation(){
+  try {
+    if(navigator.userAgentData?.getHighEntropyValues){
+      deviceHints = await navigator.userAgentData.getHighEntropyValues(["model","platform","platformVersion"]);
+    }
+  } catch(err){ console.info("Device details not exposed by browser"); }
+}
 function getDeviceMakeModel(){
-  const ua=navigator.userAgent||"";
-  if(/iPhone/i.test(ua))return"Apple iPhone";
-  if(/iPad/i.test(ua))return"Apple iPad";
+  if(deviceHints.model) return deviceHints.model;
+  const ua = navigator.userAgent || "";
   if(/Android/i.test(ua)){
-    const m=ua.match(/Android[^;]+;\s*([^;)]+)/);
-    return m?`Android (${m[1].trim()})`:"Android Device";
+    const m = ua.match(/Android[^;]*;\s*(.+?)(?:\s+Build\/|\)\s*(?:AppleWebKit|Version))/i);
+    const model = m ? m[1].replace(/;\s*wv$/, "").trim() : "";
+    if(model && !/^(K|wv|Mobile)$/i.test(model)) return model;
   }
-  if(/Macintosh/i.test(ua))return"Apple Mac";
-  if(/Windows/i.test(ua))return"Windows PC";
-  if(/Linux/i.test(ua))return"Linux Device";
-  return"Generic Device";
+  return "NA (device make/model not exposed by browser)";
+}
+function getDeviceOperatingSystem(){
+  if(deviceHints.platform && deviceHints.platformVersion) return `${deviceHints.platform} ${deviceHints.platformVersion}`;
+  const ua = navigator.userAgent || "";
+  let m;
+  if((m = ua.match(/Android\s+([\d.]+)/i))) return `Android ${m[1]} (browser-reported; may be reduced)`;
+  if((m = ua.match(/(?:iPhone OS|CPU OS)\s+([\d_]+)/i))) return `iOS ${m[1].replace(/_/g,".")}`;
+  if((m = ua.match(/Windows NT\s+([\d.]+)/i))) return `Windows NT ${m[1]} (browser-reported)`;
+  if((m = ua.match(/Mac OS X\s+([\d_]+)/i))) return `macOS ${m[1].replace(/_/g,".")}`;
+  return `${navigator.platform || "Unknown OS"} (version unavailable)`;
 }
 
 
 /* =========================================================================
-   Point V1ab: Internationalization (i18n) Engine & Translation Dictionaries
+   Point V1ac: Internationalization (i18n) Engine & Translation Dictionaries
    ========================================================================= */
 const I18N_STORAGE_KEY = "point.language.v4";
 
@@ -1807,7 +1856,7 @@ const I18N_STORAGE_KEY = "point.language.v4";
 // PTA: piedra térmicamente alterada. Stored category code remains TAR.
 const TRANSLATIONS = {
   "en": {
-    "app.title": "Point V1ab PWA",
+    "app.title": "Point V1ac PWA",
     "app.subtitle": "open archaeology<br>siteless survey",
     "home.project": "Project",
     "home.username": "Username",
@@ -1971,7 +2020,7 @@ const TRANSLATIONS = {
     "app.homeTitle": "Point"
   },
   "es": {
-    "app.title": "Punta V1ab PWA",
+    "app.title": "Punta V1ac PWA",
     "app.subtitle": "arqueología abierta<br>prospección sin sitios",
     "home.project": "proyecto",
     "home.username": "usuario",
@@ -2231,11 +2280,18 @@ function formatDetailUTMDisplay(r){
 
 /* Photo Lightbox Zoom and Share */
 let lightboxZoomScale = 1.0;
+let photoPanX = 0, photoPanY = 0;
 
 function updateLightboxZoom(){
   const img = el("lightboxImg");
   if(img){
-    img.style.transform = `scale(${lightboxZoomScale})`;
+    if(lightboxZoomScale <= 1){ photoPanX = 0; photoPanY = 0; }
+    const stage = el("lightboxStage");
+    const maxX = Math.max(0, (img.clientWidth * lightboxZoomScale - stage.clientWidth) / 2);
+    const maxY = Math.max(0, (img.clientHeight * lightboxZoomScale - stage.clientHeight) / 2);
+    photoPanX = Math.max(-maxX, Math.min(maxX, photoPanX));
+    photoPanY = Math.max(-maxY, Math.min(maxY, photoPanY));
+    img.style.transform = `translate(${photoPanX}px, ${photoPanY}px) scale(${lightboxZoomScale})`;
   }
   const resetBtn = el("lightboxZoomResetBtn");
   if(resetBtn){
@@ -2536,7 +2592,17 @@ function parseCrsInformation(crsTextOrObj){
 }
 
 function detectCRSAndValidate(geojsonOrText, optionalPrjText = ""){
-  let obj = typeof geojsonOrText === "string" ? JSON.parse(geojsonOrText) : geojsonOrText;
+  let obj = geojsonOrText;
+  if(typeof obj === "string"){
+    try { obj = JSON.parse(geojsonOrText); }
+    catch(err){
+      const msg = err.message || String(err);
+      const lineMatch = msg.match(/line\s+(\d+)/i);
+      const posMatch = msg.match(/position\s+(\d+)/i);
+      const line = lineMatch ? Number(lineMatch[1]) : posMatch ? geojsonOrText.slice(0, Number(posMatch[1])).split("\n").length : null;
+      throw new Error(`Invalid JSON syntax${line ? " at line " + line : ""}: ${msg}`);
+    }
+  }
   if(!obj || typeof obj !== "object") throw new Error("Invalid GeoJSON object");
 
   if(obj.type === "Feature"){
@@ -2695,7 +2761,7 @@ async function loadCustomMapDataFile(file){
       const zip = await JSZip.loadAsync(file);
       const shpFile = Object.keys(zip.files).find(k => k.toLowerCase().endsWith(".shp") && !k.startsWith("__MACOSX"));
       if(!shpFile){
-        throw new Error("ZIP does not contain a .shp file");
+        throw new Error("Missing .shp in ZIP");
       }
       const shpBuffer = await zip.file(shpFile).async("arraybuffer");
       const parsedGeo = parseShapefileBuffer(shpBuffer);
@@ -2712,10 +2778,11 @@ async function loadCustomMapDataFile(file){
       const parsedGeo = parseShapefileBuffer(buffer);
       geojsonData = detectCRSAndValidate(parsedGeo);
     } else {
-      throw new Error("Unsupported format");
+      throw new Error("Unsupported extension " + (fn.match(/\.[^.]+$/)?.[0] || "(none)"));
     }
   } catch(err){
     console.warn("Custom map data format validation error:", err);
+    el("mapDataErrorMsg").textContent = err.message || String(err);
     el("mapDataErrorModal").classList.add("active");
     return;
   }
@@ -2827,12 +2894,13 @@ async function init(){
   updateGlobalSubtitles();
   applyLanguageToUI();
   if(DEMO_MODE){
-    el("versionBadge").textContent="V1ab PWA demo";
+    el("versionBadge").textContent="V1ac PWA demo";
     startDemoHeading();
   }
   startGNSS();
   setInterval(logTrackPoint,TRACK_INTERVAL_MS);
   setInterval(()=>{if(pages.survey.classList.contains("active"))renderGNSS()},1000);
+  refreshDeviceInformation();
   checkPWAInstallationStatus();
 }
 
@@ -2844,9 +2912,9 @@ if("serviceWorker" in navigator){
   });
 }
 
-/* V1ab Background Tracking & Speed Filter Logic
+/* V1ac Background Tracking & Speed Filter Logic
    - Maximum allowed survey tracking speed: 5.0 m/s (accounting for position error).
-   - If Point's speed exceeds 5.0 m/s, Point's tracking stops automatically (Requirement 4).
+   - Speed filtering applies only to imported gap-fill fixes, not local tracking.
    - Background tracking via Google GNSS Logger (Android):
      - "start|stop background tracking" button toggles state, shows notice modal, opens GNSS Logger (Requirement 3a, 3b).
      - Settings page status indicator reflects whether background tracking is active (Requirement 3b.II).
@@ -2925,10 +2993,10 @@ function closeTrackingWindow(){
 
 /* Background tracking button: toggles state and opens Google GNSSlogger */
 function handleBgTrackingToggleClick(){
-  // This feature minimizes accidental updating of tracks during non-tracking periods of time.
-  if(!getBgTrackingActive() && !trackingActive){
-    showToast(t("toast.enableTrackingFirst") || "Enable tracking before enabling background tracking.", 3500);
-    return;
+  if(!trackingActive && !isMiscellaneousProject()){
+    trackingActive = true;
+    openTrackingWindow();
+    renderTrackingButton();
   }
   setBgTrackingActive(!getBgTrackingActive());
   renderBgTrackingStatusUI();
@@ -3159,39 +3227,11 @@ async function updateTracksFromGnssLog(file){
   }
 }
 
-/* Point local tracking point logger with automatic speed capping at 5 m/s (Requirement 4) */
+/* Point local tracking point logger */
 function logTrackPoint(){
   if(!trackingActive || !latestPosition || isMiscellaneousProject() || !fixIsFresh()) return;
   const p = latestPosition;
   const pts = getTrackPoints();
-  const projPts = pts.filter(t => t.project === currentProject);
-
-  // Check speed against previous track position in this project accounting for error
-  if(projPts.length > 0){
-    const prev = projPts[projPts.length - 1];
-    const prevTime = Date.parse(prev["time.utc"]);
-    const prevLat = num(prev.latitude);
-    const prevLon = num(prev.longitude);
-    const prevErr = num(prev["error.m"]);
-    const curTime = p.fixMs || Date.now();
-    const curLat = p.latitude;
-    const curLon = p.longitude;
-    const curErr = p.GNSS_error_m;
-
-    if(Number.isFinite(prevTime) && prevLat !== null && prevLon !== null){
-      const speed = calculateSpeedWithAccuracy(prevLat, prevLon, prevErr, prevTime, curLat, curLon, curErr, curTime);
-      if(speed > MAX_SPEED_MS){
-        // Automatically stop tracking feature if speed exceeds 5m/s (Requirement 4)
-        trackingActive = false;
-        closeTrackingWindow();
-        releaseWakeLock();
-        renderTrackingButton();
-        showToast("Tracking stopped: speed exceeded 5 m/s", 4000);
-        return;
-      }
-    }
-  }
-
   pts.push({
     project: currentProject,
     username: currentUsername,
@@ -3255,14 +3295,44 @@ function ensureProjectMetadata(projName){
 
 function buildProjectMetadataText(projName){
   ensureProjectMetadata(projName);
-  const store=getJSON(STORAGE.projectMeta,{});
-  const m=store[projName]||{
-    projectName:projName,
-    deviceId:getDeviceId(),
-    deviceMakeModel:getDeviceMakeModel(),
-    createdAtUTC:new Date().toISOString()
-  };
-  return `Point: Open archaeology siteless survey App V1ab\nForager Archaeology Lab\nProject Name: ${m.projectName}\nDevice Identifier: ${m.deviceId}\nDevice Make and Model: ${m.deviceMakeModel}\nCreation Date (UTC): ${m.createdAtUTC}\n`;
+  const m = getJSON(STORAGE.projectMeta,{})[projName];
+  const records = getRecords().filter(r => r.project === projName);
+  const tracks = getTrackPoints().filter(r => r.project === projName);
+  const coords = rows => rows.map(r => [num(r.latitude),num(r.longitude)]).filter(c => c.every(x => x !== null && Number.isFinite(x)) && Math.abs(c[0]) <= 90 && Math.abs(c[1]) <= 180);
+  let points = coords(records);
+  if(!records.length) points = coords(tracks);
+  const lat = points.length ? points.reduce((s,c)=>s+c[0],0)/points.length : null;
+  const lon = points.length ? points.reduce((s,c)=>s+c[1],0)/points.length : null;
+  const location = lat === null ? "NA" : `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+  let zone = "NA";
+  if(lat !== null && lat >= -80 && lat <= 84){
+    let z = Math.min(60,Math.max(1,Math.floor((lon+180)/6)+1));
+    if(lat >= 56 && lat < 64 && lon >= 3 && lon < 12) z = 32;
+    if(lat >= 72 && lat < 84 && lon >= 0 && lon < 42) z = lon < 9 ? 31 : lon < 21 ? 33 : lon < 33 ? 35 : 37;
+    zone = `${z}${lat >= 0 ? "N" : "S"}`;
+  }
+  const users = [...new Set([...records,...tracks].map(r=>String(r.username || "").trim()).filter(Boolean))].sort().join(", ") || "NA";
+  const types = [...new Set([...document.querySelectorAll("[data-type]")].map(b=>b.dataset.type).concat(records.map(r=>r.type || "other")))];
+  const counts = {};
+  records.forEach(r=>{ const k=String(r.type || "other").toLowerCase(); counts[k]=(counts[k]||0)+1; });
+  const uniqueTypes = [...new Set(types.map(t=>String(t).toLowerCase()))];
+  const outline = uniqueTypes.map(t=>`    ${t}: ${counts[t]||0}`).join("\n");
+  // Device fields describe exporting device, not a stale origin-device UA token.
+  return `Point: Open archaeology siteless survey App V1ac
+Forager Archaeology Lab
+Project Name: ${m.projectName}
+Approximate location: ${location}
+UTM zone: ${zone}
+User(s): ${users}
+Device Identifier: ${getDeviceId()}
+Device Make and Model: ${getDeviceMakeModel()}
+Operating System: ${getDeviceOperatingSystem()}
+Creation Date (UTC): ${m.createdAtUTC}
+Export date (UTC): ${new Date().toISOString()}
+Records: ${records.length}
+${outline}
+Tracks: ${tracks.length}
+`;
 }
 
 /* Persistent Wake Lock & Background Tracking Keep-Alive */
@@ -3748,6 +3818,7 @@ function closeLightbox(){
 }
 
 function renderLightbox(){
+  photoPanX = 0; photoPanY = 0; updateLightboxZoom();
   if(!currentRecordPhotos.length || currentPhotoIndex < 0 || currentPhotoIndex >= currentRecordPhotos.length){
     closeLightbox();
     return;
@@ -3946,6 +4017,28 @@ function initMapLibre(){
       attributionControl: false
     });
 
+    let restoringOverlays = false;
+    const restoreOverlays = () => {
+      if(restoringOverlays || !mapInstance.isStyleLoaded()) return;
+      restoringOverlays = true;
+      try {
+        renderMapTracksLayer();
+        renderCustomDataMapLayers();
+        const id = "point-survey-tracks-layer";
+        if(mapInstance.getLayer(id)){
+          mapInstance.setLayoutProperty(id, "visibility", showSurveyTracksOnMap ? "visible" : "none");
+          const layers = mapInstance.getStyle().layers || [];
+          if(layers.length && layers[layers.length-1].id !== id) mapInstance.moveLayer(id);
+        }
+      } catch(err){ console.warn("Overlay restoration:", err); }
+      finally { restoringOverlays = false; }
+    };
+    mapInstance.on("style.load", restoreOverlays);
+    mapInstance.on("styledata", () => {
+      if(!restoringOverlays && mapInstance.isStyleLoaded() &&
+         (!mapInstance.getLayer("point-survey-tracks-layer") ||
+          (customMapGeoJSON && !mapInstance.getLayer("point-custom-data-polygons")))) restoreOverlays();
+    });
     mapInstance.addControl(new maplibregl.NavigationControl({showCompass:true, showZoom:true}), "bottom-right");
     mapInstance.addControl(new maplibregl.AttributionControl({compact:true}), "bottom-left");
 
@@ -3963,20 +4056,10 @@ function initMapLibre(){
 }
 
 function toggleMapBasemap(){
-  if(typeof maplibregl === "undefined"){
-    showToast("Map engine unavailable. Check ./mapLibre/ files.", 3500);
-    return;
-  }
-  if(!mapInstance) return;
+  if(!mapInstance || typeof maplibregl === "undefined") return;
   mapCurrentStyle = mapCurrentStyle === "topo" ? "satellite" : "topo";
   el("mapBasemapToggleBtn").textContent = mapCurrentStyle === "topo" ? t("map.satellite") : t("map.topo");
-  mapInstance.setStyle(BASEMAP_STYLES[mapCurrentStyle]);
-  mapInstance.once("style.load", ()=>{
-    renderCustomDataMapLayers();
-    renderMapTracksLayer();
-    refreshMapMarkers();
-    updateMapUserLocation();
-  });
+  mapInstance.setStyle(BASEMAP_STYLES[mapCurrentStyle], {diff:false});
 }
 
 function toggleMapTracks(){
@@ -4214,7 +4297,7 @@ async function buildNativePointZipBlob(){
   const manifest = {
     format: "point-zip-bundle",
     app: "Point",
-    version: "V1ab",
+    version: "V1ac",
     exportedAtUTC: new Date().toISOString(),
     project: currentProject,
     metadata: metadata,
@@ -4245,6 +4328,7 @@ async function exportProjectDataZip(){
   zip.file("tracking.csv",buildProjectTrackingCSV());
   zip.file("records.geojson",buildProjectRecordsGeoJSON());
   zip.file("tracking.geojson",buildProjectTrackingGeoJSON());
+  await refreshDeviceInformation();
   zip.file("projectMetadata.txt",buildProjectMetadataText(currentProject));
   
   // Package native ZIP-based .point archive inside the master ZIP bundle

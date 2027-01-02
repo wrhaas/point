@@ -1,21 +1,24 @@
-# Point V1ab PWA
+# Point V1ac PWA
 
-Point is an open archaeology, siteless survey progressive web application designed for archaeological field survey, recording, and spatial data collection.
+Point (Punta in Spanish) supports archaeological survey records, photos, GNSS tracking, relocation and project export.
 
-## Core Capabilities
+## Deployment
+Serve over HTTPS or localhost. Keep index.html, sw.js, manifest.webmanifest, CARI.png, fal_logo.png, UWabbreviated_V_Anthropology_gold.png, WMPcompass.png and jszip.min.js together. Preserve the mapLibre/ directory and icons/icon-192.png, icons/icon-512.png and icons/maskable-512.png. Existing dependencies and icons are required; they are not recreated here.
 
-- **Offline-First PWA:** Application shell and map tiles (OpenTopoMap and Esri Satellite) persist locally using Cache-First with Stale-While-Revalidate caching strategies.
-- **Survey Data Entry:** Symmetrical artifact and feature classification grid with GNSS accuracy gating, ellipsoid height capture, and vibration feedback.
-- **Relocation Engine:** Dynamic compass navigation with True North and NOAA WMM Magnetic North calculations.
-- **Map & Spatial Data Layers:** MapLibre GL map view with survey tracks overlay and custom vector layer support (`+/- data`) for GeoJSON (supporting Named CRS URNs such as `urn:ogc:def:crs:OGC:1.3:CRS84`) and Shapefiles (with ESRI WKT `.prj` sidecars or WGS84 UTM inverse projections).
-- **Companion Background Tracking:** Integration with Android Google GNSS Logger logs, speed-filtered at 5 m/s.
-- **Photo Attachments:** Local photo storage via IndexedDB with canvas compression, fullscreen lightbox viewer with swipe and zoom (50% to 400%), and native sharing.
-- **Bilingual Interface:** In-memory toggle between English and Español across screens, modals, placeholders, and dynamic status readouts.
-- **Data Export:** Master ZIP export bundle containing `records.csv`, `photos.csv`, `tracking.csv`, `records.geojson`, `tracking.geojson`, `projectMetadata.txt`, attached photos, and `.point` project package.
+## Field use
+- Select a project and username. Export and download regularly; browser data can be cleared or evicted.
+- Tracks on the map follow the tracks visibility toggle across basemap changes.
+- Zoom photos using the lightbox controls; drag with a finger or mouse to pan. At normal zoom, swipe to navigate photos.
+- Local tracking does not stop based on computed speed. Existing speed rejection for imported gap-fill points remains.
+- Background tracking uses Android Google GNSS Logger. Its button enables local tracking for eligible projects before opening the companion app. Start/stop logging manually in GNSS Logger and select the log through update tracks. Point cannot verify the logger's actual running state or read its files without permission. Miscellaneous-project restrictions remain.
+- Map imports show the underlying validation/read error. GeoJSON and existing shapefile import support remain; this release does not expand supported projections or shapefile geometry coverage.
 
-## Field Use
+## Offline maps and installation
+The app shell is cache-first. Viewed OpenTopoMap and Esri World Imagery tiles use cache-first delivery with background network revalidation (stale-while-revalidate). Persistent provider caches retain up to 1,200 tiles each, subject to browser quota/eviction. Only previously viewed, successfully cached tiles work offline. All required shell assets must be present for service-worker installation. Installation detection depends on browser support and standalone display state; related-app detection is not universal.
 
-- Export data regularly.
-- Offline maps include previously viewed tiles retained by the browser cache (up to 1,200 tiles per map provider).
-- Test language switching, spatial layer import, and GPS tracking on the target device before deploying in the field.
-- More information about Point can be found at https://github.com/wrhaas/point.
+## Project metadata
+Exports include the project name, mean record latitude/longitude (mean tracks if there are no records), approximate WGS84 UTM zone/hemisphere, contributing usernames, UTC creation/export timestamps, record/type counts and number of track points. Missing coordinates are NA. Approximate location is listed immediately after Project Name, followed by UTM zone and User(s).
+
+Device identifier, make/model and operating system describe the exporting device. High-entropy browser Client Hints are used where allowed; user-agent values can be reduced or unavailable. Unavailable make/model is explicitly NA, not inferred from Android K. Exact marketing names and OS versions cannot be guaranteed by a web app.
+
+More information: https://github.com/wrhaas/point

@@ -1,10 +1,10 @@
-/* Point V1ab service worker — cache-first / stale-while-revalidate.
+/* Point V1ac service worker — cache-first / stale-while-revalidate.
  * Tiles are cached only when requested: no bulk downloading or prefetching.
  * Cached maps remain usable while offline, subject to browser storage eviction.
  * Deploy next to index.html over HTTPS (or localhost).
  */
 'use strict';
-const APP_CACHE = 'point-app-v1ab';
+const APP_CACHE = 'point-app-v1ac';
 // Stable provider caches survive app-shell version updates.
 const TOPO_CACHE = 'point-tiles-opentopo-v1';
 const ESRI_CACHE = 'point-tiles-esri-v1';
@@ -13,7 +13,7 @@ const ROOT = self.registration.scope;
 const local = path => new URL(path, ROOT).href;
 const SHELL = [
   'index.html', 'manifest.webmanifest', 'jszip.min.js',
-  'WMPcompass.png', 'fal_logo.png', 'UWabbreviated_V_Anthropology_gold.png',
+  'WMPcompass.png', 'fal_logo.png', 'CARI.png', 'UWabbreviated_V_Anthropology_gold.png',
   'mapLibre/maplibre-gl.mjs', 'mapLibre/maplibre-gl.css',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'
 ].map(local);
